@@ -9,7 +9,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
-- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre um desenho detalhado dos músculos com a direção das fibras, o que é profundo, onde há tendão ou fáscia e como isso orienta a massagem.
+- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes traduzidos para o português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, a sequência básica da apostila de Carlos Gusmão (páginas 24 a 28), com cada passo ligado à sua manobra.
 
 ## Como publicar no GitHub Pages
@@ -41,6 +41,7 @@ e abra <http://localhost:8000>.
 | `index.html` | O site completo em um único arquivo (HTML, CSS e JavaScript), sem dependências. Usa as fontes Sora e Figtree do Google Fonts. |
 | `assets/logo-click-massagem.png` | Logo com o fundo verde da marca. |
 | `assets/logo-click-massagem-branca.png` | Logo branca com fundo transparente, para usar sobre fundos coloridos. |
+| `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Ilustrações © Encyclopædia Britannica, Inc. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
 ## Como editar o conteúdo
@@ -52,10 +53,10 @@ Todo o conteúdo fica no bloco `<script>` do `index.html`:
 - `K`: para cada manobra, a mão usada, o tipo de movimento e a posição do cliente.
 - `MV`: o desenho do caminho de cada manobra (traços numerados sobre as pranchas anatômicas).
 - `APO` e `SEQ`: as manobras e a sequência da apostila.
-- `AN`: os desenhos do Mapa Muscular. Cada grupo tem um ou mais painéis, e cada músculo tem contorno, direção das fibras, texto sobre as fibras e dica de massagem.
+- `IMG`, `GIMG` e `AN`: o Mapa Muscular. `IMG` lista as ilustrações, `GIMG` diz quais ilustrações aparecem em cada grupo e `AN` traz os músculos de cada grupo com a direção das fibras e a dica de massagem.
 - `CURSOS`: os cards da página Cursos (nome, tipo, descrição, fonte e desenho).
 
-As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#cursos` e `#curso-relaxante` (o antigo `#sequencia` continua funcionando).
+As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos` e `#curso-relaxante` (o antigo `#sequencia` continua funcionando).
 
 ## Cores
 
