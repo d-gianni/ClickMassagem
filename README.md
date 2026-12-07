@@ -9,7 +9,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
-- **Sequência básica de massagem relaxante**, na ordem da apostila de Carlos Gusmão (páginas 24 a 28), com cada passo ligado à sua manobra.
+- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, a sequência básica da apostila de Carlos Gusmão (páginas 24 a 28), com cada passo ligado à sua manobra.
 
 ## Como publicar no GitHub Pages
 
@@ -51,8 +51,9 @@ Todo o conteúdo fica no bloco `<script>` do `index.html`:
 - `K`: para cada manobra, a mão usada, o tipo de movimento e a posição do cliente.
 - `MV`: o desenho do caminho de cada manobra (traços numerados sobre as pranchas anatômicas).
 - `APO` e `SEQ`: as manobras e a sequência da apostila.
+- `CURSOS`: os cards da página Cursos (nome, tipo, descrição, fonte e desenho).
 
-As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>` e `#sequencia`.
+As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#cursos` e `#curso-relaxante` (o antigo `#sequencia` continua funcionando).
 
 ## Cores
 
@@ -66,6 +67,6 @@ As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<n�
 
 ## Créditos e aviso
 
-As manobras marcadas como **Apostila** e a sequência básica foram adaptadas da apostila de massagem de Carlos Gusmão (páginas 24 a 28).
+As manobras marcadas como **Apostila** e o curso Massagem Relaxante foram adaptados da apostila de massagem de Carlos Gusmão (páginas 24 a 28).
 
 O conteúdo é educativo e não substitui a avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.
