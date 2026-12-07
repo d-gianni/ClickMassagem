@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Click Massagem: aprenda técnicas de massagem de forma gratuita. Toque em um grupo muscular e veja o passo a passo de cada manobra, com o caminho das mãos.">
+<meta name="theme-color" content="#779b74">
+<title>Click Massagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, precisa, de sala de atendimento; pouco texto, muito ar.
+   IDEA: o mapa corporal que o massoterapeuta usa na ficha do cliente.
+   PICTURE: o boneco frente e costas, grande, que acende por grupo muscular.
+   COLOUR and TYPE: verde sálvia da marca Click Massagem (#779b74) no topo + verdes bem claros (leveza) + terracota suave para o toque; Sora títulos, Figtree texto.
+   LAYOUT: faixa escura com o mapa ocupando a primeira tela; páginas de grupo com mini-mapa e lista de manobras. */
+:root{color-scheme:light;
+--bg:#f4f8f2;--ink:#1f3326;--mut:#566b5b;
+--brand:#779b74;--brandD:#557a53;--soft:#e5efe1;--soft2:#d9e7d4;
+--band:var(--soft);--bandInk:var(--ink);--line:#dbe6d6;--card:#fff;
+--fig:#fff;--figL:#4f6b53;--hot:#ea8a5e;--hotS:#b1532c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--brand);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:block;text-decoration:none;border-radius:10px}
+.brand img{display:block;height:58px;width:auto}
+.brand:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:600px){.brand img{height:46px}}
+.note{font-size:13px;color:#cad7c6}
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));color:var(--ink);padding-top:clamp(26px,3.4vw,44px)}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p.lead{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.stage{position:relative;background:radial-gradient(closest-side,#ffffffd9,#ffffff00);border-radius:20px;padding:16px 10px 6px}
+.stage svg{width:100%;height:auto;display:block;max-height:78vh}
+.views{display:flex;justify-content:space-around;font-size:13px;color:var(--mut);padding-bottom:8px}
+.rg{fill:var(--fig);stroke:var(--figL);stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:fill .18s,filter .18s}
+.rg.on{fill:var(--hot);stroke:var(--hotS);filter:drop-shadow(0 0 7px #ea8a5eaa)}
+.rg.sel{fill:var(--hot);stroke:var(--hotS)}
+.neu{fill:#e9f1e6;stroke:var(--figL);stroke-width:1.3;pointer-events:none}
+.ab{fill:none;stroke:var(--figL);stroke-width:1.1;stroke-linecap:round;pointer-events:none}
+.readout{min-height:150px}
+.readout .k{font-size:13px;color:var(--mut)}
+.readout h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 8px;color:var(--ink)}
+.readout p{margin:0;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font:500 14px Figtree,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--soft2);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover,.chip.on,.chip:focus-visible{background:var(--hot);border-color:var(--hot);color:#1c2b21;outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}
+.t{display:inline-flex;align-items:center;gap:6px;font:600 13px Figtree,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.types div{border-top:3px solid var(--c);padding-top:10px}
+.types h3{font-size:17px}.types p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.small{font-size:13px;color:var(--mut)}
+/* grupo */
+.gp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.mini{position:sticky;top:20px;background:var(--soft);border:1px solid var(--soft2);border-radius:18px;padding:12px}
+.mini svg{width:100%;height:auto;display:block}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:none;color:var(--mut)}
+.back:hover{color:var(--ink)}
+.gp h1{font-size:clamp(32px,4.6vw,48px);margin:4px 0 10px}
+.mus{color:var(--mut);margin:0 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.fb{font:600 14px Figtree,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fb[aria-pressed=true]{background:var(--brandD);color:#fff;border-color:var(--brandD)}
+.fb:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+ol.man{list-style:none;padding:0;margin:0}
+.man li{padding:18px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row h3{font-size:19px}
+.man p{margin:6px 0 8px;max-width:68ch}
+.pr{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.pr b{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.pr b.f{background:var(--hot)}
+.care{margin-top:26px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--hot) 10%,var(--card));border:1px solid color-mix(in srgb,var(--hot) 30%,transparent)}
+.care h3{font-size:16px;margin-bottom:4px}.care p{margin:0}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav2 a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.nav2 a:hover{border-color:var(--hot)}
+.empty{color:var(--mut);padding:20px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+a.mc{display:block;text-decoration:none;padding:18px 14px;margin:0 -14px;border-radius:14px;transition:background .15s}
+a.mc:hover,a.mc:focus-visible{background:var(--card);box-shadow:0 0 0 1px var(--line);outline:none}
+.man li{padding:0}
+.go{font-size:14px;font-weight:600;color:var(--hotS)}
+:root[data-theme=dark] .go{color:var(--hot)}
+.mhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.mhead h1{font-size:clamp(32px,4.6vw,48px)}
+.lead2{font-size:17px;max-width:68ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 8px;font-size:15px}
+.facts b{display:block;font-size:13px;color:var(--mut);font-weight:500}
+ol.steps{list-style:none;padding:0;margin:26px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.steps>li{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--soft);aspect-ratio:4/3;position:relative}
+.pic svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);display:block}
+.pic svg.pl{inset:0;width:100%;height:100%}
+.steps>li.wide{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.wide .pic{aspect-ratio:4/3}
+ol.path{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+ol.path li{display:flex;gap:10px;align-items:flex-start}
+ol.path b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hot);color:#1c2b21;font:600 13px Sora,sans-serif;border:1.5px solid #1c2b21;margin-top:1px}
+.sm2{color:var(--mut);margin:12px 0 0!important}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{height:18px;width:auto}
+
+.st{padding:16px 18px 18px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--hot);color:#1c2b21;font:600 15px Sora,sans-serif;margin-bottom:8px}
+.st h3{font-size:18px;margin-bottom:6px}.st p{margin:0}
+.hd{fill:#f6efe9;stroke:#1c2b21;stroke-width:1.6}
+.ha{fill:#ea8a5e;stroke:#1c2b21;stroke-width:1.2}
+path.ha[fill=none],path.hd[fill=none]{fill:none}
+path.hd[fill=none]{stroke:#f6efe9;stroke-width:7}
+.ill .dim .rg.sel{fill:#ea8a5eaa}
+.mh{stroke:#fff;stroke-width:calc(var(--sw)*3.2)}
+.mv{stroke:#1c2b21;stroke-width:calc(var(--sw)*1.6);stroke-dasharray:6 3;animation:flow 1.2s linear infinite}
+.ring{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.tapg{animation:tapf .7s ease-in-out infinite}
+@keyframes tapf{50%{opacity:.35}}
+.sk,.sk2,.hair{stroke:#47524a;stroke-width:1.4px;vector-effect:non-scaling-stroke}.sk{fill:#f3e6dc}.sk2{fill:#e8d8cb}.skf{fill:#f3e6dc}.hair{fill:#b8a294}
+.ol{fill:none;stroke:#47524a;stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.lm{fill:none;stroke:#97a395;stroke-width:1.2px;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}.lm2{fill:none;stroke:#74846f;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.vt{fill:#e2d1c6;stroke:#97a395;stroke-width:1px;vector-effect:non-scaling-stroke}.ft{fill:none;stroke:#5f6f60;stroke-width:1.6px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rgn{fill:#ea8a5e;fill-opacity:.3}.avoid{fill:url(#hatch);stroke:#d4462e;stroke-width:1px;vector-effect:non-scaling-stroke}.tb{fill:#4d6553}
+.tap{animation:tap .6s ease-in-out infinite}
+.ill .rg{cursor:default}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes pulse{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.15)}}
+.hnav{display:flex;gap:4px;flex-wrap:wrap}
+.hnav{gap:8px}
+.hnav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:#2c4632;background:#ffffffe0}
+.hnav a:hover,.hnav a:focus-visible{background:#fff;outline:none;box-shadow:0 2px 10px #2c463226}
+.skinfig .sk{cursor:default}
+.tg{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.src{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--hot) 14%,var(--card));color:light-dark(#8a3e1f,#f6b896);border:1px solid color-mix(in srgb,var(--hot) 35%,transparent);white-space:nowrap}
+.srcl{margin:10px 0 0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seqcard{display:grid;gap:6px;margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;justify-items:start}
+.seqcard b{font-size:19px}.seqcard i{font-style:normal;font-weight:700;color:light-dark(#a9512c,#f2a27c)}
+.seqcard:hover,.seqcard:focus-visible{border-color:var(--hot);box-shadow:0 6px 22px #ea8a5e26}
+.hero .seqcard>span:not(.src){color:var(--mut)}
+.seqh{margin-bottom:8px}
+.seqpos{font-size:26px;margin:40px 0 4px;padding-top:18px;border-top:2px solid var(--line)}
+.seqsec{margin-top:20px}.seqsec h3{font-size:19px;margin:0 0 10px}
+ol.seq{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:900px}
+ol.seq li a{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 14px;min-height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit}
+ol.seq li a:hover,ol.seq li a:focus-visible{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 7%,var(--card))}
+ol.seq li a b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brandD);color:#fff;font-size:14px}
+ol.seq li a em{font-style:normal}
+ol.seq li.note{padding:6px 14px 6px 60px;color:var(--mut);font-style:italic;font-size:15px}
+@media(max-width:600px){ol.seq li a{grid-template-columns:30px 1fr}ol.seq li a em{grid-column:2}}
+@keyframes tap{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.mv,.ring,.tap{animation:none}}
+@media(max-width:820px){.steps>li.wide{display:flex;align-items:stretch}.mapgrid{grid-template-columns:1fr}.gp{grid-template-columns:1fr}.mini{position:static;max-width:360px}}
+@media(prefers-reduced-motion:reduce){.rg{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio"><img src="data:image/png;base64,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" width="540" height="185" alt="Click Massagem, página inicial"></a>
+  <nav class="hnav"><a href="#inicio">Mapa</a><a href="#sequencia">Sequência da apostila</a></nav>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2b21" stroke="#fff" stroke-width="1"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c2b21" stroke="#fff" stroke-width="1"/></marker>
+<marker id="ahz" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#1c2b21"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea8a5e" stroke="#1c2b21" stroke-width="1"/></marker>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#d4462e" fill-opacity=".75"/></pattern>
+</defs></svg>
+<main id="app"><p class="band">Carregando o mapa…</p></main>
+<footer class="band"><div class="wrap">
+  <p>Conteúdo educativo para orientar sessões de massagem. Não substitui avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.</p>
+  <p>A sequência básica e as manobras marcadas como Apostila foram adaptadas da apostila de massagem de Carlos Gusmão (páginas 24 a 28).</p>
+  <p>Suposições desta versão: ainda não está definido se o serviço será spa premium ou clínico, por isso as manobras misturam linhas relaxante e terapêutica. A pressão (1 a 5) é uma referência média e deve ser combinada com o cliente.</p>
+</div></footer>
+<script>
+{
+const TYPES={
+ 'Sueca':{c:'#3d68b0',d:'Os cinco movimentos clássicos: deslizamento, amassamento, fricção, vibração e percussão.'},
+ 'Relaxante':{c:'#8257b8',d:'Sueca lenta, passadas longas, contato contínuo e calor. Foco em desligar.'},
+ 'Terapêutica':{c:'#c4472d',d:'Tecido profundo, pontos-gatilho e liberação miofascial para dor e tensão localizadas.'},
+ 'Esportiva':{c:'#277a52',d:'Sueca vigorosa e alongamentos para preparar ou recuperar do treino.'},
+ 'Tailandesa':{c:'#96660a',d:'Compressões rítmicas e alongamentos passivos do Nuad Thai.'},
+ 'Shiatsu':{c:'#1a7f92',d:'Pressão com polegares e palmas em pontos definidos, sem óleo.'}
+};
+const G=[
+{id:'rosto',n:'Cabeça e rosto',m:'Frontal, temporal, masseter, couro cabeludo',i:'Fechamento clássico da sessão relaxante. Toque leve e lento.',c:'Evitar pressão sobre os olhos e em pele com acne inflamada.',x:[
+['Deslizamento da testa','Relaxante','Os polegares deslizam do centro da testa até as têmporas, em passadas lentas e repetidas.',1],
+['Círculos nas têmporas','Relaxante','Pontas dos dedos fazem círculos lentos sobre o músculo temporal, sem tirar o contato.',1],
+['Massagem do couro cabeludo','Relaxante','Dedos abertos em garra movem o couro cabeludo sobre o crânio, sem esfregar o cabelo.',2],
+['Fricção do masseter','Terapêutica','Círculos firmes com dois dedos no músculo da mandíbula, útil para quem range os dentes.',3],
+['Pressão nos pontos da sobrancelha','Shiatsu','Polegares pressionam pontos ao longo da sobrancelha, segurando 3 a 5 segundos cada.',2],
+['Percussão de pontas dos dedos','Sueca','Toques rápidos e leves das pontas dos dedos, como chuva, no couro cabeludo.',1]]},
+{id:'cervical',n:'Pescoço e cervical',m:'Suboccipitais, esplênio, esternocleidomastóideo, escalenos',i:'Região que mais acumula tensão de postura e tela.',c:'Nunca pressionar a frente do pescoço sobre a artéria carótida. Movimentos de tração sempre lentos e sem estalos.',x:[
+['Deslizamento da nuca em concha','Relaxante','Cliente de barriga para cima. As mãos em concha deslizam da base do pescoço até a base do crânio.',2],
+['Amassamento da nuca','Sueca','Polegar e dedos pegam a musculatura posterior do pescoço e amassam em movimentos alternados.',3],
+['Liberação suboccipital','Terapêutica','As pontas dos dedos sustentam a base do crânio por 60 a 90 segundos, deixando o peso da cabeça soltar o tecido.',2],
+['Pontos-gatilho do esternocleidomastóideo','Terapêutica','Pinçar suavemente o músculo entre polegar e indicador, subindo da clavícula ao ouvido.',2],
+['Tração cervical suave','Terapêutica','Com as mãos na base do crânio, puxar levemente em direção ao terapeuta e sustentar.',2],
+['Alongamento lateral passivo','Tailandesa','Inclinar a cabeça para um lado enquanto a outra mão segura o ombro oposto.',2]]},
+{id:'trapezio',n:'Trapézio e ombros superiores',m:'Trapézio superior e médio, levantador da escápula',i:'A queixa número um no consultório. Responde bem a amassamento e pontos-gatilho.',c:'Pontos-gatilho aqui podem irradiar dor para a cabeça: pressão progressiva e sempre combinada.',x:[
+['Amassamento do trapézio superior','Sueca','As duas mãos pegam a faixa entre pescoço e ombro e amassam em movimentos alternados.',3],
+['Ponto-gatilho do trapézio','Terapêutica','Localizar o nódulo na faixa tensa e comprimir até a dor diminuir. Depois alongar a região.',4],
+['Deslizamento com antebraço','Relaxante','O antebraço desliza do pescoço até o ombro, em passada larga ao estilo Lomilomi.',3],
+['Fricção no levantador da escápula','Terapêutica','Fricção transversal com o polegar no ângulo superior da escápula.',4],
+['Percussão em concha','Esportiva','Mãos em concha batem em ritmo rápido sobre o trapézio, para despertar a região.',3],
+['Compressão rítmica com palmas','Tailandesa','As palmas comprimem e soltam o topo dos ombros em ritmo, com o peso do corpo.',3]]},
+{id:'deltoides',n:'Ombros',m:'Deltoide anterior, médio e posterior, manguito rotador',i:'Articulação muito móvel; combine manobras no músculo com mobilização suave.',c:'Em lesão recente do manguito ou ombro deslocado, só com liberação médica.',x:[
+['Amassamento circular do deltoide','Sueca','A palma envolve o ombro e amassa em círculos, cobrindo as três partes do músculo.',3],
+['Deslizamento em oito','Relaxante','As mãos desenham um oito contínuo ao redor da articulação do ombro.',2],
+['Fricção no manguito rotador','Terapêutica','Fricção transversal com o polegar abaixo da espinha da escápula, no infraespinal.',4],
+['Liberação miofascial do deltoide','Terapêutica','Pressão leve e sustentada, esticando a pele e a fáscia até o tecido ceder.',2],
+['Rotação passiva do ombro','Tailandesa','Segurar braço e ombro e fazer círculos amplos e lentos dentro do conforto do cliente.',2],
+['Percussão pré-treino','Esportiva','Batidas rápidas com a borda das mãos para aquecer antes de treino de membros superiores.',3]]},
+{id:'peitoral',n:'Peitoral',m:'Peitoral maior e menor, intercostais superiores',i:'Abrir o peitoral ajuda quem tem ombros projetados para frente.',c:'Trabalhar acima do tecido mamário, com o cliente coberto e o toque explicado antes.',x:[
+['Deslizamento em leque','Relaxante','As mãos saem do esterno e abrem em leque até os ombros, acompanhando a expiração.',2],
+['Amassamento na borda da axila','Sueca','Polegar e dedos pegam a borda do peitoral maior junto à axila e amassam.',3],
+['Liberação do peitoral menor','Terapêutica','Pressão sustentada abaixo da clavícula, em direção ao ombro, para soltar a postura curvada.',3],
+['Abertura de tórax','Tailandesa','Com o cliente sentado, levar os cotovelos para trás e sustentar o alongamento.',2],
+['Pressão palmar com respiração','Shiatsu','As palmas pressionam o tórax na expiração e soltam na inspiração.',2]]},
+{id:'bracos',n:'Braços',m:'Bíceps, braquial, tríceps',i:'Passadas sempre na direção do coração, do cotovelo para o ombro.',c:'Evitar pressão forte na parte interna do braço, onde passam nervos e vasos.',x:[
+['Deslizamento ascendente','Sueca','Mãos alternadas deslizam do cotovelo ao ombro, com retorno leve.',2],
+['Torção do braço','Sueca','As duas mãos torcem o braço em sentidos opostos, como torcer uma toalha, sem esfregar a pele.',3],
+['Rolamento entre as palmas','Esportiva','O braço é rolado rapidamente entre as palmas para soltar depois do treino.',2],
+['Fricção no tendão do bíceps','Terapêutica','Fricção transversal com o polegar logo acima da dobra do cotovelo.',3],
+['Alongamento passivo do tríceps','Tailandesa','Dobrar o cotovelo e levar o braço por trás da cabeça, sustentando.',2],
+['Pressão em linha com polegares','Shiatsu','Os polegares pressionam em sequência ao longo do braço, do ombro ao cotovelo.',3]]},
+{id:'antebracos',n:'Antebraços e mãos',m:'Flexores e extensores do punho, músculos da mão',i:'Muito tenso em quem digita, dirige ou treina pegada.',c:'O ponto entre polegar e indicador é tradicionalmente evitado em gestantes.',x:[
+['Deslizamento dos flexores com polegares','Sueca','Os polegares sobem do punho ao cotovelo pela face interna do antebraço.',3],
+['Fricção no epicôndilo','Terapêutica','Fricção transversal perto do cotovelo, indicada para quem tem cotovelo de tenista.',4],
+['Abrir a palma','Relaxante','Os polegares deslizam do centro da palma para fora, abrindo a mão.',2],
+['Tração dos dedos','Relaxante','Cada dedo é girado e puxado suavemente da base até a ponta.',1],
+['Ponto entre polegar e indicador','Shiatsu','Pressão sustentada no músculo entre o polegar e o indicador.',3],
+['Alongamento de punho','Esportiva','Estender e flexionar o punho de forma passiva, sustentando cada lado.',2]]},
+{id:'abdomen',n:'Abdômen',m:'Reto abdominal, oblíquos, diafragma',i:'Toque muito leve e lento. Ajuda na sensação de relaxamento e no intestino preso.',c:'Evitar logo após refeição, na gestação, após cirurgia abdominal recente ou com dor abdominal sem diagnóstico.',x:[
+['Círculos no sentido horário','Relaxante','A palma faz círculos lentos ao redor do umbigo, no sentido do relógio, seguindo o intestino.',1],
+['Mãos em repouso com respiração','Relaxante','As mãos descansam sobre o abdômen por algumas respirações antes de começar.',1],
+['Amassamento leve dos oblíquos','Sueca','As mãos pegam a lateral da cintura e trazem o tecido para o centro.',2],
+['Pressão no hara','Shiatsu','Pressão suave com as palmas em pontos ao redor do umbigo, acompanhando a expiração.',2],
+['Liberação abaixo das costelas','Terapêutica','Dedos entram com suavidade sob a borda das costelas na expiração para soltar o diafragma.',2]]},
+{id:'dorsal',n:'Costas superiores',m:'Grande dorsal, romboides, eretores torácicos',i:'Onde a sessão sueca costuma começar. Área grande que aceita antebraço.',c:'Nunca pressionar diretamente sobre os ossos da coluna. Trabalhar ao lado dela.',x:[
+['Deslizamento longo das costas','Sueca','Passadas longas do quadril aos ombros, abrindo e voltando pelas laterais. Abre e fecha a região.',2],
+['Passadas com antebraço','Relaxante','O antebraço percorre as costas em ondas largas, no estilo Lomilomi.',3],
+['Fricção ao redor da escápula','Terapêutica','Polegares fazem fricção ao longo da borda interna da escápula, nos romboides.',4],
+['Elevação da escápula','Terapêutica','Com o braço do cliente nas costas, os dedos entram sob a borda da escápula e soltam o tecido.',3],
+['Tecido profundo no grande dorsal','Terapêutica','Antebraço desliza lento da axila até a cintura, entrando camada por camada.',4],
+['Compressão com palmas ao lado da coluna','Tailandesa','As palmas caminham ao lado da coluna, comprimindo com o peso do corpo.',3],
+['Percussão com a borda da mão','Sueca','Batidas rápidas e alternadas para despertar, usadas no final da região.',3],
+['Pontos paravertebrais','Shiatsu','Polegares pressionam pontos dos dois lados da coluna, descendo vértebra por vértebra.',3]]},
+{id:'lombar',n:'Lombar',m:'Quadrado lombar, eretores lombares, fáscia toracolombar',i:'A massagem alivia a dor lombar a curto prazo, segundo a revisão Cochrane de 2015.',c:'Dor que irradia para a perna, formigamento ou perda de força pedem avaliação médica antes da sessão.',x:[
+['Deslizamento em leque do sacro','Relaxante','As mãos partem do sacro e abrem em leque até as costelas.',2],
+['Amassamento do quadrado lombar','Sueca','As mãos pegam a faixa entre a última costela e o quadril e amassam.',3],
+['Ponto-gatilho do quadrado lombar','Terapêutica','Polegar ou cotovelo comprimem o ponto tenso na lateral da lombar até a dor reduzir.',4],
+['Liberação miofascial cruzada','Terapêutica','Mãos cruzadas em X esticam a fáscia em direções opostas e sustentam 90 segundos.',2],
+['Compressa quente no fechamento','Relaxante','Toalha morna ou compressa de ervas sobre a lombar no final da região.',1],
+['Torção passiva','Tailandesa','De barriga para cima, levar o joelho dobrado para o lado oposto e estabilizar o ombro.',2]]},
+{id:'gluteos',n:'Glúteos e quadril',m:'Glúteo máximo e médio, piriforme',i:'Muito ligado a dor lombar e ciática. Explicar o toque antes e manter a cobertura.',c:'Pressão no piriforme pode irritar o nervo ciático: se o cliente sentir choque ou formigamento, aliviar na hora.',x:[
+['Amassamento amplo com palmas','Sueca','As palmas amassam o glúteo em círculos amplos sobre a toalha ou com óleo.',3],
+['Compressão com punho','Esportiva','Punho solto comprime e solta o glúteo em ritmo, ótimo antes de corrida.',4],
+['Ponto-gatilho do piriforme','Terapêutica','Polegar ou cotovelo sustentam pressão no centro do glúteo até a tensão ceder.',4],
+['Cotovelo no glúteo médio','Terapêutica','O cotovelo desliza lento logo abaixo da crista do quadril.',5],
+['Balanço do quadril','Relaxante','As mãos balançam o quadril de um lado para o outro em ritmo suave.',2],
+['Alongamento do piriforme','Tailandesa','Cruzar a perna sobre a outra e levar o joelho em direção ao ombro oposto.',2]]},
+{id:'quadriceps',n:'Coxa anterior',m:'Quadríceps, banda iliotibial (lateral)',i:'Grupo grande e forte. Aceita pressão alta em esportistas.',c:'Não massagear sobre varizes ou hematomas.',x:[
+['Deslizamento ascendente','Sueca','Mãos alternadas deslizam do joelho até o quadril.',2],
+['Amassamento alternado','Sueca','As duas mãos amassam o quadríceps em movimentos opostos.',3],
+['Fricção na banda iliotibial','Esportiva','Os punhos deslizam pela lateral da coxa, lento e firme.',4],
+['Percussão pré-prova','Esportiva','Batidas rápidas com a mão em concha para ativar antes da competição.',3],
+['Compressão em linha','Tailandesa','As palmas comprimem a coxa do joelho ao quadril, em ritmo.',3],
+['Sacudida','Relaxante','Segurar a coxa e sacudir suavemente para soltar a musculatura.',1]]},
+{id:'posteriores',n:'Posterior de coxa',m:'Isquiotibiais (bíceps femoral, semitendíneo, semimembranáceo)',i:'Encurtamento aqui puxa a lombar. Responde bem a antebraço e alongamento.',c:'Evitar pressão atrás do joelho, onde passam nervos e vasos.',x:[
+['Passadas com antebraço','Relaxante','O antebraço desliza do joelho até o glúteo em passada longa.',3],
+['Amassamento em torção','Sueca','As mãos amassam e torcem a coxa em sentidos opostos.',3],
+['Tecido profundo lento','Terapêutica','Antebraço ou punho entram devagar, camada por camada, sem forçar.',4],
+['Fricção na origem','Terapêutica','Polegares fazem fricção logo abaixo do glúteo, onde os músculos se prendem.',4],
+['Alongamento passivo','Esportiva','Elevar a perna estendida até o limite confortável e sustentar.',2],
+['Sacudida pós-treino','Esportiva','Balançar a coxa rapidamente para soltar depois do esforço.',1]]},
+{id:'tibial',n:'Canela',m:'Tibial anterior, extensores dos dedos',i:'Musculatura fina ao lado do osso. Muito usada por corredores.',c:'Nunca pressionar o osso da canela. Trabalhar só no músculo, ao lado dele.',x:[
+['Deslizamento do tibial','Sueca','Polegares deslizam do tornozelo ao joelho ao lado do osso.',2],
+['Fricção para canelite','Esportiva','Fricção com polegares ao longo do tibial anterior, com pressão moderada.',3],
+['Ponto abaixo do joelho','Shiatsu','Pressão sustentada quatro dedos abaixo da patela, ao lado da tíbia.',3],
+['Drenagem ascendente leve','Relaxante','Passadas muito leves e lentas do pé ao joelho.',1],
+['Mobilização do tornozelo','Tailandesa','Girar o pé em círculos amplos segurando o tornozelo.',2]]},
+{id:'panturrilha',n:'Panturrilha',m:'Gastrocnêmio, sóleo, tendão de Aquiles',i:'Acumula tensão em quem fica em pé ou corre.',c:'Não massagear com suspeita de trombose (panturrilha inchada, quente e dolorida) nem sobre varizes.',x:[
+['Deslizamento ascendente','Sueca','Mãos alternadas deslizam do calcanhar até o joelho.',2],
+['Amassamento entre as palmas','Sueca','As palmas pegam a panturrilha pelos lados e amassam.',3],
+['Ponto-gatilho do gastrocnêmio','Terapêutica','Comprimir o ponto tenso no ventre do músculo até a dor reduzir.',4],
+['Fricção no tendão de Aquiles','Terapêutica','Polegar e indicador fazem fricção ao longo do tendão.',3],
+['Sacudida e percussão leve','Esportiva','Balançar a panturrilha e terminar com batidas leves.',2],
+['Dorsiflexão passiva','Tailandesa','Empurrar a sola do pé em direção à canela e sustentar o alongamento.',2]]},
+{id:'pes',n:'Pés',m:'Fáscia plantar, músculos intrínsecos do pé',i:'O ritual de pés abre a sessão em spas como o Mandapa, em Bali.',c:'Evitar em micoses, feridas ou pé diabético sem orientação.',x:[
+['Ritual de pés com toalha morna','Relaxante','Limpeza com toalha morna e pressão envolvente antes de começar a sessão.',1],
+['Deslizamento do arco','Relaxante','Os polegares deslizam do calcanhar aos dedos pelo arco do pé.',2],
+['Caminhada do polegar','Shiatsu','O polegar avança em pequenos passos pressionando toda a sola.',3],
+['Fricção na fáscia plantar','Terapêutica','Fricção firme com o polegar junto ao calcanhar, indicada para fascite.',4],
+['Tração dos dedos','Relaxante','Girar e puxar cada dedo do pé suavemente.',1],
+['Círculos no tornozelo','Tailandesa','Segurar calcanhar e dorso e girar o pé em círculos lentos.',2]]}
+];
+const byId=Object.fromEntries(G.map(g=>[g.id,g]));
+/* Para cada manobra: ferramenta da mão, movimento, posição do cliente (b bruços, s barriga para cima, e sentado) */
+const K={
+rosto:['polegar leque s','dedos circulo s','garra circulo s','dedos circulo s','polegar sustentar s','dedos bater s'],
+cervical:['duas subir s','pinca amassar b','dedos sustentar s','pinca sustentar s','duas tracao s','palma alongar s'],
+trapezio:['duas amassar b','polegar sustentar b','antebraco lateral b','polegar transversal b','concha bater b','palma sustentar b'],
+deltoides:['palma circulo b','palma circulo s','polegar transversal b','palma lateral b','duas alongar s','borda bater b'],
+peitoral:['palma leque s','pinca amassar s','dedos sustentar s','duas alongar e','palma sustentar s'],
+bracos:['palma subir s','duas amassar s','duas sacudir s','polegar transversal s','duas alongar e','polegar sustentar s'],
+antebracos:['polegar subir s','polegar transversal s','polegar leque s','pinca tracao s','pinca sustentar s','duas alongar s'],
+abdomen:['palma circulo s','palma sustentar s','duas amassar s','palma sustentar s','dedos sustentar s'],
+dorsal:['palma subir b','antebraco subir b','polegar transversal b','dedos sustentar b','antebraco descer b','palma descer b','borda bater b','polegar sustentar b'],
+lombar:['palma leque b','duas amassar b','cotovelo sustentar b','duas lateral b','palma sustentar b','duas alongar s'],
+gluteos:['palma circulo b','punho sustentar b','polegar sustentar b','cotovelo lateral b','duas sacudir b','duas alongar s'],
+quadriceps:['palma subir s','duas amassar s','punho subir s','concha bater s','palma sustentar s','duas sacudir s'],
+posteriores:['antebraco subir b','duas amassar b','antebraco subir b','polegar transversal b','duas alongar s','duas sacudir b'],
+tibial:['polegar subir s','polegar transversal s','polegar sustentar s','palma subir s','duas circulo s'],
+panturrilha:['palma subir b','duas amassar b','polegar sustentar b','pinca transversal b','duas sacudir b','palma alongar s'],
+pes:['duas sustentar s','polegar subir s','polegar subir s','polegar transversal s','pinca tracao s','duas circulo s']};
+
+/* Formas: metade esquerda do boneco (x<100), espelhada; m=0 para formas centrais */
+const ARM=[
+ ['bracos','M38,118 C34,140 30,162 28,188 L46,192 C50,170 56,150 62,126 Z',1],
+ ['antebracos','M28,188 C22,210 18,230 15,250 L28,254 C34,234 40,214 46,192 Z',1],
+ ['antebracos','M15,250 C9,262 7,276 11,288 C17,293 24,289 26,280 C28,270 28,262 28,254 Z',1]];
+const LEGS=[
+ [null,'M70,336 L92,334 C93,340 93,346 92,352 L72,352 C70,346 70,340 70,336 Z',1],
+ ['pes','M76,428 L88,428 C90,436 92,444 90,452 L68,452 C68,442 73,435 76,428 Z',1]];
+const FRONT=[...ARM,
+ ['cervical','M89,52 C89,64 88,74 85,82 L115,82 C112,74 111,64 111,52 Z',0],
+ ['trapezio','M86,76 C78,82 68,85 57,89 L64,97 C74,93 84,89 89,84 Z',1],
+ ['abdomen','M66,132 C76,140 90,140 100,135 C110,140 124,140 134,132 C135,160 133,190 128,214 C118,222 108,228 100,231 C92,228 82,222 72,214 C67,190 65,160 66,132 Z',0],
+ ['peitoral','M64,97 C76,91 90,91 99.5,93 L99.5,132 C90,141 74,141 65,131 C60,122 61,108 64,97 Z',1],
+ ['deltoides','M57,89 C45,91 37,101 36,116 C36,126 39,134 43,139 C49,128 56,118 63,110 L64,97 Z',1],
+ ['quadriceps','M72,214 C82,222 92,228 99.5,232 L98,250 C96,280 94,310 92,334 L70,336 C65,300 63,260 66,232 C67,224 69,218 72,214 Z',1],
+ ['tibial','M72,352 L92,352 C92,380 90,406 88,428 L76,428 C71,404 69,378 72,352 Z',1],
+ ...LEGS,
+ ['rosto','M100,12 C112,12 118,22 118,35 C118,49 110,58 100,58 C90,58 82,49 82,35 C82,22 88,12 100,12 Z',0]];
+const BACK=[...ARM,
+ ['cervical','M89,52 C89,64 88,72 86,78 L114,78 C112,72 111,64 111,52 Z',0],
+ ['dorsal','M64,97 C76,104 88,132 100,170 L100,192 C90,193 80,195 69,197 C65,170 61,140 61,118 C61,110 62,103 64,97 Z',1],
+ ['trapezio','M88,70 C86,78 80,82 70,86 L57,89 L64,97 C76,104 88,132 100,170 L100,70 Z',1],
+ ['deltoides','M57,89 C45,91 37,101 36,116 C36,126 39,134 43,139 C49,128 56,118 63,110 L64,97 Z',1],
+ ['lombar','M69,197 C80,195 90,193 100,192 L100,226 L68,226 C68,216 68,206 69,197 Z',1],
+ ['gluteos','M68,226 L100,226 L100,272 C90,277 78,275 69,268 C65,256 65,240 68,226 Z',1],
+ ['posteriores','M69,268 C78,275 90,277 99.5,272 L97,300 C95,312 93,324 92,334 L70,336 C65,312 65,290 69,268 Z',1],
+ ['panturrilha','M72,352 L92,352 C97,372 95,394 88,428 L76,428 C67,400 66,372 72,352 Z',1],
+ ...LEGS,
+ ['rosto','M100,12 C112,12 118,22 118,35 C118,49 110,58 100,58 C90,58 82,49 82,35 C82,22 88,12 100,12 Z',0]];
+const ABS='<path class="ab" d="M100,150 V214 M84,160 H116 M85,180 H115 M87,198 H113"/>';
+const SPINE='<path class="ab" d="M100,176 V224 M100,226 V266" stroke-dasharray="2 4"/>';
+const MIR='matrix(-1 0 0 1 200 0)';
+function fig(list,extra,sel){
+ return list.map(([g,d,m])=>{
+  const n=byId[g]?.n||'';
+  const a=g?`class="rg${g===sel||sel==='corpo'?' sel':''}" data-g="${g}"`:'class="neu"';
+  const t=g?`<title>${n}</title>`:'';
+  return `<path ${a} d="${d}">${t}</path>`+(m?`<path ${a} d="${d}" transform="${MIR}">${t}</path>`:'');
+ }).join('')+extra;
+}
+function body(sel){
+ return `<svg viewBox="0 0 440 470" role="img" aria-label="Mapa muscular, frente e costas">
+  <g transform="translate(10,6)">${fig(FRONT,ABS,sel)}</g>
+  <g transform="translate(230,6)">${fig(BACK,SPINE,sel)}</g></svg>`;
+}
+let app=document.getElementById('app');
+const tpill=t=>`<span class="t" style="--c:${TYPES[t].c}">${t}</span>`;
+
+/* ---------- Ilustrações ---------- */
+const HP='class="hd"',HA='class="ha"';
+const finger=(x,y,h,r=0)=>`<rect ${HP} x="${x}" y="${y}" width="7" height="${h}" rx="3.5" transform="rotate(${r} ${x+3.5} ${y+h})"/>`;
+const PALM=`${finger(16,4,30,-8)}${finger(25,0,34)}${finger(34,1,33)}${finger(43,6,28,8)}${finger(14,28,22,-40)}<rect ${HP} x="14" y="22" width="38" height="32" rx="13"/><rect x="15.5" y="23.5" width="35" height="12" rx="6" fill="#f6efe9"/>`;
+const TOOLS={
+ palma:{n:'Palma da mão',d:'Mão inteira apoiada e relaxada, dedos juntos. A pressão vem da base da palma e do peso do seu corpo, com o punho alinhado.',g:PALM+`<ellipse ${HA} cx="33" cy="44" rx="13" ry="6"/>`},
+ polegar:{n:'Polpa dos polegares',d:'Apoie a polpa (não a ponta) dos polegares lado a lado. Os outros dedos descansam sobre a pele para dar estabilidade. Polegar levemente dobrado, nunca travado.',g:PALM+`<circle ${HA} cx="4" cy="34" r="5"/>`},
+ dedos:{n:'Pontas dos dedos',d:'Dedos indicador, médio e anelar juntos, levemente curvados, trabalhando com a polpa. Movimento pequeno e preciso.',g:PALM+`<circle ${HA} cx="16" cy="7" r="3.5"/><circle ${HA} cx="28.5" cy="3.5" r="3.5"/><circle ${HA} cx="37.5" cy="4.5" r="3.5"/><circle ${HA} cx="50" cy="9" r="3.5"/>`},
+ garra:{n:'Dedos em garra',d:'Dedos abertos e curvados como uma garra macia. As polpas ficam fixas na pele e movem o couro cabeludo sobre o osso.',g:`<rect ${HP} x="14" y="2" width="38" height="26" rx="12"/><path ${HP} d="M17,26 q-4,14 4,24 M27,26 q-3,16 3,28 M37,26 q0,16 2,28 M47,26 q3,14 -1,24" fill="none" stroke-width="7" stroke-linecap="round"/><circle ${HA} cx="21" cy="50" r="3.5"/><circle ${HA} cx="30" cy="54" r="3.5"/><circle ${HA} cx="39" cy="54" r="3.5"/><circle ${HA} cx="46" cy="50" r="3.5"/>`},
+ pinca:{n:'Pinça (polegar e dedos)',d:'Polegar de um lado e dedos do outro, formando uma pinça larga. Segure o músculo, não a pele.',g:`<path ${HP} d="M10,10 h30 q14,0 14,14 v6 h-14 v-6 h-20 q-10,0 -10,-14 z"/><path ${HP} d="M14,22 q-6,16 6,30 l6,-4 q-8,-10 -4,-24 z"/><path ${HP} d="M40,30 q10,10 2,24 l-6,-3 q5,-10 -2,-18 z"/><circle ${HA} cx="23" cy="50" r="4"/><circle ${HA} cx="39" cy="52" r="4"/>`},
+ duas:{n:'As duas mãos',d:'Mãos espalmadas, uma ao lado da outra, trabalhando em ritmo alternado ou em sentidos opostos.',g:`<g transform="translate(-4,10) scale(.62)">${PALM}</g><g transform="translate(64,10) scale(-.62,.62)">${PALM}</g><ellipse ${HA} cx="16" cy="38" rx="8" ry="4"/><ellipse ${HA} cx="44" cy="38" rx="8" ry="4"/>`},
+ antebraco:{n:'Antebraço',d:'Use a parte carnuda do antebraço, perto do cotovelo, com a mão solta. O peso do tronco faz a pressão, sem esforço do ombro.',g:`<rect ${HP} x="4" y="22" width="52" height="16" rx="8" transform="rotate(-18 30 30)"/><circle ${HP} cx="54" cy="18" r="8"/><path ${HA} d="M10,42 L44,31" stroke-width="5" stroke-linecap="round" fill="none"/>`},
+ punho:{n:'Punho solto',d:'Mão fechada sem apertar, apoiando a parte plana dos dedos dobrados. Punho reto, sem desviar para os lados.',g:`<rect ${HP} x="10" y="8" width="42" height="40" rx="12"/><path ${HP} d="M10,26 h-4 v14 h8"/><circle ${HA} cx="17" cy="48" r="4.5"/><circle ${HA} cx="27" cy="50" r="4.5"/><circle ${HA} cx="37" cy="50" r="4.5"/><circle ${HA} cx="46" cy="48" r="4.5"/>`},
+ cotovelo:{n:'Cotovelo',d:'Ponta do cotovelo com a mão relaxada. Entre devagar, de forma controlada, e evite ossos e nervos. Só para pressão alta.',g:`<rect ${HP} x="26" y="2" width="14" height="36" rx="7" transform="rotate(22 33 38)"/><rect ${HP} x="22" y="32" width="36" height="14" rx="7" transform="rotate(-10 22 39)"/><circle ${HP} cx="56" cy="34" r="7"/><circle ${HA} cx="22" cy="44" r="6"/>`},
+ concha:{n:'Mão em concha',d:'Dedos juntos e palma arqueada, formando uma concha que prende um pouco de ar. O som deve ser oco, nunca um tapa.',g:`<path ${HP} d="M8,44 q0,-32 24,-34 q24,2 24,34 q-6,-6 -12,-4 q-12,-10 -24,0 q-6,-2 -12,4 z"/><path ${HA} d="M12,46 q20,-10 40,0" fill="none" stroke-width="4" stroke-linecap="round"/>`},
+ borda:{n:'Borda da mão',d:'Mãos de lado, dedos soltos e levemente separados. O golpe vem do punho solto, rápido e leve.',g:`<rect ${HP} x="22" y="2" width="16" height="50" rx="8"/><rect ${HP} x="14" y="14" width="10" height="20" rx="5"/><path ${HA} d="M24,54 h12" stroke-width="5" stroke-linecap="round"/>`}
+};
+const MOT={
+ subir:'Passadas longas na direção do coração, com retorno leve pelas laterais.',
+ descer:'Passada lenta de cima para baixo, mantendo o peso constante.',
+ leque:'Partir de um ponto central e abrir em leque para fora, como as varetas de um leque.',
+ circulo:'Círculos pequenos e lentos, sempre no mesmo sentido, sem escorregar sobre a pele.',
+ transversal:'Movimento curto de vai e vem atravessando as fibras do músculo, como cordas de violão.',
+ sustentar:'Pressionar e manter parado por 30 a 90 segundos, até sentir o tecido ceder. Soltar devagar.',
+ amassar:'Pegar, levantar e amassar o músculo em movimentos alternados, como sovar uma massa.',
+ bater:'Batidas rápidas, leves e ritmadas, com o punho solto. Nunca sobre ossos ou rins.',
+ alongar:'Levar a articulação devagar até o limite confortável, sustentar 20 a 30 segundos e voltar.',
+ sacudir:'Balançar a região em ritmo rápido e solto, sem apertar.',
+ tracao:'Puxar suavemente para longe do corpo, sustentar alguns segundos e soltar devagar.',
+ lateral:'Deslizar para fora, do centro para a lateral, num só movimento contínuo.'};
+const POS={b:'Cliente deitado de bruços, com o rosto no apoio da maca e um rolo sob os tornozelos.',s:'Cliente deitado de barriga para cima, com um rolo sob os joelhos e um travesseiro baixo.',e:'Cliente sentado, com as costas retas e os pés apoiados no chão.'};
+const TEMPO={'Relaxante':'Bem devagar, cerca de 5 segundos por passada, sem tirar as mãos do corpo.','Sueca':'Ritmo médio e constante, como uma respiração calma.','Terapêutica':'Lento e localizado, dando tempo ao tecido de responder.','Esportiva':'Ritmo mais rápido antes do treino; lento e longo depois.','Tailandesa':'Ritmo de balanço, acompanhando a respiração do cliente.','Shiatsu':'Pressão entra na expiração e solta na inspiração.'};
+const FIM={'Relaxante':'Feche com três deslizamentos bem lentos e deixe as mãos repousarem por uma respiração antes de mudar de região.','Sueca':'Volte ao deslizamento leve sem tirar o contato e siga para a próxima região.','Terapêutica':'Alongue o músculo trabalhado e feche com deslizamentos leves para acalmar o tecido. Pergunte como o cliente sente a região.','Esportiva':'Termine com uma sacudida leve. Antes do treino, não passe de 30 a 60 segundos por região.','Tailandesa':'Volte à posição neutra devagar e repita do outro lado.','Shiatsu':'Solte a pressão aos poucos, na inspiração, e cubra a região.'};
+const REPS={subir:'6 a 8 passadas',descer:'4 a 6 passadas',leque:'5 a 6 passadas',circulo:'8 a 10 círculos em cada ponto',transversal:'30 a 60 segundos por ponto',sustentar:'3 a 4 pontos, 30 a 90 segundos cada',amassar:'1 a 2 minutos',bater:'20 a 30 segundos',alongar:'2 a 3 repetições',sacudir:'15 a 20 segundos',tracao:'3 repetições',lateral:'4 a 6 passadas'};
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MY='matrix(1 0 0 -1 0 300)',MX='matrix(-1 0 0 1 400 0)';
+const both=(s,ax)=>s+`<g transform="${ax==='y'?MY:MX}">${s}</g>`;
+const LM=d=>`<path class="lm" d="${d}"/>`,L2=d=>`<path class="lm2" d="${d}"/>`;
+const vtx=(a,b,y)=>{let s='';for(let x=a;x<=b;x+=10)s+=`<rect class="vt" x="${x-3}" y="${y-3}" width="6" height="6" rx="2"/>`;return s};
+const vty=(a,b,x)=>{let s='';for(let y=a;y<=b;y+=14)s+=`<rect class="vt" x="${x-3}" y="${y-3}" width="6" height="6" rx="2"/>`;return s};
+const TORSO_UP='M70,138 C84,130 92,100 98,66 C104,58 118,56 130,60 C160,66 210,76 250,84 C275,82 295,74 315,72';
+const ARM_UP='<path class="sk2" d="M88,52 C108,30 150,24 200,24 C240,24 262,26 286,30 L286,48 C262,46 240,44 200,44 C152,44 118,50 104,66 Z"/><ellipse class="sk2" cx="304" cy="39" rx="18" ry="9"/>';
+const TABLE='<rect class="tb" x="8" y="206" width="384" height="12" rx="3"/><rect class="tb" x="34" y="218" width="10" height="82"/><rect class="tb" x="356" y="218" width="10" height="82"/>';
+const SIDE='<path class="sk" d="M62,170 L82,166 L82,198 L62,198 Z"/><path class="sk" d="M76,164 C100,150 160,148 214,154 C236,158 250,164 256,172 L256,204 L76,204 Z"/><path class="sk" d="M250,172 L322,178 L322,204 L250,204 Z"/><path class="sk" d="M318,182 L380,186 L380,204 L318,204 Z"/><path class="sk" d="M372,162 C378,156 388,158 390,164 L394,204 L376,204 Z"/>';
+const limb=(p,w)=>{const d='M'+p.replace(/ /g,' L');return `<path d="${d}" fill="none" stroke="#47524a" stroke-width="${w+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f3e6dc" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const ghost=(p,w)=>{const d='M'+p.replace(/ /g,' L');return `<path d="${d}" fill="none" stroke="#ea8a5e" stroke-opacity=".5" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${w*.5} ${w*.4}"/>`};
+
+/* Pranchas anatômicas (400x300). ax = eixo de simetria para espelhar o lado oposto */
+const PL={
+costas:{ax:'y',art:()=>{const up=TORSO_UP+' C345,70 375,80 400,96 C420,104 440,106 470,106';
+ return both(ARM_UP,'y')+'<rect class="sk" x="54" y="134" width="24" height="32"/>'+both(`<path class="skf" d="${up} L470,150 L70,150 Z"/>`,'y')+both(`<path class="ol" d="${up}"/>`,'y')
+ +'<ellipse class="hair" cx="34" cy="150" rx="28" ry="32"/>'+vtx(80,318,150)
+ +both(LM('M108,120 L176,114 Q150,94 118,72')+L2('M112,116 Q106,94 100,72')+LM('M232,142 Q226,118 218,96')+L2('M318,126 Q302,102 294,78')+LM('M340,148 C346,118 372,100 404,100'),'y')
+ +L2('M318,134 L348,150 L318,166')+LM('M348,150 L470,150')},
+ regH:{trapezio:'M70,140 C84,130 92,100 98,68 L110,80 C140,106 190,132 240,150 L70,150 Z',dorsal:'M104,76 C120,60 200,72 250,86 L250,150 L120,150 C112,130 104,100 104,76 Z',lombar:'M250,86 C275,82 295,76 316,74 L318,150 L250,150 Z',gluteos:'M318,74 C345,70 375,80 400,96 L404,150 L334,150 Z',deltoides:'M90,60 C92,44 112,32 136,36 C142,46 140,58 132,62 C120,58 106,60 98,68 Z'}},
+nuca:{ax:'x',art:()=>'<path class="sk" d="M162,188 C130,208 80,220 42,230 C18,238 8,262 6,300 L394,300 C392,262 382,238 358,230 C320,220 270,208 238,188 Z"/><path class="sk" d="M166,124 C168,160 166,180 160,196 L240,196 C234,180 232,160 234,124 Z"/>'
+ +both('<ellipse class="sk" cx="137" cy="96" rx="8" ry="16"/>','x')+'<ellipse class="hair" cx="200" cy="84" rx="62" ry="70"/>'
+ +LM('M150,142 Q200,158 250,142')+vty(170,290,200)+both(L2('M96,262 L156,250')+LM('M150,236 L156,250 L162,300'),'x'),
+ reg:{cervical:'M164,136 Q200,152 236,136 L240,198 L160,198 Z',trapezio:'M160,196 C130,210 80,222 42,232 L60,268 Q130,252 200,296 Q270,252 340,268 L358,232 C320,222 270,210 240,196 Z'}},
+rosto:{ax:'x',art:()=>'<path class="sk" d="M164,236 L160,300 L240,300 L236,236 Z"/>'+both('<ellipse class="sk" cx="118" cy="156" rx="10" ry="22"/>','x')
+ +'<ellipse class="sk" cx="200" cy="150" rx="82" ry="108"/><path class="hair" d="M120,128 C116,66 156,42 200,42 C244,42 284,66 280,128 C268,96 238,80 200,80 C162,80 132,96 120,128 Z"/>'
+ +both('<path class="ft" d="M152,126 Q170,116 188,123"/><path class="ft" d="M154,146 Q170,154 186,146"/>'+LM('M142,180 C130,186 130,214 142,222 C154,214 154,186 142,180 Z')+'<circle class="lm" cx="130" cy="124" r="9"/>','x')
+ +'<path class="ft" d="M200,138 L194,186 Q200,192 208,186"/><path class="ft" d="M178,218 Q200,228 222,218 M178,218 Q200,212 222,218"/>',
+ reg:{}},
+torso:{ax:'y',art:()=>{const up=TORSO_UP+' C345,72 380,74 470,76';
+ return both(ARM_UP,'y')+'<rect class="sk" x="54" y="134" width="24" height="32"/>'+both(`<path class="skf" d="${up} L470,150 L70,150 Z"/>`,'y')+both(`<path class="ol" d="${up}"/>`,'y')
+ +'<ellipse class="sk" cx="34" cy="150" rx="28" ry="30"/><path class="hair" d="M22,124 C4,132 4,168 22,176 C14,162 14,138 22,124 Z"/>'
+ +both(L2('M84,146 Q92,112 100,72')+LM('M130,62 C152,72 176,98 172,140')+LM('M172,150 Q200,120 232,92')+'<circle class="lm2" cx="300" cy="98" r="3"/>'+LM('M300,98 Q326,118 344,140'),'y')
+ +L2('M84,150 L172,150')+'<circle class="lm2" cx="262" cy="150" r="4"/>'+LM('M360,150 L470,150')},
+ regH:{peitoral:'M98,70 C110,62 124,60 130,62 C152,72 176,98 172,142 L172,150 L84,150 Q92,112 98,70 Z',abdomen:'M172,146 Q205,114 232,92 C262,86 292,80 304,86 L316,150 L172,150 Z',deltoides:'M90,60 C92,44 112,32 136,36 C142,46 140,58 132,62 C120,58 106,60 98,68 Z'}},
+braco:{art:()=>'<path class="sk" d="M0,30 C26,38 40,80 44,112 L44,190 C40,222 26,262 0,270 Z"/><path class="sk" d="M30,110 C80,100 150,110 192,122 C232,126 270,132 302,136 L302,164 C270,168 232,176 192,178 C150,190 80,200 30,190 Z"/><path class="sk" d="M312,134 C318,116 328,104 340,100 C348,98 352,104 348,112 C342,122 336,130 330,136 Z"/>'
+ +[[131,38],[141,42],[151,40],[161,32]].map(([y,l])=>`<rect class="sk" x="344" y="${y}" width="${l+8}" height="9" rx="4.5"/>`).join('')
+ +'<path class="sk" d="M298,136 C312,128 336,126 354,130 L356,172 C338,176 314,174 298,164 Z"/>'
+ +LM('M72,104 C80,140 78,170 70,196')+LM('M80,132 C120,122 160,128 186,140')+L2('M190,126 Q198,150 190,176')+'<circle class="lm2" cx="193" cy="124" r="3"/><circle class="lm2" cx="193" cy="178" r="3"/>'+LM('M300,140 Q306,150 300,160'),
+ reg:{bracos:'M72,104 C110,104 160,112 192,122 L192,178 C150,190 110,198 70,196 C78,170 80,140 72,104 Z',antebracos:'M192,122 C232,126 270,132 302,136 L354,130 L392,131 L392,170 L356,172 L302,164 C270,168 232,176 192,178 Z',deltoides:'M30,110 C50,104 62,104 72,104 C80,140 78,170 70,196 C56,196 42,194 30,190 Z'}},
+mao:{ax:'x',art:()=>'<path class="sk" d="M158,262 L154,300 L246,300 L242,262 Z"/>'
+ +[[145,52,24,98],[174,36,25,114],[203,46,24,104],[231,76,21,76]].map(([x,y,w,h])=>`<rect class="sk" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>`).join('')
+ +'<path class="sk" d="M152,236 C130,222 108,198 98,178 C92,164 100,152 112,156 C124,162 142,184 160,204 Z"/><path class="sk" d="M140,152 C140,142 150,136 160,138 L250,140 C258,142 262,150 262,160 L258,240 C255,258 240,268 220,268 L180,268 C160,268 146,256 144,240 Z"/>'
+ +LM('M150,186 Q200,176 258,170')+LM('M150,206 Q200,196 252,198')+LM('M162,240 Q176,208 150,190')+[[157,118],[186,104],[215,110],[241,122],[157,86],[186,70],[215,78],[241,100]].map(([x,y])=>`<path class="lm" d="M${x-8},${y} h16"/>`).join(''),
+ reg:{antebracos:'M140,152 C140,142 150,136 160,138 L250,140 C258,142 262,150 262,160 L258,240 C255,258 240,268 220,268 L180,268 C160,268 146,256 144,240 Z'}},
+pernaP:{art:()=>'<path class="sk" d="M0,56 C22,58 40,68 52,80 L52,220 C40,232 22,242 0,244 Z"/><path class="sk" d="M40,78 C100,74 160,94 204,110 L204,190 C160,206 100,226 40,222 Z"/><path class="sk" d="M198,110 C214,112 228,114 238,112 L238,188 C228,186 214,188 198,190 Z"/><path class="sk" d="M232,112 C262,96 300,100 330,122 C342,130 350,134 374,138 L374,162 C350,166 342,170 330,178 C300,200 262,204 232,188 Z"/><path class="sk" d="M368,132 C390,128 400,138 400,150 C400,162 390,172 368,168 Z"/>'
+ +LM('M48,84 Q38,150 48,216')+LM('M62,150 L196,150')+L2('M208,118 Q216,150 208,182')+LM('M240,150 L300,150')+LM('M340,144 L370,146 M340,156 L370,154')+'<path class="avoid" d="M202,122 L234,120 L234,180 L202,178 Z"/>',
+ reg:{posteriores:'M48,80 C100,74 160,94 204,110 L204,190 C160,206 100,226 48,220 Z',panturrilha:'M232,112 C262,96 300,100 330,122 C342,130 350,134 374,138 L374,162 C350,166 342,170 330,178 C300,200 262,204 232,188 Z',gluteos:'M0,56 C22,58 40,68 52,80 L52,220 C40,232 22,242 0,244 Z'}},
+pernaA:{art:()=>'<path class="sk" d="M0,58 C20,60 34,68 44,76 L44,224 C34,232 20,240 0,242 Z"/><path class="sk" d="M30,76 C100,72 160,96 200,114 L200,186 C160,204 100,228 30,224 Z"/><path class="sk" d="M196,114 L236,116 L236,184 L196,186 Z"/><path class="sk" d="M232,116 C270,112 310,124 350,134 L350,166 C310,176 270,188 232,184 Z"/><path class="sk" d="M344,126 C372,118 398,128 398,150 C398,172 372,182 344,174 Z"/>'
+ +'<ellipse class="lm2" cx="214" cy="150" rx="15" ry="19"/>'+LM('M60,120 C110,112 160,122 196,136')+LM('M60,182 C110,192 160,184 196,166')+LM('M40,212 C100,214 160,198 198,184')+'<path class="avoid" d="M236,141 C280,139 320,141 350,143 L350,153 C320,151 280,149 236,151 Z"/>',
+ reg:{quadriceps:'M30,76 C100,72 160,96 200,114 L200,186 C160,204 100,228 30,224 Z',tibial:'M236,151 C280,149 320,151 350,153 L350,166 C310,176 270,188 236,184 Z'}},
+pe:{art:()=>[[164,40,17],[198,32,12],[222,38,11],[243,48,10],[260,64,9]].map(([x,y,r])=>`<circle class="sk" cx="${x}" cy="${y}" r="${r}"/>`).join('')
+ +'<path class="sk" d="M176,282 C146,280 132,256 134,222 C136,186 126,152 128,118 C130,82 150,62 178,60 L238,62 C262,66 274,86 270,116 C266,154 258,194 252,228 C246,262 228,282 200,284 Z"/>'
+ +'<ellipse class="lm" cx="196" cy="250" rx="34" ry="24"/>'+LM('M140,100 Q200,86 266,100')+LM('M196,232 L200,96'),
+ reg:{pes:'M176,282 C146,280 132,256 134,222 C136,186 126,152 128,118 C130,82 150,62 178,60 L238,62 C262,66 274,86 270,116 C266,154 258,194 252,228 C246,262 228,282 200,284 Z'}},
+lado:{noHand:1,art:()=>TABLE+'<circle class="sk" cx="46" cy="178" r="22"/><path class="sk" d="M42,158 L46,149 L52,158 Z"/>'+SIDE+limb('98,184 232,192',13)},
+sent:{noHand:1,art:()=>'<rect class="tb" x="150" y="196" width="112" height="10" rx="3"/><rect class="tb" x="148" y="104" width="10" height="100" rx="3"/><rect class="tb" x="154" y="206" width="8" height="90"/><rect class="tb" x="250" y="206" width="8" height="90"/>'
+ +'<path class="sk" d="M244,190 L268,190 L272,288 L248,288 Z"/><path class="sk" d="M246,282 L302,284 L302,296 L246,296 Z"/><path class="sk" d="M168,176 L262,180 L264,204 L168,204 Z"/><path class="sk" d="M172,98 C196,90 216,96 222,112 L224,198 L168,198 C164,160 164,122 172,98 Z"/><path class="sk" d="M190,70 L210,70 L212,100 L190,100 Z"/><circle class="sk" cx="202" cy="54" r="22"/><path class="hair" d="M182,46 C186,28 214,26 222,42 C212,36 196,36 182,46 Z"/>'},
+punho:{noHand:1,art:()=>''}
+};
+
+/* Região e recorte padrão de cada grupo */
+const GD={rosto:['rosto','33 15 333 250'],cervical:['nuca','40 -10 320 240'],trapezio:['nuca','0 30 400 300'],deltoides:['costas','50 0 160 120'],peitoral:['torso','20 55 253 190'],bracos:['braco','0 40 280 210'],antebracos:['braco','170 40 230 172'],abdomen:['torso','130 50 240 180'],dorsal:['costas','40 30 280 210'],lombar:['costas','165 60 240 180'],gluteos:['costas','200 60 240 180'],quadriceps:['pernaA','0 30 300 225'],posteriores:['pernaP','0 30 300 225'],tibial:['pernaA','190 45 220 165'],panturrilha:['pernaP','190 45 220 165'],pes:['pe','0 -8 390 292']};
+/* Manobra usada como aquecimento/fechamento da região */
+const WU={rosto:0,cervical:0,trapezio:2,deltoides:0,peitoral:0,bracos:0,antebracos:0,abdomen:0,dorsal:0,lombar:0,gluteos:0,quadriceps:0,posteriores:0,tibial:3,panturrilha:0,pes:1};
+
+/* Caminho de cada manobra. t: g deslizar, r retorno, c círculos, z fricção transversal, h pontos de pressão, k amassar, tap percussão, w sacudir, x empurrar/puxar, s alongar, o rotação, limb/ghost membro. m: espelha no lado oposto. q: continuação sem número. */
+const MV={
+rosto:[
+ [{t:'g',d:'M196,90 C172,88 150,94 132,112',m:1,n:'Polegares juntos no centro da testa, logo abaixo da linha do cabelo: deslize até as têmporas.'},{t:'g',d:'M196,104 C174,103 154,108 134,124',m:1,n:'Volte ao centro sem pressão e repita um pouco mais abaixo.'},{t:'g',d:'M196,116 C178,114 160,116 140,134',m:1,n:'Termine com uma passada logo acima das sobrancelhas.'}],
+ [{t:'c',p:'130,116 126,140',m:1,r:6,n:'Pontas dos dedos nas têmporas: círculos lentos, sem escorregar na pele, subindo e descendo devagar.'}],
+ [{t:'c',p:'198,60 174,66 152,82 136,104',m:1,r:6,n:'Dedos em garra no topo da cabeça: pequenos círculos que movem o couro cabeludo, descendo em direção às orelhas.'}],
+ [{t:'c',p:'144,180 142,214',m:1,r:5,n:'Dois dedos sobre o masseter (peça para o cliente apertar os dentes para senti-lo): círculos firmes descendo do osso da bochecha até o ângulo da mandíbula.'}],
+ [{t:'h',p:'188,123 170,118 154,125',m:1,n:'Polegares no início das sobrancelhas: pressione 3 a 5 segundos em cada ponto, caminhando até o fim delas.'}],
+ [{t:'tap',p:'198,62 166,72 142,96 132,128',m:1,n:'Toques leves e rápidos com as pontas dos dedos, como chuva, do topo da cabeça até as têmporas.'}]],
+cervical:[
+ [{t:'g',d:'M182,200 C180,180 178,162 176,146',m:1,n:'Mãos em concha sob a nuca, dedos ao lado da coluna: deslize da base do pescoço até a base do crânio.'},{t:'g',d:'M176,146 C166,142 156,138 148,132',m:1,n:'Ao chegar no crânio, abra os dedos para os lados, até atrás das orelhas.'}],
+ [{t:'k',p:'200,196 200,152',n:'Polegar de um lado e dedos do outro: pegue, aperte e solte a musculatura, subindo da base do pescoço até o crânio.'}],
+ [{t:'h',p:'186,148',m:1,n:'Pontas dos dedos na base do crânio, uma de cada lado da coluna. Sustente 60 a 90 segundos, deixando o peso da cabeça trabalhar.'}],
+ [{t:'h',p:'172,192 170,168 168,146',m:1,n:'Pince o músculo da lateral do pescoço, que vai de trás da orelha até a clavícula. Sustente cada ponto, subindo da clavícula até a orelha.'}],
+ [{t:'h',p:'178,146',m:1,n:'Mãos em concha sob a base do crânio, sustentando a cabeça.'},{t:'x',d:'M200,120 L200,36',n:'Puxe devagar na direção do topo da cabeça, sustente alguns segundos e solte.'}],
+ {cr:'0 0 400 300',s:[{t:'s',d:'M200,18 Q262,22 298,66',n:'Incline a cabeça do cliente para um lado, levando a orelha em direção ao ombro.'},{t:'x',d:'M92,222 L92,262',n:'A outra mão empurra o ombro oposto suavemente para baixo, aprofundando o alongamento.'}]}],
+trapezio:[
+ [{t:'k',p:'166,204 124,216 76,230',m:1,n:'As duas mãos pegam a faixa entre o pescoço e o ombro e amassam alternando, indo até a ponta do ombro e voltando.'}],
+ [{t:'h',p:'118,218',m:1,n:'Encontre o nódulo no meio do trapézio, entre o pescoço e a ponta do ombro. Comprima até a dor diminuir (30 a 90 segundos).'},{t:'s',d:'M200,18 Q262,22 298,66',n:'Depois alongue: incline a cabeça para o lado oposto e sustente.'}],
+ [{t:'g',d:'M170,204 C134,214 96,224 56,238',m:1,n:'Antebraço apoiado junto ao pescoço: deslize até a ponta do ombro numa passada larga e lenta.'},{t:'r',d:'M60,252 C100,242 136,230 168,218',m:1,n:'Volte sem pressão, com a mão espalmada, até o pescoço.'}],
+ [{t:'z',p:'151,230 149,252',m:1,n:'Polegar no ângulo superior da escápula, onde o levantador se prende: vai e vem curto atravessando as fibras.'}],
+ [{t:'tap',p:'166,206 120,218 74,232',m:1,n:'Mãos em concha alternadas: batidas rápidas e ocas do pescoço até o ombro.'}],
+ [{t:'h',p:'156,210 116,220 76,232',m:1,n:'Palmas no topo dos ombros: comprima e solte em ritmo, do pescoço para fora, usando o peso do corpo.'}]],
+deltoides:[
+ [{t:'c',p:'98,56 118,46 138,46',r:6,n:'Palma envolvendo o ombro: círculos amplos cobrindo a frente, o meio e a parte de trás do deltoide.'}],
+ [{t:'g',d:'M100,62 C84,44 96,24 116,38 C134,52 148,40 142,26 C134,12 116,26 106,48 C102,56 100,60 100,62',n:'Desenhe um oito contínuo: uma volta ao redor da ponta do ombro e outra sobre o braço, sem tirar as mãos.'}],
+ [{t:'z',p:'124,86 144,100',f:39,n:'Polegar logo abaixo da espinha da escápula, sobre o infraespinal: fricção curta atravessando as fibras.'}],
+ [{t:'x',d:'M116,46 L94,54',n:'Mãos lado a lado sobre o deltoide: afaste-as devagar em sentidos opostos, esticando a pele, e sustente até o tecido ceder.'},{t:'x',d:'M122,44 L148,42',q:1}],
+ [{t:'o',p:'112,40',r:24,n:'Segure o braço pelo cotovelo e pelo ombro e faça círculos amplos e lentos, dentro do conforto do cliente.'}],
+ [{t:'tap',p:'98,58 118,46 140,46',n:'Bordas das mãos alternadas: batidas rápidas sobre o deltoide para aquecer.'}]],
+peitoral:[
+ [{t:'g',d:'M150,146 C136,122 118,96 104,78',m:1,n:'Mãos no centro do peito, sobre o esterno: abra em leque em direção aos ombros, na expiração.'},{t:'g',d:'M160,146 C152,120 142,92 132,68',m:1,n:'Volte e repita abrindo em direção às axilas.'}],
+ [{t:'k',p:'132,66 150,80 166,100',m:1,n:'Polegar e dedos pegam a borda do peitoral junto à axila e amassam, indo e voltando.'}],
+ [{t:'h',p:'114,96 122,112',m:1,n:'Dedos abaixo da clavícula, perto do ombro: pressione em direção ao ombro e sustente.'},{t:'x',d:'M126,108 L106,84',m:1,q:1}],
+ {pl:'sent',cr:'110 10 200 150',s:[{t:'limb',p:'206,108 248,88 214,52',w:12},{t:'ghost',p:'206,108 166,92 200,52',w:12},{t:'art',svg:'<circle class="sk" cx="202" cy="54" r="22"/><path class="hair" d="M182,46 C186,28 214,26 222,42 C212,36 196,36 182,46 Z"/>'},{t:'s',d:'M252,84 Q212,56 170,86',n:'Cliente sentado com as mãos atrás da cabeça: segure os cotovelos e leve-os para trás devagar, na expiração. Sustente 20 a 30 segundos.'}]},
+ [{t:'h',p:'120,108 150,122',m:1,n:'Palmas sobre o peito, acima do tecido mamário: pressione na expiração e solte na inspiração.'}]],
+bracos:[
+ [{t:'g',d:'M184,150 C140,148 92,148 50,150',n:'Mãos alternadas do cotovelo até o ombro, pelo centro do braço, sempre em direção ao coração.'},{t:'r',d:'M52,186 C100,192 150,184 184,172',n:'Volte sem pressão pela lateral até o cotovelo e repita.'}],
+ [{t:'k',p:'180,150 62,150',n:'Mãos em lados opostos do braço: torça em sentidos contrários, subindo do cotovelo ao ombro.'}],
+ [{t:'w',p:'62,150 182,150',n:'Braço entre as palmas: role rápido para frente e para trás, descendo do ombro ao cotovelo.'}],
+ [{t:'z',p:'164,148 184,148',n:'Polegar logo acima da dobra do cotovelo, sobre o tendão do bíceps: vai e vem curto atravessando o tendão.'}],
+ {pl:'sent',cr:'110 0 200 150',s:[{t:'limb',p:'206,108 196,34 186,72',w:12},{t:'art',svg:'<circle class="sk" cx="202" cy="54" r="22"/><path class="hair" d="M182,46 C186,28 214,26 222,42 C212,36 196,36 182,46 Z"/>'},{t:'s',d:'M200,26 Q184,8 166,26',n:'Braço dobrado com a mão atrás da cabeça: empurre o cotovelo suavemente para trás e para baixo e sustente 20 a 30 segundos.'}]},
+ [{t:'h',p:'60,150 90,149 120,149 150,150 178,150',n:'Polegares pressionam ponto a ponto, do ombro até o cotovelo, sustentando 3 a 5 segundos.'}]],
+antebracos:[
+ [{t:'g',d:'M298,150 C262,150 228,150 198,150',n:'Polegares lado a lado no punho, na face interna: deslize até o cotovelo.'},{t:'r',d:'M198,174 C236,174 270,166 298,160',n:'Volte sem pressão pela borda e repita mais ao lado.'}],
+ [{t:'z',p:'200,130 220,132',n:'Polegar logo abaixo da saliência óssea do lado de fora do cotovelo: fricção curta atravessando os tendões.'}],
+ {pl:'mao',cr:'40 20 320 240',s:[{t:'g',d:'M200,222 C184,212 168,200 154,186',m:1,n:'Polegares no centro da palma: deslize para fora, abrindo a mão em leque.'},{t:'g',d:'M200,226 C200,208 200,190 200,166',n:'Termine com uma passada do centro até a base dos dedos.'}]},
+ {pl:'mao',cr:'40 0 320 240',s:[{t:'x',d:'M157,138 L157,40',n:'Segure a base de cada dedo, gire levemente e deslize puxando até a ponta.'},{t:'x',d:'M186,138 L186,24',q:1},{t:'x',d:'M215,138 L215,34',q:1},{t:'x',d:'M241,140 L241,64',q:1},{t:'x',d:'M126,196 L100,164',q:1}]},
+ {pl:'mao',cr:'40 40 320 240',s:[{t:'h',p:'140,174',n:'Pince o músculo entre o polegar e o indicador e sustente por alguns segundos. Evite em gestantes.'}]},
+ {pl:'punho',cr:'0 10 400 300',s:[{t:'limb',p:'10,160 240,160',w:44},{t:'limb',p:'240,160 336,160',w:30},{t:'ghost',p:'240,160 306,88',w:30},{t:'ghost',p:'240,160 306,232',w:30},{t:'s',d:'M350,150 Q346,96 320,76',n:'Estenda o punho: leve a mão para trás e sustente 20 a 30 segundos.'},{t:'s',d:'M350,170 Q346,224 320,244',n:'Depois flexione: leve a mão para a frente e sustente.'}]}],
+abdomen:[
+ [{t:'g',d:'M300,195 C260,205 222,200 214,176 C206,150 212,118 236,106 C262,96 296,102 306,122 C314,142 312,180 300,195',n:'Palma ao redor do umbigo: círculos lentos no sentido do relógio, como você vê o cliente, seguindo o trajeto do intestino.'}],
+ [{t:'h',p:'236,150 288,150',n:'Mãos paradas sobre o abdômen, uma acima e outra abaixo do umbigo, por algumas respirações.'}],
+ [{t:'k',p:'214,104 300,96',m:1,n:'Mãos na lateral da cintura: puxe o tecido em direção ao centro, alternando as mãos.'}],
+ [{t:'h',p:'262,190 222,176 220,124 262,110 302,124 302,176',n:'Pressione suavemente cada ponto ao redor do umbigo, no sentido do relógio, sempre na expiração.'}],
+ [{t:'h',p:'190,134 208,116 226,100',m:1,n:'Dedos sob a borda das costelas: entre devagar na expiração, do centro para a lateral.'}]],
+dorsal:[
+ [{t:'g',d:'M300,138 C240,138 150,138 84,140',m:1,n:'Mãos espalmadas ao lado da coluna, na lombar: deslize até a base do pescoço.'},{t:'g',d:'M84,140 C90,112 94,90 100,72',m:1,n:'Abra sobre os ombros, contornando as escápulas.'},{t:'r',d:'M106,76 C160,78 230,92 298,100',m:1,n:'Volte pelas laterais do tronco, com pressão leve, até o ponto de partida.'}],
+ [{t:'g',d:'M292,126 C232,124 168,120 116,110',m:1,n:'Antebraço ao lado da coluna: passada larga e lenta da lombar até a escápula.'},{t:'g',d:'M292,110 C240,100 188,92 138,72',m:1,n:'Repita mais para fora, em direção à axila, como uma onda.'}],
+ [{t:'z',p:'112,130 172,126',f:90,n:'Polegares entre a coluna e a borda interna da escápula: vai e vem curto, descendo ao longo de toda a borda.'}],
+ [{t:'h',p:'118,118 146,116 172,114',m:1,n:'Com o braço do cliente apoiado nas costas, a escápula se eleva: encaixe os dedos sob a borda interna e sustente cada ponto.'}],
+ [{t:'g',d:'M136,72 C176,80 216,90 252,96',m:1,n:'Antebraço logo abaixo da axila: desça lentamente pela lateral do tronco até a cintura.'}],
+ [{t:'h',p:'92,134 122,134 152,134 182,134 212,134 242,134 272,134',m:1,n:'Palmas dos dois lados da coluna: comprima e solte, caminhando dos ombros até a lombar.'}],
+ [{t:'tap',p:'112,106 170,98 232,108',m:1,n:'Bordas das mãos alternadas: batidas rápidas sobre a musculatura, nunca sobre a coluna ou os rins.'}],
+ [{t:'h',p:'88,140 108,140 128,140 148,140 168,140 188,140 208,140 228,140',m:1,n:'Polegares a dois dedos da coluna: pressione cada ponto, descendo vértebra por vértebra.'}]],
+lombar:[
+ [{t:'g',d:'M322,140 C304,126 286,110 272,92',m:1,n:'Mãos sobre o sacro: abra em leque até as últimas costelas.'},{t:'g',d:'M322,144 C298,138 274,132 250,126',m:1,n:'Repita em direção ao meio das costas, ao lado da coluna.'}],
+ [{t:'k',p:'250,110 302,102',m:1,n:'Mãos na faixa entre a última costela e o osso do quadril: amassem alternando.'}],
+ [{t:'h',p:'282,112',m:1,n:'Localize o ponto tenso na lateral da lombar, entre a costela e o quadril. Comprima com o cotovelo até a dor reduzir.'}],
+ [{t:'x',d:'M290,150 L332,150',n:'Mãos cruzadas em X sobre a lombar: afaste-as devagar, uma em direção aos pés e a outra em direção à cabeça. Sustente 90 segundos.'},{t:'x',d:'M270,150 L226,150',q:1}],
+ [{t:'h',p:'285,150',n:'Compressa ou toalha morna sobre a lombar, com as mãos paradas por cima por alguns minutos.'}],
+ {pl:'torso',cr:'90 10 390 292',s:[{t:'s',d:'M440,205 Q476,150 424,90',n:'Dobre o joelho do cliente e leve-o para o lado oposto, cruzando o corpo, até o limite confortável.'},{t:'h',p:'112,226',n:'A outra mão mantém o ombro do mesmo lado apoiado na maca.'}]}],
+gluteos:[
+ [{t:'c',p:'336,100 364,108 386,128',m:1,r:8,n:'Palmas sobre o glúteo: círculos amplos e firmes cobrindo todo o músculo.'}],
+ [{t:'h',p:'338,98 362,110 384,128',m:1,n:'Punho solto: comprima e solte em ritmo, cobrindo todo o glúteo.'}],
+ [{t:'h',p:'360,120',m:1,n:'Ponto no centro do glúteo, a meio caminho entre o sacro e a lateral do quadril: sustente até a tensão ceder. Alivie se surgir choque ou formigamento.'}],
+ [{t:'g',d:'M320,102 C332,90 346,84 364,82',m:1,n:'Cotovelo logo abaixo da borda do osso do quadril: deslize devagar em direção à lateral.'}],
+ [{t:'w',p:'362,72 362,228',n:'Mãos sobre o quadril: balance de um lado para o outro em ritmo suave.'}],
+ {pl:'lado',cr:'150 40 250 188',s:[{t:'ghost',p:'252,186 238,120 292,102',w:22},{t:'s',d:'M320,184 Q306,120 248,112',n:'Dobre o joelho, cruze a perna sobre a outra e leve o joelho em direção ao ombro oposto. Sustente 20 a 30 segundos.'}]}],
+quadriceps:[
+ [{t:'g',d:'M188,150 C140,150 86,150 32,150',n:'Mãos alternadas do joelho até o quadril, pelo centro da coxa.'},{t:'r',d:'M34,102 C90,96 146,112 188,124',n:'Volte sem pressão pelas laterais até o joelho.'}],
+ [{t:'k',p:'180,150 40,150',n:'Mãos em lados opostos da coxa: amassem alternando, subindo do joelho ao quadril.'}],
+ [{t:'g',d:'M192,186 C146,200 92,212 36,214',n:'Punho solto na lateral da coxa, sobre a banda iliotibial: deslize lento do joelho ao quadril.'}],
+ [{t:'tap',p:'40,150 110,150 180,150',n:'Mãos em concha alternadas: batidas rápidas percorrendo toda a coxa.'}],
+ [{t:'h',p:'184,150 150,150 116,150 82,150 48,150',n:'Palmas comprimem e soltam, do joelho ao quadril, com o peso do corpo.'}],
+ [{t:'w',p:'110,84 110,216',n:'Segure a coxa e sacuda suavemente de um lado para o outro.'}]],
+posteriores:[
+ [{t:'g',d:'M194,150 C150,150 100,148 52,146',n:'Antebraço logo acima do joelho, sem tocar a dobra: deslize até o glúteo.'}],
+ [{t:'k',p:'188,150 56,150',n:'Mãos em lados opostos: amassem e torçam em sentidos contrários, subindo pela coxa.'}],
+ [{t:'g',d:'M192,128 C150,122 100,112 54,104',n:'Antebraço entra devagar, camada por camada, pela faixa de um lado da coxa.'},{t:'g',d:'M192,172 C150,178 100,188 54,196',n:'Repita pela faixa do outro lado.'}],
+ [{t:'z',p:'58,136 58,164',f:0,n:'Polegares logo abaixo da dobra do glúteo, onde os músculos se prendem: fricção curta atravessando as fibras.'}],
+ {pl:'lado',cr:'160 20 240 180',s:[{t:'ghost',p:'252,188 294,130 330,80',w:22},{t:'s',d:'M386,186 Q382,108 338,74',n:'Eleve a perna estendida até o limite confortável, sem dobrar o joelho, e sustente 20 a 30 segundos.'},{t:'h',p:'300,176',n:'A outra mão fica logo acima do joelho, mantendo a perna reta.'}]},
+ [{t:'w',p:'120,82 120,218',n:'Segure a coxa e sacuda rápido e solto, de um lado para o outro.'}]],
+tibial:[
+ [{t:'g',d:'M344,160 C300,162 262,164 240,164',n:'Polegares no músculo ao lado do osso da canela: deslize do tornozelo até o joelho.'}],
+ [{t:'z',p:'330,160 244,166',n:'Fricção curta ao lado da tíbia, subindo do tornozelo ao joelho. Nunca sobre o osso.'}],
+ [{t:'h',p:'254,164',n:'Quatro dedos abaixo da patela, ao lado da tíbia: pressão sustentada.'}],
+ [{t:'g',d:'M356,172 C316,176 276,180 240,176',n:'Passadas muito leves do pé até o joelho, com as mãos envolvendo a perna.'}],
+ [{t:'o',p:'374,150',r:22,n:'Segure o tornozelo e gire o pé em círculos amplos, nos dois sentidos.'}]],
+panturrilha:[
+ [{t:'g',d:'M366,150 C322,150 272,150 240,150',n:'Mãos alternadas do calcanhar até a panturrilha, parando antes da dobra do joelho.'},{t:'r',d:'M240,112 C274,102 318,112 358,136',n:'Volte sem pressão pelas laterais.'}],
+ [{t:'k',p:'330,150 246,150',n:'Palmas pegam a panturrilha pelos lados e amassam, subindo em direção ao joelho.'}],
+ [{t:'h',p:'266,132 266,168',n:'Pontos tensos no centro de cada lado da panturrilha: comprima até a dor reduzir.'}],
+ [{t:'z',p:'372,150 348,150',n:'Polegar e indicador dos lados do tendão: fricção curta, subindo do calcanhar.'}],
+ [{t:'w',p:'290,110 290,190',n:'Sacuda a panturrilha de um lado para o outro.'},{t:'tap',p:'246,150 336,150',n:'Termine com batidas leves ao longo do músculo.'}],
+ {pl:'lado',cr:'300 120 120 90',s:[{t:'ghost',p:'384,202 366,164',w:14},{t:'s',d:'M392,160 Q386,144 370,154',n:'Apoie a mão na sola e empurre os dedos do pé em direção à canela. Sustente 20 a 30 segundos.'}]}],
+pes:[
+ [{t:'g',d:'M200,268 C200,210 200,150 200,90',n:'Envolva o pé na toalha morna e deslize do calcanhar aos dedos.'},{t:'h',p:'200,130 200,220',n:'Pressione envolvendo o pé com as duas mãos, por alguns segundos em cada ponto.'}],
+ [{t:'g',d:'M172,250 C150,206 144,156 158,100',n:'Polegares do calcanhar até a base do dedão, pelo arco do pé.'},{t:'g',d:'M214,250 C216,204 214,154 212,100',n:'Repita pelo centro da sola.'}],
+ [{t:'h',p:'200,244 200,220 200,196 200,172 200,148 200,124 200,100',n:'Polegar avança em passos curtos do calcanhar aos dedos. Repita em fileiras até cobrir a sola.'}],
+ [{t:'z',p:'196,238 196,204',n:'Polegar junto ao calcanhar, na faixa central da sola: fricção curta e firme atravessando a fáscia.'}],
+ [{t:'x',d:'M164,62 L164,4',n:'Segure cada dedo, gire e puxe suavemente até a ponta.'},{t:'x',d:'M198,48 L198,6',q:1},{t:'x',d:'M222,52 L222,14',q:1},{t:'x',d:'M243,60 L243,26',q:1},{t:'x',d:'M260,74 L260,42',q:1}],
+ [{t:'o',p:'200,166',r:44,n:'Segure o calcanhar e o dorso do pé e gire o pé inteiro em círculos lentos, nos dois sentidos.'}]]
+};
+
+
+/* ---------- Manobras da apostila (Carlos Gusmão, p. 24 a 28) ---------- */
+MOT.vibrar='Tremor fino e rápido com a mão apoiada, sem deslizar sobre a pele.';
+REPS.vibrar='20 a 30 segundos';
+const spiral=(cx,cy,r0,r1,turns)=>{const s=[],N=Math.round(turns*24);for(let k=0;k<=N;k++){const t=k/N,a=-Math.PI/2+t*turns*2*Math.PI,r=r0+(r1-r0)*t;s.push([+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)])}return s};
+const MAO_BASE='<path class="sk" d="M158,262 L154,300 L246,300 L242,262 Z"/>'+[[145,52,24,98],[174,36,25,114],[203,46,24,104],[231,76,21,76]].map(([x,y,w,h])=>`<rect class="sk" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>`).join('')
+ +'<path class="sk" d="M152,236 C130,222 108,198 98,178 C92,164 100,152 112,156 C124,162 142,184 160,204 Z"/><path class="sk" d="M140,152 C140,142 150,136 160,138 L250,140 C258,142 262,150 262,160 L258,240 C255,258 240,268 220,268 L180,268 C160,268 146,256 144,240 Z"/>';
+const PE_BASE=[[164,40,17],[198,32,12],[222,38,11],[243,48,10],[260,64,9]].map(([x,y,r])=>`<circle class="sk" cx="${x}" cy="${y}" r="${r}"/>`).join('')+'<path class="sk" d="M176,282 C146,280 132,256 134,222 C136,186 126,152 128,118 C130,82 150,62 178,60 L238,62 C262,66 274,86 270,116 C266,154 258,194 252,228 C246,262 228,282 200,284 Z"/>';
+const CORPO=(arr,extra)=>`<g class="skinfig" transform="translate(4,235) scale(.85) rotate(-90)">${fig(arr,extra,null).replace(/class="rg[^"]*" data-g="[^"]*"/g,'class="sk"').replace(/<title>[^<]*<\/title>/g,'')}</g>`;
+Object.assign(PL,{
+ ladoB:{noHand:1,art:()=>TABLE+'<circle class="sk" cx="46" cy="182" r="22"/><path class="sk" d="M40,202 L46,210 L52,202 Z"/>'+SIDE.split('<path').slice(0,-2).join('<path')+limb('98,184 232,192',13)},
+ maoD:{ax:'x',art:()=>MAO_BASE+[[157,150,166,262],[186,140,190,262],[215,142,212,262],[241,150,234,258]].map(([a,b,c,d])=>LM(`M${a},${b} L${c},${d}`)).join('')+[[157,150],[186,142],[215,144],[241,152]].map(([x,y])=>`<circle class="lm2" cx="${x}" cy="${y}" r="5"/>`).join(''),
+  reg:{antebracos:'M140,152 C140,142 150,136 160,138 L250,140 C258,142 262,150 262,160 L258,240 C255,258 240,268 220,268 L180,268 C160,268 146,256 144,240 Z'}},
+ peD:{art:()=>PE_BASE+[[164,62,182,262],[198,46,200,262],[222,52,214,258],[243,60,226,250]].map(([a,b,c,d])=>LM(`M${a},${b} L${c},${d}`)).join('')+'<circle class="lm2" cx="146" cy="262" r="6"/><circle class="lm2" cx="254" cy="250" r="6"/>',
+  reg:{pes:'M176,282 C146,280 132,256 134,222 C136,186 126,152 128,118 C130,82 150,62 178,60 L238,62 C262,66 274,86 270,116 C266,154 258,194 252,228 C246,262 228,282 200,284 Z'}},
+ corpoB:{ax:'y',art:()=>CORPO(BACK,SPINE)},
+ corpoF:{ax:'y',art:()=>CORPO(FRONT,ABS)}
+});
+const corpo={id:'corpo',n:'Corpo inteiro',m:'Costas, glúteos, pernas e braços numa só passada',i:'Manobras longas que ligam o corpo inteiro, usadas para abrir e fechar a sessão.',c:'Toque leve e contínuo. Não pressione a coluna nem a parte de trás dos joelhos.',x:[]};
+G.push(corpo);byId.corpo=corpo;K.corpo=[];MV.corpo=[];GD.corpo=['corpoB','-10 -4 420 315'];WU.corpo=1;
+
+const APO=[
+/* Costas (de bruços) */
+{g:'dorsal',n:'Deslizamento do pescoço à lombar',t:'Relaxante',p:2,k:'palma descer b',d:'Mãos espalmadas (ou antebraços) descem ao lado da coluna, da base do pescoço até a lombar, e voltam pelas laterais do tronco até terminar na cervical.',
+ s:[{t:'g',d:'M82,140 C150,138 240,138 300,138',m:1,n:'Mãos espalmadas na base do pescoço, uma de cada lado da coluna: desça até a lombar. Pode usar os antebraços.'},{t:'g',d:'M300,138 C306,120 304,104 296,96',m:1,n:'Na lombar, abra as mãos para as laterais.'},{t:'g',d:'M292,98 C230,90 160,76 104,72',m:1,n:'Suba pelas laterais do tronco até os ombros.'},{t:'g',d:'M104,72 C92,96 84,120 80,140',m:1,n:'Contorne os ombros e termine na cervical.'}]},
+{g:'dorsal',n:'Deslizamento da lombar ao ombro (curto, longo e profundo)',t:'Sueca',p:3,k:'palma subir b',d:'Do mesmo lado do corpo, três passadas da lombar em direção ao ombro: uma curta, uma longa e uma profunda, com o peso do corpo.',
+ s:[{t:'g',d:'M296,128 C250,126 210,122 180,116',n:'Passada curta: da lombar até o meio das costas.'},{t:'g',d:'M298,116 C230,108 150,94 104,70',n:'Passada longa: da lombar até o ombro.'},{t:'g',d:'M296,138 C230,134 160,128 112,102',n:'Passada profunda: caminho parecido, mais lenta e com o peso do corpo.'}]},
+{g:'trapezio',n:'Amassamento do deltoide e trapézio',t:'Sueca',p:3,k:'duas amassar b',d:'As duas mãos amassam o trapézio de um lado, da base do pescoço até o ombro, e seguem amassando o deltoide. Depois repita do outro lado.',
+ s:{pl:'costas',cr:'30 10 200 150',s:[{t:'k',p:'76,136 90,106 100,80',n:'Amasse o trapézio a partir da base do pescoço, subindo até o ombro.'},{t:'k',p:'104,58 124,44 140,42',n:'Continue amassando o deltoide, envolvendo a ponta do ombro.'}]}},
+{g:'dorsal',n:'Movimentação da escápula',t:'Sueca',p:2,k:'duas circulo b',d:'Com uma mão sob o ombro e a outra na borda da escápula, mova a escápula em círculos, para cima e para baixo, soltando-a das costelas.',
+ s:[{t:'o',p:'142,100',r:30,n:'Uma mão sob o ombro e a outra na borda da escápula: mova a escápula em círculos lentos, nos dois sentidos.'},{t:'h',p:'118,118 146,116',n:'Em seguida, encaixe os dedos sob a borda interna e solte a musculatura.'}]},
+{g:'dorsal',n:'Amassamento do lado oposto e paravertebral',t:'Sueca',p:3,k:'duas amassar b',d:'Do lado oposto ao terapeuta, amasse a musculatura ao longo da coluna, subindo da lombar até a escápula.',
+ s:[{t:'k',p:'300,166 220,166 140,166 96,164',n:'Do lado oposto, amasse a musculatura ao lado da coluna, subindo da lombar até a escápula.'}]},
+{g:'dorsal',n:'Deslizamento com mãos alternadas da lombar ao trapézio',t:'Relaxante',p:2,k:'palma subir b',d:'Uma mão segue a outra em passadas curtas e contínuas, da lombar até o trapézio, sem perder o contato.',
+ s:[{t:'g',d:'M300,120 C240,116 160,104 92,112',m:1,n:'Uma mão após a outra, em passadas curtas e contínuas, da lombar até o trapézio.'}]},
+{g:'lombar',n:'Deslizamento lateral da lombar',t:'Relaxante',p:2,k:'duas lateral b',d:'As duas mãos partem da coluna e deslizam ao mesmo tempo para as laterais da lombar, dos dois lados.',
+ s:[{t:'g',d:'M282,144 C282,124 282,104 280,84',m:1,n:'Mãos no centro da lombar, uma de cada lado da coluna: deslize ao mesmo tempo para as laterais.'}]},
+{g:'lombar',n:'Fricção da lombar',t:'Sueca',p:3,k:'polegar circulo b',d:'Polegares ou pontas dos dedos fazem pequenos círculos firmes na musculatura da lombar, ao lado da coluna.',
+ s:[{t:'c',p:'256,134 300,134',m:1,r:5,n:'Pequenos círculos firmes ao lado da coluna, da altura da última costela até o sacro.'}]},
+{g:'dorsal',n:'Fricção com polegares no paravertebral',t:'Sueca',p:3,k:'polegar circulo b',d:'Polegares fazem pequenos círculos firmes na musculatura ao lado da coluna, descendo vértebra por vértebra.',
+ s:[{t:'c',p:'90,140 300,140',m:1,r:5,n:'Polegares a dois dedos da coluna: pequenos círculos firmes, descendo do pescoço até a lombar.'}]},
+{g:'dorsal',n:'Deslizamento suave geral das costas',t:'Relaxante',p:1,k:'palma subir b',d:'Passadas leves e lentas cobrindo todas as costas, para acalmar a região antes de mudar de área.',
+ s:[{t:'g',d:'M300,136 C230,136 150,136 90,138',m:1,n:'Passadas leves da lombar até os ombros.'},{t:'g',d:'M96,74 C160,76 230,90 296,98',m:1,n:'Desça pelas laterais com o mesmo toque leve.'}]},
+/* Glúteos */
+{g:'gluteos',n:'Deslizamento em 8 nos glúteos',t:'Relaxante',p:2,k:'palma circulo b',d:'As mãos desenham um oito contínuo sobre os dois glúteos, cruzando sobre o sacro.',
+ s:[{t:'g',d:'M334,150 C340,112 390,100 396,124 C402,146 366,152 334,150 C366,148 402,154 396,176 C390,200 340,188 334,150',n:'Desenhe um oito contínuo: uma volta em cada glúteo, cruzando sobre o sacro.'}]},
+{g:'gluteos',n:'Amassamento do glúteo',t:'Sueca',p:3,k:'duas amassar b',d:'As duas mãos amassam todo o glúteo de um lado. Depois repita do outro lado.',
+ s:[{t:'k',p:'338,204 362,192 386,174',n:'Amasse todo o glúteo, alternando as mãos. Depois troque de lado.'}]},
+{g:'gluteos',n:'Pressão de polegares nas chanfraduras ciáticas',t:'Sueca',p:3,k:'polegar sustentar b',d:'Polegares pressionam, ponto a ponto, a linha que vai da borda do sacro até a lateral do quadril, onde passa o nervo ciático.',
+ s:[{t:'h',p:'340,132 356,124 372,116',m:1,n:'Polegares pressionam ponto a ponto, da borda do sacro em direção à lateral do quadril. Alivie se surgir choque ou formigamento.'}]},
+/* Membro inferior (de bruços) */
+{g:'posteriores',n:'Deslizamento da perna à coxa',t:'Relaxante',p:2,k:'palma subir b',d:'Mãos espalmadas sobem do tornozelo até o glúteo numa passada contínua, aliviando a pressão ao passar atrás do joelho.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M366,150 C300,150 240,150 200,150 C150,150 100,148 52,146',n:'Do tornozelo até o glúteo numa só passada, aliviando a pressão atrás do joelho.'},{t:'r',d:'M54,96 C140,96 260,104 362,134',n:'Volte sem pressão pela lateral.'}]}},
+{g:'posteriores',n:'Deslizamento firme sobre a coxa',t:'Sueca',p:3,k:'palma subir b',d:'Passadas firmes do joelho até o glúteo, usando o peso do corpo.',
+ s:[{t:'g',d:'M192,140 C150,136 100,130 54,126',n:'Passada firme do joelho ao glúteo.'},{t:'g',d:'M192,162 C150,166 100,172 54,176',n:'Repita pela outra metade da coxa.'}]},
+{g:'posteriores',n:'Amassamento da coxa interna',t:'Sueca',p:3,k:'duas amassar b',d:'Amasse a parte interna da coxa, subindo do joelho em direção ao quadril, sem chegar à virilha.',
+ s:[{t:'k',p:'188,180 120,196 70,204',n:'Amasse a parte interna da coxa, subindo do joelho até um palmo abaixo da virilha.'}]},
+{g:'posteriores',n:'Amassamento geral da coxa',t:'Sueca',p:3,k:'duas amassar b',d:'Amasse toda a coxa em três faixas, de fora para dentro, sempre do joelho em direção ao glúteo.',
+ s:[{t:'k',p:'188,124 120,110 60,102',n:'Amasse a faixa de fora da coxa, subindo até o glúteo.'},{t:'k',p:'188,150 60,150',n:'Depois a faixa do meio.'},{t:'k',p:'188,176 120,190 60,198',n:'E por fim a faixa de dentro.'}]},
+{g:'posteriores',n:'Deslizamento sobre a coxa',t:'Relaxante',p:2,k:'palma subir b',d:'Passadas leves do joelho ao glúteo para acalmar a região depois do amassamento.',
+ s:[{t:'g',d:'M192,150 C150,150 100,148 54,146',n:'Passada leve do joelho até o glúteo.'},{t:'r',d:'M56,104 C110,110 160,124 194,130',n:'Volte sem pressão pela lateral.'}]},
+{g:'posteriores',n:'Fricção suave na fossa poplítea',t:'Relaxante',p:1,k:'dedos circulo b',d:'Pontas dos dedos fazem círculos muito leves atrás do joelho. Nunca pressione: ali passam nervos e vasos.',
+ s:{cr:'120 60 200 150',s:[{t:'c',p:'218,132 218,168',r:5,n:'Círculos muito leves com as pontas dos dedos atrás do joelho, sem pressão.'}]}},
+{g:'panturrilha',n:'Deslizamento firme com polegares na panturrilha',t:'Sueca',p:3,k:'polegar subir b',d:'Polegares lado a lado sobem do tendão de Aquiles até abaixo do joelho, com pressão firme, em três faixas.',
+ s:[{t:'g',d:'M360,150 C320,150 280,150 244,150',n:'Polegares no tendão de Aquiles: suba pelo centro da panturrilha até abaixo do joelho.'},{t:'g',d:'M356,142 C320,132 280,124 244,128',n:'Repita pela metade de um lado.'},{t:'g',d:'M356,158 C320,168 280,176 244,172',n:'E pela metade do outro lado.'}]},
+{g:'panturrilha',n:'Fricção da panturrilha',t:'Sueca',p:3,k:'polegar circulo b',d:'Pequenos círculos firmes com os polegares por toda a panturrilha, subindo em direção ao joelho.',
+ s:[{t:'c',p:'340,140 250,132',r:5,n:'Círculos firmes, subindo por uma metade da panturrilha.'},{t:'c',p:'340,160 250,168',r:5,n:'Repita pela outra metade.'}]},
+{g:'panturrilha',n:'Movimentação da panturrilha (perna a 90°)',t:'Sueca',p:2,k:'duas sacudir b',d:'Dobre o joelho do cliente até a perna ficar na vertical e balance a panturrilha entre as mãos, de um lado para o outro.',
+ s:{pl:'ladoB',cr:'190 60 210 157.5',s:[{t:'ghost',p:'324,194 384,196',w:16},{t:'limb',p:'320,194 324,108',w:20},{t:'limb',p:'318,104 354,100',w:12},{t:'s',d:'M386,184 Q384,116 342,94',n:'Dobre o joelho até a perna ficar na vertical (90°).'},{t:'w',p:'298,150 346,150',a:6,n:'Segure a panturrilha entre as palmas e balance de um lado para o outro.'}]}},
+{g:'panturrilha',n:'Movimentação do joelho e alongamento da panturrilha',t:'Sueca',p:2,k:'palma alongar b',d:'Dobre e estenda o joelho algumas vezes. Com a perna na vertical, empurre a sola do pé em direção à maca para alongar a panturrilha.',
+ s:{pl:'ladoB',cr:'190 60 210 157.5',s:[{t:'ghost',p:'324,194 384,196',w:16},{t:'limb',p:'320,194 324,108',w:20},{t:'limb',p:'318,104 354,100',w:12},{t:'s',d:'M386,184 Q384,116 342,94',n:'Dobre e estenda o joelho algumas vezes, devagar.'},{t:'s',d:'M366,86 Q380,100 368,118',n:'Com a perna na vertical, empurre a sola do pé, levando os dedos em direção à maca, e sustente.'}]}},
+{g:'quadriceps',n:'Alongamento do quadríceps (de bruços)',t:'Sueca',p:2,k:'palma alongar b',d:'Com o cliente de bruços, dobre o joelho e leve o calcanhar em direção ao glúteo até o limite confortável. Sustente.',
+ s:{pl:'ladoB',cr:'180 50 220 165',s:[{t:'ghost',p:'324,194 384,196',w:16},{t:'limb',p:'320,194 276,128',w:20},{t:'limb',p:'272,126 302,106',w:12},{t:'s',d:'M388,182 Q378,104 312,94',n:'Leve o calcanhar em direção ao glúteo até o limite confortável e sustente 20 a 30 segundos.'},{t:'h',p:'288,176',n:'A outra mão apoia a parte de trás da coxa.'}]}},
+{g:'posteriores',n:'Torção da panturrilha à coxa',t:'Sueca',p:3,k:'duas amassar b',d:'Mãos em lados opostos torcem a musculatura em sentidos contrários, subindo do tornozelo até a coxa.',
+ s:{cr:'0 0 400 300',s:[{t:'k',p:'360,150 240,150',n:'Mãos em lados opostos: torça a panturrilha subindo do tornozelo.'},{t:'k',p:'196,150 60,150',n:'Passe pelo joelho sem pressão e continue torcendo a coxa até o glúteo.'}]}},
+{g:'posteriores',n:'Deslizamento dos pés à coxa',t:'Relaxante',p:1,k:'palma subir b',d:'Passada final longa e leve, do pé até o glúteo, ligando toda a perna.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M392,150 C330,150 260,150 200,150 C150,150 100,148 40,146',n:'Do pé até o glúteo numa passada contínua e leve.'},{t:'r',d:'M44,96 C140,96 260,104 380,138',n:'Volte sem pressão pela lateral até o pé.'}]}},
+/* Corpo inteiro */
+{g:'corpo',n:'Vibração em todo o corpo',t:'Relaxante',p:1,k:'palma vibrar b',d:'Mãos espalmadas fazem um tremor fino e rápido, percorrendo o corpo inteiro, das costas aos pés.',
+ s:[{t:'w',p:'70,138 210,138 300,134 376,134',a:3,m:1,n:'Mãos apoiadas fazendo um tremor fino, percorrendo das costas até os pés.'}]},
+{g:'corpo',n:'Deslizamento da escápula aos pés',t:'Relaxante',p:2,k:'antebraco descer b',d:'Mãos e antebraços deslizam das escápulas até os pés, dos dois lados do corpo, numa passada longa.',
+ s:[{t:'g',d:'M104,132 C160,134 220,134 260,134 C300,134 340,134 382,134',m:1,n:'Mãos e antebraços nas escápulas: deslize pelas costas, glúteos e pernas até os pés, dos dois lados ao mesmo tempo.'}]},
+{g:'corpo',n:'Deslizamento dos glúteos à escápula e aos pés',t:'Relaxante',p:2,k:'duas lateral b',d:'As mãos partem juntas dos glúteos: uma sobe até a escápula e a outra desce até os pés, ao mesmo tempo. Depois voltam e se encontram nos glúteos.',
+ s:[{t:'g',d:'M214,136 C180,136 140,134 104,130',n:'Mãos juntas nos glúteos: uma sobe até a escápula enquanto a outra desce até os pés.'},{t:'g',d:'M226,136 C280,136 330,134 382,134',q:1},{t:'r',d:'M104,122 C150,124 190,126 212,128',n:'Volte com as duas mãos até elas se encontrarem nos glúteos.'},{t:'r',d:'M382,126 C330,126 270,128 228,128',q:1}]},
+{g:'corpo',n:'Deslizamento final dos pés às mãos',t:'Relaxante',p:1,k:'palma subir s',d:'Passada única e leve, de barriga para cima: sobe do pé pela perna e pela lateral do tronco, passa pelo ombro e desce pelo braço até a mão. Um lado de cada vez.',
+ s:{pl:'corpoF',s:[{t:'g',d:'M384,134 C330,134 260,134 222,132 C180,128 130,118 92,112 C80,100 90,92 110,92 C160,92 200,92 238,92',n:'Suba do pé pela perna e pela lateral do tronco até o ombro, contorne-o e desça pelo braço até a mão.'},{t:'g',d:'M384,166 C330,166 260,166 222,168 C180,172 130,182 92,188 C80,200 90,208 110,208 C160,208 200,208 238,208',n:'Repita do outro lado.'}]}},
+/* Pés (barriga para cima) */
+{g:'pes',n:'Deslizamento do dorso e da sola ao mesmo tempo',t:'Relaxante',p:2,k:'duas descer s',d:'Uma mão no dorso e outra na sola deslizam juntas, dos dedos até o tornozelo.',
+ s:[{t:'g',d:'M200,80 C200,140 200,200 200,268',n:'Uma mão na sola e outra no dorso do pé: deslize ao mesmo tempo dos dedos até o tornozelo.'}]},
+{g:'pes',n:'Deslizamento firme com a mão fechada na sola',t:'Sueca',p:3,k:'punho subir s',d:'Punho solto desliza firme pela sola, do calcanhar até a base dos dedos.',
+ s:[{t:'g',d:'M200,262 C200,200 200,150 200,96',n:'Punho solto no calcanhar: deslize firme até a base dos dedos.'},{t:'g',d:'M166,240 C150,196 146,150 160,100',n:'Repita pelo arco do pé.'}]},
+{g:'pes',n:'Fricção no dorso do pé',t:'Sueca',p:2,k:'polegar circulo s',d:'Polegares fazem pequenos círculos entre os ossos do dorso do pé, dos dedos até o tornozelo.',
+ s:{pl:'peD',s:[{t:'c',p:'182,80 190,240',r:5,n:'Círculos com os polegares entre os ossos do dorso, dos dedos até o tornozelo.'},{t:'c',p:'212,84 210,240',r:5,n:'Repita nos espaços seguintes.'}]}},
+{g:'pes',n:'Flexão e extensão do pé',t:'Sueca',p:2,k:'duas alongar s',d:'Segure o calcanhar e leve o pé para cima (dedos em direção à canela) e depois para baixo (ponta do pé esticada), devagar.',
+ s:{pl:'lado',cr:'262 90 152 114',s:[{t:'s',d:'M390,156 Q382,140 366,150',n:'Flexão: leve os dedos em direção à canela e sustente alguns segundos.'},{t:'s',d:'M402,166 Q418,172 412,192',n:'Extensão: estique a ponta do pé para longe e sustente.'}]}},
+{g:'pes',n:'Deslizamento final do pé',t:'Relaxante',p:1,k:'duas descer s',d:'Passadas leves envolvendo todo o pé, dos dedos ao tornozelo, para fechar a região.',
+ s:[{t:'g',d:'M168,92 C150,150 150,210 176,268',n:'Mãos envolvendo o pé: deslize dos dedos ao tornozelo pelas laterais.'},{t:'g',d:'M240,92 C262,150 254,210 226,268',q:1}]},
+/* Perna e coxa (barriga para cima) */
+{g:'quadriceps',n:'Deslizamento do pé à coxa',t:'Relaxante',p:2,k:'palma subir s',d:'Passada longa e contínua do pé até o quadril, leve ao passar sobre o joelho.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M392,150 C330,152 270,160 236,162 C200,158 120,150 30,150',n:'Do pé ao quadril numa passada contínua, leve sobre o joelho.'},{t:'r',d:'M34,100 C120,96 230,110 350,132',n:'Volte sem pressão pelas laterais.'}]}},
+{g:'tibial',n:'Fricção nas laterais da perna',t:'Sueca',p:3,k:'polegar circulo s',d:'Pequenos círculos com os polegares nas duas laterais da perna, do tornozelo ao joelho, sem pressionar o osso da canela.',
+ s:[{t:'c',p:'340,164 244,170',r:5,n:'Círculos de um lado da canela, do tornozelo ao joelho.'},{t:'c',p:'340,130 244,126',r:5,n:'Repita do outro lado, sem tocar o osso.'}]},
+{g:'quadriceps',n:'Deslizamento com polegares em torno da patela',t:'Relaxante',p:2,k:'polegar circulo s',d:'Polegares contornam a patela, um de cada lado, encontrando-se acima dela.',
+ s:{cr:'154 90 120 90',s:[{t:'g',d:'M214,174 C198,172 194,160 194,150 C194,138 200,130 212,126',n:'Polegares abaixo da patela: contorne cada lado até se encontrarem acima dela.'},{t:'g',d:'M216,174 C232,172 236,160 236,150 C236,138 230,130 218,126',q:1}]}},
+{g:'quadriceps',n:'Movimentação da patela',t:'Sueca',p:1,k:'pinca lateral s',d:'Com a perna relaxada, segure a patela com os dedos e mova-a suavemente para cima, para baixo e para os lados.',
+ s:{cr:'154 90 120 90',s:[{t:'x',d:'M214,138 L214,112',n:'Segure a patela e mova-a suavemente nas quatro direções, sem forçar.'},{t:'x',d:'M214,162 L214,188',q:1},{t:'x',d:'M202,150 L180,150',q:1},{t:'x',d:'M226,150 L248,150',q:1}]}},
+{g:'quadriceps',n:'Amassamento interno da coxa',t:'Sueca',p:3,k:'duas amassar s',d:'Amasse a parte interna da coxa, do joelho até um palmo abaixo da virilha.',
+ s:[{t:'k',p:'188,124 120,108 70,100',n:'Amasse a parte interna da coxa, subindo do joelho até um palmo abaixo da virilha.'}]},
+{g:'quadriceps',n:'Amassamento da lateral da coxa',t:'Sueca',p:3,k:'duas amassar s',d:'Amasse a lateral de fora da coxa, do joelho ao quadril.',
+ s:[{t:'k',p:'188,178 120,196 50,204',n:'Amasse a lateral de fora da coxa, subindo do joelho ao quadril.'}]},
+{g:'quadriceps',n:'Torção da coxa',t:'Sueca',p:3,k:'duas amassar s',d:'Mãos em lados opostos da coxa torcem a musculatura em sentidos contrários, subindo do joelho ao quadril.',
+ s:[{t:'k',p:'184,150 40,150',n:'Mãos em lados opostos: torça a coxa em sentidos contrários, subindo do joelho ao quadril.'}]},
+{g:'quadriceps',n:'Deslizamento nas duas pernas até a coxa',t:'Relaxante',p:2,k:'duas subir s',d:'As mãos deslizam ao mesmo tempo nas duas pernas, dos pés até as coxas, e voltam terminando em cada dedo do pé: três vezes soltando a musculatura na volta e duas deslizando por trás das pernas.',
+ s:{pl:'corpoF',cr:'170 30 240 180',s:[{t:'g',d:'M386,134 C340,134 290,134 244,134',m:1,n:'Mãos nos dois pés ao mesmo tempo: deslize pelas pernas até as coxas.'},{t:'r',d:'M244,126 C290,126 340,126 388,128',m:1,n:'Volte até os pés soltando a musculatura (3 vezes) ou deslizando por trás das pernas (2 vezes), terminando em cada dedo.'}]}},
+/* Abdômen */
+{g:'abdomen',n:'Deslizamento do púbis ao arco das costelas',t:'Relaxante',p:1,k:'palma subir s',d:'Mãos espalmadas sobem do púbis até as costelas pelo centro do abdômen, abrem pela borda das costelas e voltam pelas laterais.',
+ s:[{t:'g',d:'M330,142 C290,142 250,142 214,138',m:1,n:'Mãos juntas acima do púbis: suba pelo centro até o arco das costelas.'},{t:'g',d:'M214,138 C222,120 228,106 236,94',m:1,n:'Abra seguindo a borda das costelas.'},{t:'r',d:'M244,90 C280,86 310,90 330,110',m:1,n:'Volte pelas laterais da cintura até o ponto de partida.'}]},
+{g:'abdomen',n:'Roda-gigante (sentido horário)',t:'Relaxante',p:2,k:'duas circulo s',d:'As mãos, uma após a outra, giram num grande círculo no sentido do relógio sobre todo o abdômen, sem perder o contato.',
+ s:[{t:'o',p:'262,150',r:62,n:'Mãos alternadas, uma passando por cima da outra, num grande círculo no sentido do relógio.'}]},
+{g:'abdomen',n:'Fricção em espiral a partir do umbigo',t:'Sueca',p:2,k:'dedos circulo s',d:'Pontas dos dedos fazem pequenos círculos partindo do umbigo, abrindo em espiral no sentido do relógio, e voltam ao umbigo.',
+ s:[{t:'c',p:spiral(262,150,10,52,1.6),r:4,n:'Pequenos círculos partindo do umbigo, abrindo em espiral no sentido do relógio.'},{t:'r',d:'M231,192 C240,176 252,162 262,152',n:'Volte ao umbigo com toque leve.'}]},
+{g:'abdomen',n:'Amassamento de todo o abdômen e laterais',t:'Sueca',p:2,k:'duas amassar s',d:'Amasse suavemente o centro do abdômen e depois as laterais da cintura, alternando as mãos.',
+ s:[{t:'k',p:'220,150 310,150',n:'Amasse suavemente o centro do abdômen.'},{t:'k',p:'214,104 300,96',m:1,n:'Depois as laterais da cintura.'}]},
+{g:'abdomen',n:'Fricção no trajeto do intestino grosso',t:'Sueca',p:2,k:'dedos circulo s',d:'Pequenos círculos com as pontas dos dedos seguindo o intestino grosso: sobe pelo lado direito do cliente, atravessa abaixo das costelas e desce pelo lado esquerdo, com atenção especial à curva final (sigmoide).',
+ s:[{t:'c',p:'314,196 226,196 226,104 300,104 320,124 330,148',r:5,n:'Pequenos círculos seguindo o intestino grosso: suba pelo lado direito do cliente, atravesse abaixo das costelas e desça pelo lado esquerdo, insistindo na curva final perto do quadril esquerdo.'}]},
+{g:'abdomen',n:'Balanço dos órgãos abdominais',t:'Relaxante',p:1,k:'duas sacudir s',d:'Mãos espalmadas nas laterais da cintura balançam o abdômen suavemente de um lado para o outro.',
+ s:[{t:'w',p:'262,90 262,210',n:'Mãos nas laterais da cintura: balance o abdômen de um lado para o outro, em ritmo suave.'}]},
+/* Tórax */
+{g:'peitoral',n:'Pata de tigre no arco das costelas',t:'Relaxante',p:2,k:'garra lateral s',d:'Dedos em garra, alternando as mãos, puxam suavemente ao longo da borda das costelas, do centro para a lateral.',
+ s:{cr:'130 50 240 180',s:[{t:'h',p:'180,140 196,124 212,110 228,96',m:1,n:'Dedos em garra, mãos alternadas, puxando suavemente ao longo da borda das costelas, do centro para a lateral.'}]}},
+{g:'peitoral',n:'Amassamento do peitoral',t:'Sueca',p:3,k:'pinca amassar s',d:'Polegar e dedos amassam o peitoral do esterno em direção à axila. Na apostila, indicado somente para clientes homens.',
+ s:[{t:'k',p:'160,130 142,104 130,74',m:1,n:'Amasse o peitoral do esterno até a axila.'}]},
+{g:'peitoral',n:'Fricção do esterno',t:'Sueca',p:2,k:'dedos circulo s',d:'Pontas dos dedos fazem pequenos círculos sobre o esterno, de cima para baixo.',
+ s:[{t:'c',p:'90,150 168,150',r:5,n:'Pequenos círculos sobre o esterno, da base do pescoço até o fim do osso.'}]},
+{g:'peitoral',n:'Deslizamento da clavícula ao pescoço',t:'Relaxante',p:2,k:'palma lateral s',d:'A mão segue a clavícula até o ombro, contorna o deltoide, sobe pela nuca e desce pela frente do pescoço. Depois repita do outro lado.',
+ s:{cr:'20 20 200 150',s:[{t:'g',d:'M86,146 C90,120 94,96 100,74',n:'Siga a clavícula do centro até o ombro.'},{t:'g',d:'M100,72 C96,52 76,52 70,70 C64,96 62,120 62,138',n:'Contorne o deltoide e suba pela lateral do pescoço até a nuca.'},{t:'g',d:'M60,146 C66,146 72,146 80,146',n:'Desça pela frente do pescoço com toque leve.'}]}},
+{g:'peitoral',n:'Deslizamento do esterno ao abdômen, ombros e cervical',t:'Relaxante',p:2,k:'duas descer s',d:'Com as duas mãos: desça pelo esterno, abra no abdômen, suba pelas laterais do tronco, abra nos ombros, contorne-os e termine na nuca.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M86,146 C130,146 200,146 260,146',m:1,n:'Mãos juntas no alto do esterno: desça até o abdômen.'},{t:'g',d:'M260,146 C268,124 272,104 274,90',m:1,n:'Abra as mãos para as laterais do abdômen.'},{t:'g',d:'M270,88 C220,80 160,68 112,62',m:1,n:'Suba pelas laterais do tronco até os ombros.'},{t:'g',d:'M108,60 C92,52 78,64 72,138',m:1,n:'Contorne os ombros e termine na nuca.'}]}},
+/* Membros superiores */
+{g:'bracos',n:'Deslizamento da mão ao ombro',t:'Relaxante',p:2,k:'palma subir s',d:'Passada longa e contínua da mão até o ombro, envolvendo o braço.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M388,150 C330,150 260,150 192,150 C140,150 90,150 40,150',n:'Da mão até o ombro numa passada contínua.'},{t:'r',d:'M44,190 C120,196 220,176 300,166',n:'Volte sem pressão pela lateral.'}]}},
+{g:'bracos',n:'Amassamento do bíceps',t:'Sueca',p:3,k:'pinca amassar s',d:'Polegar e dedos amassam o bíceps, do cotovelo até o ombro.',
+ s:[{t:'k',p:'182,136 140,128 80,128',n:'Amasse o bíceps, subindo do cotovelo ao ombro.'}]},
+{g:'bracos',n:'Amassamento do tríceps',t:'Sueca',p:3,k:'pinca amassar s',d:'Com o braço apoiado, amasse a parte de trás do braço, do cotovelo até o ombro.',
+ s:[{t:'k',p:'182,172 140,184 80,186',n:'Amasse o tríceps, na parte de baixo do braço, subindo do cotovelo ao ombro.'}]},
+{g:'deltoides',n:'Deslizamento sobre o redondo menor',t:'Sueca',p:2,k:'dedos subir s',d:'Com o cliente de barriga para cima, a mão passa por baixo do ombro e desliza ao longo da borda de fora da escápula, em direção à axila.',
+ s:[{t:'g',d:'M176,110 C160,96 140,80 124,66',n:'Pontas dos dedos sob o ombro: deslize ao longo da borda de fora da escápula até a axila.'}]},
+{g:'antebracos',n:'Fricção no cotovelo',t:'Sueca',p:2,k:'polegar circulo s',d:'Pequenos círculos com os polegares ao redor do cotovelo, dos dois lados da articulação.',
+ s:[{t:'c',p:'204,126 204,174',r:5,n:'Círculos com os polegares ao redor do cotovelo, de um lado ao outro da articulação.'}]},
+{g:'antebracos',n:'Deslizamento sobre o antebraço',t:'Relaxante',p:2,k:'palma subir s',d:'Passadas do punho até o cotovelo, envolvendo o antebraço.',
+ s:[{t:'g',d:'M300,140 C270,136 236,130 200,126',n:'Do punho ao cotovelo pela metade de cima.'},{t:'g',d:'M300,160 C270,164 236,170 200,174',n:'Repita pela metade de baixo.'}]},
+{g:'antebracos',n:'Amassamento do antebraço',t:'Sueca',p:3,k:'pinca amassar s',d:'Polegar e dedos amassam o antebraço, do punho ao cotovelo.',
+ s:[{t:'k',p:'296,150 204,150',n:'Amasse o antebraço do punho ao cotovelo.'}]},
+{g:'antebracos',n:'Deslizamento com polegares no dorso da mão',t:'Relaxante',p:2,k:'polegar descer s',d:'Polegares deslizam entre os ossos do dorso da mão, da base dos dedos até o punho.',
+ s:{pl:'maoD',cr:'40 20 320 240',s:[{t:'g',d:'M172,152 L180,256',n:'Polegar entre os ossos do dorso: deslize da base dos dedos até o punho.'},{t:'g',d:'M200,148 L202,258',q:1},{t:'g',d:'M228,152 L224,256',q:1}]}},
+{g:'antebracos',n:'Fricção no dorso da mão',t:'Sueca',p:2,k:'polegar circulo s',d:'Pequenos círculos com os polegares entre os ossos do dorso da mão.',
+ s:{pl:'maoD',cr:'40 20 320 240',s:[{t:'c',p:'172,156 180,250',r:5,n:'Círculos entre os ossos do dorso, da base dos dedos até o punho.'},{t:'c',p:'228,156 224,250',r:5,n:'Repita nos espaços seguintes.'}]}},
+{g:'antebracos',n:'Deslizamento lateral com a base dos polegares no dorso da mão',t:'Relaxante',p:2,k:'palma lateral s',d:'Com a base dos polegares (região tenar) apoiada no centro do dorso da mão, deslize ao mesmo tempo para as laterais, abrindo a mão.',
+ s:{pl:'maoD',cr:'40 20 320 240',s:[{t:'g',d:'M194,200 C180,198 164,196 148,196',m:1,n:'Base dos polegares no centro do dorso: deslize para as laterais, abrindo a mão.'}]}},
+{g:'antebracos',n:'Amassamento da mão (braço a 90°)',t:'Sueca',p:2,k:'duas amassar s',d:'Com o cotovelo apoiado e o antebraço na vertical, amasse a palma e os dedos entre as mãos.',
+ s:{pl:'mao',cr:'40 20 320 240',s:[{t:'k',p:'200,250 200,160',n:'Antebraço do cliente na vertical: amasse a palma entre as suas mãos, do punho à base dos dedos.'},{t:'k',p:'157,136 157,70',n:'Termine amassando cada dedo.'}]}},
+/* Cervical */
+{g:'cervical',n:'Deslizamento alternado na cervical com pontas dos dedos',t:'Relaxante',p:2,k:'dedos subir s',d:'Pontas dos dedos, mãos alternadas, deslizam sob a nuca da base do pescoço até o crânio.',
+ s:[{t:'g',d:'M188,200 C186,180 184,162 182,148',m:1,n:'Mãos alternadas sob a nuca: pontas dos dedos sobem da base do pescoço até o crânio, uma após a outra.'}]},
+{g:'cervical',n:'Fricção da cervical (um lado de cada vez)',t:'Sueca',p:3,k:'dedos circulo s',d:'Gire levemente a cabeça para um lado e faça pequenos círculos com as pontas dos dedos ao longo da lateral do pescoço. Depois troque de lado.',
+ s:[{t:'c',p:'176,200 174,150',r:5,n:'Cabeça levemente girada: círculos com as pontas dos dedos, subindo por um lado da nuca.'},{t:'c',p:'224,200 226,150',r:5,n:'Gire a cabeça para o outro lado e repita.'}]},
+{g:'cervical',n:'Deslizamento final de polegar (um lado de cada vez)',t:'Sueca',p:3,k:'polegar descer s',d:'Com a cabeça girada, o polegar desliza firme da base do crânio até o ombro, pela lateral do pescoço.',
+ s:{cr:'0 0 400 300',s:[{t:'g',d:'M172,146 C170,170 166,190 150,204 C130,214 100,224 70,232',n:'Polegar na base do crânio: deslize pela lateral do pescoço até o ombro.'},{t:'g',d:'M228,146 C230,170 234,190 250,204 C270,214 300,224 330,232',n:'Troque de lado e repita.'}]}},
+{g:'cervical',n:'Movimentação da cervical',t:'Sueca',p:2,k:'duas alongar s',d:'Com a cabeça apoiada nas mãos, faça movimentos lentos de flexão (queixo ao peito), rotação e inclinação lateral, sempre dentro do conforto.',
+ s:{cr:'0 -10 400 300',s:[{t:'s',d:'M150,26 Q200,-4 250,26',n:'Rotação: gire a cabeça devagar para um lado e para o outro.'},{t:'s',d:'M126,112 Q104,146 106,190',m:1,n:'Inclinação lateral: leve a orelha em direção ao ombro, dos dois lados.'},{t:'x',d:'M200,110 L200,56',n:'Flexão: eleve a cabeça levando o queixo em direção ao peito e volte devagar.'}]}},
+{g:'cervical',n:'Deslizamento do esterno até a testa',t:'Relaxante',p:2,k:'duas descer s',d:'Igual ao deslizamento do esterno ao abdômen e ombros, mas, depois de contornar os ombros e subir pela nuca, termina na testa.',
+ s:{pl:'torso',cr:'0 0 400 300',s:[{t:'g',d:'M86,146 C130,146 200,146 260,146',m:1,n:'Mãos juntas no alto do esterno: desça até o abdômen e abra para as laterais.'},{t:'g',d:'M270,88 C220,80 160,68 112,62',m:1,n:'Suba pelas laterais do tronco até os ombros.'},{t:'g',d:'M108,60 C92,52 78,64 72,138',m:1,n:'Contorne os ombros e suba pela nuca.'},{t:'g',d:'M64,138 C50,128 30,126 12,140',m:1,n:'Continue pela cabeça até terminar na testa.'}]}},
+/* Face */
+{g:'rosto',n:'Deslizamento geral da face (do queixo à testa)',t:'Relaxante',p:1,k:'palma subir s',d:'Mãos espalmadas sobem do queixo pelas bochechas até a testa, cobrindo todo o rosto.',
+ s:[{t:'g',d:'M190,246 C150,236 132,200 134,166 C136,130 160,104 196,96',m:1,n:'Mãos espalmadas no queixo: suba pelas bochechas até a testa.'}]},
+{g:'rosto',n:'Deslizamento em torno dos olhos',t:'Relaxante',p:1,k:'dedos lateral s',d:'Pontas dos dedos contornam os olhos pelo osso da órbita, do canto interno até as têmporas, por cima e por baixo.',
+ s:[{t:'g',d:'M190,134 C176,128 160,130 140,136',m:1,n:'Pela sobrancelha, do canto interno do olho até a têmpora.'},{t:'g',d:'M190,158 C176,166 160,164 140,152',m:1,n:'Por baixo do olho, sobre o osso, do canto interno até a têmpora.'}]},
+{g:'rosto',n:'Deslizamento nas laterais do nariz',t:'Relaxante',p:1,k:'dedos descer s',d:'Pontas dos dedos deslizam dos cantos internos dos olhos pelas laterais do nariz até as narinas.',
+ s:[{t:'g',d:'M190,146 C189,160 188,174 186,186',m:1,n:'Dedos nos cantos internos dos olhos: deslize pelas laterais do nariz até as narinas.'}]},
+{g:'rosto',n:'Amassamento das maçãs do rosto',t:'Sueca',p:1,k:'pinca amassar s',d:'Polegar e indicador pegam e soltam suavemente as maçãs do rosto, do nariz em direção às orelhas.',
+ s:[{t:'k',p:'170,168 153,161 137,151',m:1,n:'Pegue e solte suavemente as maçãs do rosto, do nariz em direção às orelhas.'}]},
+{g:'rosto',n:'Amassamento das mandíbulas',t:'Sueca',p:2,k:'pinca amassar s',d:'Polegar e dedos amassam ao longo da mandíbula, do queixo até o ângulo perto da orelha.',
+ s:[{t:'k',p:'190,244 166,234 148,218 138,198',m:1,n:'Amasse ao longo da mandíbula, do queixo até o ângulo perto da orelha.'}]},
+{g:'rosto',n:'Toques rápidos nas maçãs do rosto',t:'Relaxante',p:1,k:'dedos bater s',d:'Pontas dos dedos, alternando as mãos, deslizam rápidas e leves sobre as maçãs do rosto, de baixo para cima.',
+ s:[{t:'tap',p:'172,198 160,182 150,166',m:1,n:'Pontas dos dedos alternadas em toques rápidos e leves sobre as maçãs do rosto, subindo.'}]},
+{g:'rosto',n:'Fricção em torno das orelhas',t:'Relaxante',p:2,k:'dedos circulo s',d:'Pontas dos dedos fazem pequenos círculos ao redor das orelhas, pela frente, por cima e por trás.',
+ s:[{t:'c',p:'134,176 132,150 126,130 112,126 102,142',m:1,r:4,n:'Pequenos círculos ao redor da orelha: pela frente, por cima e por trás.'}]},
+{g:'rosto',n:'Fricção nas orelhas',t:'Relaxante',p:1,k:'pinca circulo s',d:'Polegar e indicador massageiam a orelha em pequenos círculos, da parte de cima até o lóbulo, terminando com uma leve tração.',
+ s:[{t:'c',p:'118,138 118,174',m:1,r:3.5,n:'Polegar e indicador fazem pequenos círculos na orelha, de cima até o lóbulo.'},{t:'x',d:'M118,180 L118,198',m:1,n:'Termine puxando o lóbulo suavemente para baixo.'}]},
+{g:'rosto',n:'Vibração de todo o rosto',t:'Relaxante',p:1,k:'palma vibrar s',d:'Mãos espalmadas nas laterais do rosto fazem um tremor fino e rápido, sem deslizar.',
+ s:[{t:'w',p:'146,120 146,210',a:3,m:1,n:'Mãos apoiadas nas laterais do rosto: tremor fino e rápido, sem deslizar.'}]}
+];
+APO.forEach(a=>{byId[a.g].x.push([a.n,a.t,a.d,a.p,1]);K[a.g].push(a.k);MV[a.g].push(a.s)});
+
+/* Sequência da apostila, na ordem do autor. [texto, grupo, nome da manobra no site] ou texto simples para observações */
+const SEQ=[
+ ['Paciente de bruços',[
+  ['Costas',[['Deslizamento do pescoço à lombar, voltando pelas laterais (pode-se usar o antebraço), terminando na cervical','dorsal','Deslizamento do pescoço à lombar'],['Deslizamento da lombar ao ombro direito (curto, longo e profundo)','dorsal','Deslizamento da lombar ao ombro (curto, longo e profundo)'],['Amassamento do deltoide e trapézio direito','trapezio','Amassamento do deltoide e trapézio'],['Movimentação da escápula direita','dorsal','Movimentação da escápula'],['Amassamento do lado esquerdo e trabalho no paravertebral','dorsal','Amassamento do lado oposto e paravertebral'],'Repita os passos 2 a 5 trocando de lado.',['Deslizamento com mãos alternadas da lombar ao trapézio','dorsal','Deslizamento com mãos alternadas da lombar ao trapézio'],['Deslizamento lateral da lombar (dois lados ao mesmo tempo)','lombar','Deslizamento lateral da lombar'],['Fricção da lombar','lombar','Fricção da lombar'],['Amassamento da lombar','lombar','Amassamento do quadrado lombar'],['Fricção com polegares sobre o paravertebral','dorsal','Fricção com polegares no paravertebral'],['Deslizamento com antebraço','dorsal','Passadas com antebraço'],['Deslizamento suave geral sobre as costas','dorsal','Deslizamento suave geral das costas'],'Repita o passo 1.']],
+  ['Glúteos',[['Deslizamento em 8','gluteos','Deslizamento em 8 nos glúteos'],['Amassamento do glúteo esquerdo','gluteos','Amassamento do glúteo'],['Pressão de polegares sobre as chanfraduras ciáticas','gluteos','Pressão de polegares nas chanfraduras ciáticas'],'Repita os passos 2 e 3 do lado direito.','Repita o passo 1.']],
+  ['Membro inferior',[['Deslizamento da perna à coxa','posteriores','Deslizamento da perna à coxa'],['Deslizamento firme sobre a coxa','posteriores','Deslizamento firme sobre a coxa'],['Amassamento da coxa interna','posteriores','Amassamento da coxa interna'],['Amassamento geral da coxa','posteriores','Amassamento geral da coxa'],['Deslizamento sobre a coxa','posteriores','Deslizamento sobre a coxa'],['Fricção suave sobre a fossa poplítea','posteriores','Fricção suave na fossa poplítea'],['Deslizamento sobre a perna','panturrilha','Deslizamento ascendente'],['Amassamento da panturrilha','panturrilha','Amassamento entre as palmas'],['Deslizamento firme com polegares sobre a panturrilha','panturrilha','Deslizamento firme com polegares na panturrilha'],['Fricção da panturrilha','panturrilha','Fricção da panturrilha'],['Movimentação da panturrilha (perna a 90°)','panturrilha','Movimentação da panturrilha (perna a 90°)'],['Trabalho de pressão na sola do pé','pes','Caminhada do polegar'],['Movimentação da perna (joelho) e alongamento da panturrilha','panturrilha','Movimentação do joelho e alongamento da panturrilha'],['Alongamento do quadríceps','quadriceps','Alongamento do quadríceps (de bruços)'],['Torção da panturrilha à coxa','posteriores','Torção da panturrilha à coxa'],['Deslizamento dos pés à coxa','posteriores','Deslizamento dos pés à coxa'],'Repita os passos 1 a 16 no outro membro inferior.']],
+  ['Trabalho final',[['Vibração em todo o corpo','corpo','Vibração em todo o corpo'],['Deslizamento com mãos e antebraço da escápula aos pés (dos dois lados)','corpo','Deslizamento da escápula aos pés'],['Deslizamento dos glúteos em direção à escápula e aos pés ao mesmo tempo, voltando a se encontrar nos glúteos','corpo','Deslizamento dos glúteos à escápula e aos pés']]]]],
+ ['Paciente de barriga para cima',[
+  ['Pés',[['Deslizamento do dorso e da sola dos pés ao mesmo tempo','pes','Deslizamento do dorso e da sola ao mesmo tempo'],['Deslizamento firme (com a mão fechada) sobre a planta do pé','pes','Deslizamento firme com a mão fechada na sola'],['Fricção no dorso do pé','pes','Fricção no dorso do pé'],['Fricção nos dedos dos pés (com puxão)','pes','Tração dos dedos'],['Rotação do pé','pes','Círculos no tornozelo'],['Flexão e extensão do pé','pes','Flexão e extensão do pé'],['Deslizamento final','pes','Deslizamento final do pé'],'Repita os passos 1 a 7 no outro pé.']],
+  ['Perna e coxa',[['Deslizamento do pé à coxa','quadriceps','Deslizamento do pé à coxa'],['Deslizamento do pé ao joelho','tibial','Drenagem ascendente leve'],['Fricção da perna (laterais)','tibial','Fricção nas laterais da perna'],['Deslizamento sobre a perna','tibial','Deslizamento do tibial'],['Deslizamento com polegares em torno da patela','quadriceps','Deslizamento com polegares em torno da patela'],['Movimentação da patela','quadriceps','Movimentação da patela'],['Deslizamento sobre a coxa','quadriceps','Deslizamento ascendente'],['Amassamento interno da coxa','quadriceps','Amassamento interno da coxa'],['Amassamento da lateral da coxa','quadriceps','Amassamento da lateral da coxa'],['Torção da coxa','quadriceps','Torção da coxa'],['Deslizamento final do pé à coxa','quadriceps','Deslizamento do pé à coxa'],'Repita os passos 1 a 9 no outro membro inferior.',['Deslizamento nas duas pernas até a coxa, terminando em cada dedo do pé (3 vezes soltando a musculatura na volta e 2 deslizando por trás)','quadriceps','Deslizamento nas duas pernas até a coxa']]],
+  ['Abdômen',[['Deslizamento do púbis ao arco das costelas','abdomen','Deslizamento do púbis ao arco das costelas'],['Roda-gigante (sentido horário)','abdomen','Roda-gigante (sentido horário)'],['Fricção partindo do umbigo, ampliando os círculos no sentido horário e voltando ao umbigo','abdomen','Fricção em espiral a partir do umbigo'],['Amassamento de todo o abdômen e laterais','abdomen','Amassamento de todo o abdômen e laterais'],['Fricção sobre o caminho do intestino grosso (atenção especial ao sigmoide)','abdomen','Fricção no trajeto do intestino grosso'],['Movimentação (balanço) dos órgãos abdominais','abdomen','Balanço dos órgãos abdominais'],['Deslizamento final igual ao passo 1','abdomen','Deslizamento do púbis ao arco das costelas']]],
+  ['Tórax',[['Deslizamento do esterno aos ombros','peitoral','Deslizamento em leque'],['Pata de tigre no arco das costelas','peitoral','Pata de tigre no arco das costelas'],'Trabalho sobre as mamas em círculos: não detalhado no site. Só com consentimento explícito do cliente.',['Amassamento do peitoral (somente em homens)','peitoral','Amassamento do peitoral'],['Fricção do esterno','peitoral','Fricção do esterno'],['Deslizamento da clavícula, contornando o deltoide, subindo pela cervical e descendo pela frente do pescoço','peitoral','Deslizamento da clavícula ao pescoço'],'Repita o passo 6 do outro lado.',['Deslizamento do esterno, abrindo no abdômen, voltando pelas laterais, abrindo nos ombros, contornando e terminando na cervical (duas mãos)','peitoral','Deslizamento do esterno ao abdômen, ombros e cervical']]],
+  ['Membros superiores',[['Deslizamento da mão ao ombro','bracos','Deslizamento da mão ao ombro'],['Deslizamento firme do cotovelo ao ombro','bracos','Deslizamento ascendente'],['Amassamento do deltoide','deltoides','Amassamento circular do deltoide'],['Amassamento do bíceps','bracos','Amassamento do bíceps'],['Amassamento do tríceps','bracos','Amassamento do tríceps'],['Torção no braço até a axila','bracos','Torção do braço'],['Deslizamento sobre o redondo menor','deltoides','Deslizamento sobre o redondo menor'],['Fricção no cotovelo','antebracos','Fricção no cotovelo'],['Deslizamento sobre o antebraço','antebracos','Deslizamento sobre o antebraço'],['Amassamento do antebraço','antebracos','Amassamento do antebraço'],['Deslizamento com polegares na parte interna do antebraço','antebracos','Deslizamento dos flexores com polegares'],['Deslizamento com polegares sobre o dorso da mão','antebracos','Deslizamento com polegares no dorso da mão'],['Fricção sobre o dorso da mão','antebracos','Fricção no dorso da mão'],['Deslizamento para as laterais com as almofadas tenares no dorso da mão','antebracos','Deslizamento lateral com a base dos polegares no dorso da mão'],['Deslizamento com polegares na palma da mão','antebracos','Abrir a palma'],['Fricção nos dedos (com puxão)','antebracos','Tração dos dedos'],['Amassamento da mão (braço a 90°)','antebracos','Amassamento da mão (braço a 90°)']]],
+  ['Cervical',[['Deslizamento alternado sobre a cervical, com pontas de dedos','cervical','Deslizamento alternado na cervical com pontas dos dedos'],['Deslizamento firme na cervical','cervical','Deslizamento da nuca em concha'],['Fricção de cervical (um lado de cada vez)','cervical','Fricção da cervical (um lado de cada vez)'],['Deslizamento final de polegar (um lado de cada vez)','cervical','Deslizamento final de polegar (um lado de cada vez)'],['Movimentação da cervical (flexão, extensão, rotação lateral)','cervical','Movimentação da cervical'],['Deslizamento final','cervical','Deslizamento alternado na cervical com pontas dos dedos'],['Deslizamento igual ao passo 8 do tórax, terminando na face (testa)','cervical','Deslizamento do esterno até a testa']]],
+  ['Face',[['Deslizamento geral da face (do queixo à testa)','rosto','Deslizamento geral da face (do queixo à testa)'],['Deslizamento para as laterais da testa (com polegares), terminando nas têmporas','rosto','Deslizamento da testa'],['Deslizamento em torno dos olhos, do centro para as têmporas','rosto','Deslizamento em torno dos olhos'],['Deslizamento nas laterais do nariz','rosto','Deslizamento nas laterais do nariz'],['Amassamento das maçãs do rosto','rosto','Amassamento das maçãs do rosto'],['Amassamento das mandíbulas','rosto','Amassamento das mandíbulas'],['Deslizamento com pontas de dedos rápidos alternados nas maçãs do rosto','rosto','Toques rápidos nas maçãs do rosto'],['Fricção do couro cabeludo','rosto','Massagem do couro cabeludo'],['Fricção em torno das orelhas','rosto','Fricção em torno das orelhas'],['Fricção nas orelhas','rosto','Fricção nas orelhas'],['Vibração de todo o rosto','rosto','Vibração de todo o rosto'],['Deslizamento final do queixo à testa','rosto','Deslizamento geral da face (do queixo à testa)']]],
+  ['Trabalho final',[['Vibração de todo o corpo (opcional)','corpo','Vibração em todo o corpo'],['Deslizamento final dos pés às mãos, um lado de cada vez, passando pelos ombros','corpo','Deslizamento final dos pés às mãos']]]]]
+];
+const idxOf=(g,n)=>byId[g].x.findIndex(x=>x[0]===n);
+function sequence(){
+ let k=0;
+ app.innerHTML=`<section class="band"><div class="wrap">
+  <a class="back" href="#inicio">← Voltar ao mapa</a>
+  <h1 class="seqh">Sequência básica de massagem relaxante</h1>
+  <p class="lead2">A ordem completa da apostila de Carlos Gusmão (páginas 24 a 28), baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto. Toque em cada passo para ver o caminho das mãos.</p>
+  ${SEQ.map(([pos,secs])=>`<h2 class="seqpos">${pos}</h2>`+secs.map(([h,items])=>{let i=0;return `<div class="seqsec"><h3>${h}</h3><ol class="seq">${items.map(it=>{
+    if(typeof it==='string')return `<li class="note">${it}</li>`;
+    i++;const [txt,g,nm]=it,ix=idxOf(g,nm);
+    return `<li><a href="#m-${g}-${ix}"><b>${i}</b><span>${txt}</span><em>${tpill(byId[g].x[ix][1])}</em></a></li>`}).join('')}</ol></div>`}).join('')).join('')}
+ </div></section>`;
+}
+
+const pts=s=>typeof s==='string'?s.trim().split(/\s+/).map(p=>p.split(',').map(Number)):s;
+const poly=P=>'M'+P.map(p=>p.map(v=>+v.toFixed(1)).join(',')).join(' L');
+const mirP=(P,ax)=>pts(P).map(([x,y])=>ax==='y'?[x,300-y]:[400-x,y]);
+const mirD=(d,ax)=>{let i=0;return d.replace(/-?\d+(\.\d+)?/g,v=>{const n=+v,r=i%2===0?(ax==='x'?400-n:n):(ax==='y'?300-n:n);i++;return r})};
+function samp(P,n){const seg=[];let L=0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);L+=l}
+ const out=[];if(P.length<2)return {out:[{x:P[0][0],y:P[0][1],a:0}],L:0};
+ for(let k=0;k<n;k++){let t=L*k/Math.max(n-1,1),i=0;while(i<seg.length-1&&t>seg[i]){t-=seg[i];i++}
+  const a=P[i],b=P[i+1],u=seg[i]?t/seg[i]:0;out.push({x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,a:Math.atan2(b[1]-a[1],b[0]-a[0])})}
+ return {out,L}}
+
+function drawStroke(v,U,num){
+ const W=2.4*U,H=6.4*U,C='#1c2b21',P=v.p?pts(v.p):null;
+ let svg='',start=null,ang=null;
+ const halo=(d,o=.85)=>`<path d="${d}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="${H}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const main=(d,mk='ah',dash='',w=W,c=C)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}${mk?` marker-end="url(#${mk})"`:''}/>`;
+ const guide=d=>`<path d="${d}" fill="none" stroke="${C}" stroke-opacity=".75" stroke-width="${W*.6}" stroke-dasharray="${W*1.6} ${W*1.6}" stroke-linecap="round" marker-end="url(#ahg)"/>`;
+ const dot=(d,dur=2.6)=>RM?'':`<circle r="${3.4*U}" fill="#ea8a5e" stroke="${C}" stroke-width="${U}"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></circle>`;
+ const t=v.t;
+ if(t==='art')return {svg:v.svg};
+ if(t==='limb')return {svg:limb(v.p,v.w||14)};
+ if(t==='ghost')return {svg:ghost(v.p,v.w||14)};
+ if('grxs'.includes(t)&&t.length===1){
+  const n=v.d.match(/-?\d+(\.\d+)?/g).map(Number);start=[n[0],n[1]];ang=Math.atan2(n[3]-n[1],n[2]-n[0]);
+  if(t==='g')svg=halo(v.d)+main(v.d)+dot(v.d);
+  if(t==='r')svg=halo(v.d,.45)+main(v.d,'ahg',`${W*1.8} ${W*1.4}`,W*.75);
+  if(t==='x')svg=halo(v.d)+main(v.d,'ah','',W*1.4)+dot(v.d,1.6);
+  if(t==='s')svg=halo(v.d,.5)+main(v.d,'ahs',`${W*2.2} ${W*1.2}`,W*1.5,'#ea8a5e')+dot(v.d,2.2);
+ }else if(t==='o'){
+  const [[x,y]]=P,r=v.r||14*U,Q=[];for(let k=0;k<=36;k++){const a=-Math.PI/2+k*2*Math.PI*.9/36;Q.push([x+r*Math.cos(a),y+r*Math.sin(a)])}
+  const d=poly(Q);start=Q[0];ang=0;svg=halo(d)+main(d)+dot(d,2.6);
+ }else if(t==='c'){
+  const r=v.r||6*U,{L}=samp(P,2),loops=Math.max(2,Math.round(L/(r*1.4))),N=loops*16,S=samp(P,N+1).out;
+  const Q=S.map((q,k)=>{const a=k/16*2*Math.PI-Math.PI/2;return [q.x+r*Math.cos(a),q.y+r*Math.sin(a)]});
+  const d=poly(Q);start=[S[0].x,S[0].y];ang=S[0].a;svg=halo(d)+main(d,'ah','',W*.85)+dot(d,3.4);
+ }else if(t==='z'){
+  const {out:S0,L}=samp(P,2),n=Math.max(2,Math.round(L/(9*U))+1),S=samp(P,n).out,a=(v.a||7)*U;
+  const pa=(v.f!=null?v.f*Math.PI/180:S0[0].a)+Math.PI/2,dx=Math.cos(pa)*a,dy=Math.sin(pa)*a;
+  svg=guide(poly(P));
+  S.forEach(q=>{const d=`M${(q.x-dx).toFixed(1)},${(q.y-dy).toFixed(1)} L${(q.x+dx).toFixed(1)},${(q.y+dy).toFixed(1)}`;svg+=halo(d)+`<path d="${d}" stroke="${C}" stroke-width="${W*.9}" marker-start="url(#ahz)" marker-end="url(#ahz)"/>`});
+  svg+=dot(poly(S.map((q,k)=>[q.x+(k%2?dx:-dx),q.y+(k%2?dy:-dy)])),1.8);
+  start=P[0];ang=S0[0].a;
+ }else if(t==='h'){
+  if(P.length>1)svg+=guide(poly(P));
+  P.forEach(([x,y],k)=>{svg+=`<circle cx="${x}" cy="${y}" r="${9*U}" fill="none" stroke="${C}" stroke-width="${1.3*U}" class="ring" style="animation-delay:${(k*.25).toFixed(2)}s"/><circle cx="${x}" cy="${y}" r="${4.4*U}" fill="#ea8a5e" stroke="#fff" stroke-width="${1.5*U}"/>`});
+  start=P[0];ang=P.length>1?Math.atan2(P[1][1]-P[0][1],P[1][0]-P[0][0]):null;
+ }else if(t==='k'){
+  svg=guide(poly(P));const {L}=samp(P,2),n=Math.max(2,Math.round(L/(16*U))+1),S=samp(P,n).out,a=8*U;
+  S.forEach(q=>{const nx=-Math.sin(q.a),ny=Math.cos(q.a),tx=Math.cos(q.a),ty=Math.sin(q.a);
+   for(const sg of [1,-1]){const bx=q.x+nx*a*sg,by=q.y+ny*a*sg,f=x=>x.toFixed(1);const d=`M${f(bx+tx*a*.7)},${f(by+ty*a*.7)} Q${f(bx+nx*a*.8*sg)},${f(by+ny*a*.8*sg)} ${f(bx-tx*a*.7)},${f(by-ty*a*.7)}`;svg+=halo(d)+`<path d="${d}" fill="none" stroke="${C}" stroke-width="${W}" stroke-linecap="round"/>`}});
+  start=P[0];ang=S[0].a;
+ }else if(t==='tap'){
+  svg=guide(poly(P));const {L}=samp(P,2),n=Math.max(3,Math.round(L/(11*U))+1),S=samp(P,n).out;
+  S.forEach((q,k)=>{const sg=k%2?1:-1,x=q.x-Math.sin(q.a)*sg*5*U,y=q.y+Math.cos(q.a)*sg*5*U;
+   svg+=`<g class="tapg" style="animation-delay:${(k%4)*.12}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${3*U}" fill="#ea8a5e" stroke="${C}" stroke-width="${U}"/>`+[0,1,2].map(j=>{const a=q.a+(j-1)*.6+(sg>0?Math.PI/2:-Math.PI/2);return `<path d="M${(x+Math.cos(a)*5*U).toFixed(1)},${(y+Math.sin(a)*5*U).toFixed(1)} L${(x+Math.cos(a)*8.5*U).toFixed(1)},${(y+Math.sin(a)*8.5*U).toFixed(1)}" stroke="${C}" stroke-width="${U*1.1}" stroke-linecap="round"/>`}).join('')+'</g>'});
+  start=P[0];ang=S[0].a;
+ }else if(t==='w'){
+  const {L}=samp(P,2),N=90,S=samp(P,N).out,A=(v.a||8)*U,per=Math.max(2,Math.round(L/(18*U)));
+  const Q=S.map((q,k)=>{const o=A*Math.sin(k/(N-1)*per*2*Math.PI);return [q.x-Math.sin(q.a)*o,q.y+Math.cos(q.a)*o]});
+  const d=poly(Q);svg=halo(d)+`<path d="${d}" fill="none" stroke="${C}" stroke-width="${W}" stroke-linecap="round" marker-start="url(#ah)" marker-end="url(#ah)"/>`+dot(d,1.4);
+  start=P[0];ang=S[0].a;
+ }
+ if(num&&start){const cx=ang==null?.7:Math.cos(ang),cy=ang==null?.7:Math.sin(ang),bx=start[0]-cx*14*U,by=start[1]-cy*14*U;
+  svg+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${7.6*U}" fill="#ea8a5e" stroke="${C}" stroke-width="${1.3*U}"/><text x="${bx.toFixed(1)}" y="${by.toFixed(1)}" dy=".36em" text-anchor="middle" font-family="Sora,sans-serif" font-weight="600" font-size="${10*U}" fill="#1c2b21">${num}</text>`}
+ return {svg,start,ang};
+}
+function foot(tool,[x,y],ang,U){const deg=ang==null?0:ang*180/Math.PI+90;
+ return `<g opacity=".95" transform="translate(${(+x).toFixed(1)},${(+y).toFixed(1)}) rotate(${deg.toFixed(0)}) scale(${(0.6*U).toFixed(3)}) translate(-33,-40)">${TOOLS[tool].g}</g>`}
+function plate(key,crop,g,strokes,tool,opt={}){
+ const P=PL[key],[cx,cy,cw,ch]=crop.split(' ').map(Number),U=cw/400;
+ let s=P.art();
+ if(g&&P.reg&&P.reg[g])s+=`<path class="rgn" d="${P.reg[g]}"/>`;
+ if(g&&P.regH&&P.regH[g])s+=both(`<path class="rgn" d="${P.regH[g]}"/>`,P.ax);
+ let n=0,fp='',dr='';
+ strokes.forEach(st=>{
+  const num=st.q||['limb','ghost','art'].includes(st.t)?null:++n;
+  const vs=[st];if(st.m)vs.push({...st,d:st.d&&mirD(st.d,P.ax),p:st.p&&mirP(st.p,P.ax)});
+  let s0=null;
+  vs.forEach((v,j)=>{let nb=num;if(j&&s0){const dd=P.ax==='y'?Math.abs(300-2*s0[1]):Math.abs(400-2*s0[0]);if(dd<Math.max(28*U,30))nb=null}
+   const r=drawStroke(v,U,nb);if(!j)s0=r.start;dr+=r.svg;if(num===1&&tool&&!P.noHand&&r.start&&!'sx'.includes(v.t))fp+=foot(tool,r.start,r.ang,U)});
+ });
+ return `<svg class="ill pl" viewBox="${crop}" role="img" aria-label="${opt.aria||'Caminho do movimento'}"><rect x="${cx-60}" y="${cy-60}" width="${cw+120}" height="${ch+120}" fill="#e5efe1"/>${s}<g${opt.dim?' opacity=".8"':''}>${fp}${dr}</g></svg>`;
+}
+const LEG=`<div class="leg"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ea8a5e" stroke="#1c2b21" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Sora" fill="#1c2b21">1</text></svg>início e ordem</span><span><svg viewBox="0 0 40 24"><path d="M3,12 H31" stroke="#1c2b21" stroke-width="3" marker-end="url(#ah)"/></svg>caminho com pressão</span><span><svg viewBox="0 0 40 24"><path d="M3,12 H31" stroke="#1c2b21" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/></svg>retorno ou guia, sem pressão</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#1c2b21" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#ea8a5e" stroke="#1c2b21" stroke-width="1"/></svg>ponto de pressão</span><span><svg viewBox="0 0 40 24"><path d="M3,16 Q18,2 31,12" fill="none" stroke="#ea8a5e" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#ahs)"/></svg>movimento da articulação</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="url(#hatch)" stroke="#d4462e"/></svg>não pressionar</span></div>`;
+
+function toolCard(t){return `<svg class="ill tool" viewBox="-30 -14 110 82" role="img" aria-label="${TOOLS[t].n}">${TOOLS[t].g}</svg>`}
+function meter(p){
+ return `<svg class="ill" viewBox="0 0 200 150" role="img" aria-label="Pressão ${p} de 5">
+  ${[1,2,3,4,5].map(k=>`<rect x="${12+(k-1)*38}" y="${118-k*18}" width="28" height="${k*18}" rx="6" fill="${k<=p?'#ea8a5e':'#ffffff'}" stroke="${k<=p?'#b1532c':'#c3d6bd'}"/>
+  <text x="${26+(k-1)*38}" y="138" text-anchor="middle" fill="#566b5b" font-size="13" font-family="Figtree">${k}</text>`).join('')}</svg>`;
+}
+function posDraw(pos,g){
+ const sup=pos==='s',lab={b:'De bruços',s:'Barriga para cima',e:'Sentado'}[pos];
+ let s;
+ if(pos==='e')s=PL.sent.art()+limb('206,108 222,160 256,174',12);
+ else s=TABLE+(sup?'<circle class="tb" cx="318" cy="196" r="10"/>':'<circle class="tb" cx="368" cy="196" r="10"/><rect class="tb" x="0" y="206" width="30" height="8" rx="3"/>')
+  +`<circle class="sk" cx="46" cy="${sup?178:184}" r="22"/>`+(sup?'<path class="sk" d="M42,158 L46,149 L52,158 Z"/>':'<path class="sk" d="M40,204 L46,212 L52,204 Z"/>')+SIDE+limb('98,184 232,192',13);
+ return `<svg class="ill pl" viewBox="0 0 400 300" role="img" aria-label="Posição do cliente: ${lab}"><rect width="400" height="300" fill="#e5efe1"/>${s}
+  <text x="14" y="30" font-family="Sora,sans-serif" font-weight="600" font-size="18" fill="#1f3326">${lab}</text>
+  <rect x="288" y="6" width="106" height="112" rx="10" fill="#d4e4ce"/><svg x="292" y="10" width="98" height="104" viewBox="0 0 440 470"><g transform="translate(10,6)">${fig(FRONT,ABS,g)}</g><g transform="translate(230,6)">${fig(BACK,SPINE,g)}</g></svg></svg>`;
+}
+function spec(g,i){const e=MV[g][i],[pl,cr]=GD[g];return Array.isArray(e)?{pl,cr,s:e}:{pl:e.pl||pl,cr:e.cr||cr,s:e.s}}
+const ART={rosto:'a cabeça e o rosto',cervical:'o pescoço e a cervical',trapezio:'o trapézio e os ombros',deltoides:'os ombros',peitoral:'o peitoral',bracos:'os braços',antebracos:'os antebraços e as mãos',abdomen:'o abdômen',dorsal:'as costas superiores',lombar:'a lombar',gluteos:'os glúteos e o quadril',quadriceps:'a coxa anterior',posteriores:'o posterior de coxa',tibial:'a canela',panturrilha:'a panturrilha',pes:'os pés',corpo:'o corpo inteiro'};
+function steps(g,i){
+ const o=byId[g],[n,t,d,p]=o.x[i],[tool,mo,pos]=K[g][i].split(' '),reg=o.n.toLowerCase(),sp=spec(g,i),w=spec(g,WU[g]);
+ const oilless=t==='Shiatsu'||t==='Tailandesa';
+ const warm=plate(w.pl,w.cr,g,w.s.filter(s=>!['limb','ghost','art'].includes(s.t)),'palma',{dim:1,aria:'Aquecimento da região'});
+ const oil=oilless?`Sem óleo: trabalhe por cima do lençol ou da roupa. Apoie as mãos paradas sobre ${ART[g]||reg} por duas respirações e faça algumas passadas leves seguindo este caminho.`
+  :`Aqueça um pouco de óleo nas mãos e faça 3 ou 4 passadas leves seguindo este caminho sobre ${ART[g]||reg}, para espalhar o óleo, aquecer o tecido e criar confiança.`;
+ return [
+  {h:'Posicione o cliente',p:`${POS[pos]} ${g==='corpo'?'Mantenha o corpo coberto e descubra cada parte só quando a passada chegar nela, cobrindo logo em seguida.':`Deixe descoberta só a região de ${reg}, com o resto do corpo coberto e aquecido.`}`,ill:posDraw(pos,g)},
+  {h:'Prepare e aqueça a região',p:oil,ill:warm},
+  {h:'Posicione as mãos: '+TOOLS[tool].n.toLowerCase(),p:TOOLS[tool].d,ill:toolCard(tool)},
+  {h:'Execute: o caminho do movimento',wide:1,ill:plate(sp.pl,sp.cr,g,sp.s,tool,{aria:'Caminho do movimento: '+n}),list:sp.s.filter(s=>!s.q&&!['limb','ghost','art'].includes(s.t)),extra:`${MOT[mo]} ${TEMPO[t]} Faça ${REPS[mo]}.`},
+  {h:`Ajuste a pressão até ${p} de 5`,p:`Comece leve e aumente aos poucos, perguntando ao cliente numa escala de 1 a 5. Use o peso do corpo, não a força dos dedos.${t==='Terapêutica'?' Um desconforto tolerável é aceitável; dor aguda, choque ou formigamento são sinais para parar.':''}`,ill:meter(p)},
+  {h:'Finalize',p:FIM[t]+' Use o mesmo caminho do aquecimento, com pressão leve.',ill:warm}
+ ];
+}
+function maneuver(g,i){
+ const o=byId[g],[n,t,d,p]=o.x[i];
+ const prev=(i+o.x.length-1)%o.x.length,next=(i+1)%o.x.length;
+ app.innerHTML=`<section class="band"><div class="wrap">
+  <a class="back" href="#grupo-${g}">← ${o.n}</a>
+  <div class="mhead"><h1>${n}</h1>${tpill(t)}</div>
+  <p class="lead2">${d}</p>${o.x[i][4]?'<p class="srcl"><span class="src">Apostila</span> Manobra da sequência básica da apostila de Carlos Gusmão. <a href="#sequencia">Ver a sequência completa</a></p>':''}
+  <div class="facts"><span><b>Região</b> ${o.n}</span><span><b>Mão</b> ${TOOLS[K[g][i].split(' ')[0]].n}</span><span><b>Pressão</b> ${p} de 5</span><span><b>Tempo</b> ${REPS[K[g][i].split(' ')[1]]}</span></div>
+  <ol class="steps">${steps(g,i).map((s,k)=>s.wide
+   ?`<li class="wide"><div class="pic big">${s.ill}</div><div class="st"><span class="num">${k+1}</span><h3>${s.h}</h3>
+     <ol class="path">${s.list.map((x,j)=>`<li><b>${j+1}</b><span>${x.n}</span></li>`).join('')}</ol><p class="sm2">${s.extra}</p>${LEG}</div></li>`
+   :`<li><div class="pic">${s.ill}</div><div class="st"><span class="num">${k+1}</span><h3>${s.h}</h3><p>${s.p}</p></div></li>`).join('')}</ol>
+  <p class="small">Desenhos esquemáticos, vistos de cima da maca. A área em coral é a região trabalhada, os números indicam a ordem e as setas, o caminho das mãos.</p>
+  <div class="care"><h3>Antes de aplicar</h3><p>${o.c}</p></div>
+  <nav class="nav2"><a href="#m-${g}-${prev}">← ${o.x[prev][0]}</a><a href="#m-${g}-${next}">${o.x[next][0]} →</a></nav>
+ </div></section>`;
+}
+
+function home(){
+ app.innerHTML=`
+ <section class="band hero"><div class="wrap">
+  <h1>Toque no corpo para ver as manobras</h1>
+  <p class="lead">Passe o mouse sobre um grupo muscular e clique para abrir as manobras indicadas, cada uma com o seu tipo de massagem.</p>
+  <div class="mapgrid">
+   <div class="stage">${body(null)}<div class="views"><span>Frente</span><span>Costas</span></div></div>
+   <div>
+    <div class="readout" id="ro" aria-live="polite">
+     <div class="k">Grupo muscular</div><h2>Escolha uma região</h2>
+     <p>${G.length} grupos usados por massoterapeutas, com ${G.reduce((s,g)=>s+g.x.length,0)} manobras ao todo.</p>
+    </div>
+    <div class="chips">${G.map(g=>`<a class="chip" data-g="${g.id}" href="#grupo-${g.id}">${g.n}</a>`).join('')}</div>
+    <a class="seqcard" href="#sequencia"><span class="src">Apostila</span><b>Sequência básica de massagem relaxante</b><span>A ordem completa da apostila de Carlos Gusmão, das costas ao rosto, com cada passo ligado à sua manobra.</span><i>Abrir a sequência →</i></a>
+   </div>
+  </div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2 style="font-size:28px;margin-bottom:18px">Tipos de manobra</h2>
+  <div class="types">${Object.entries(TYPES).map(([k,v])=>`<div style="--c:${v.c}"><h3>${tpill(k)}</h3><p>${v.d}</p></div>`).join('')}</div>
+ </div></section>`;
+ const ro=document.getElementById('ro');
+ const def=ro.innerHTML;
+ const hl=g=>{
+  app.querySelectorAll('[data-g]').forEach(e=>e.classList.toggle('on',e.dataset.g===g||g==='corpo'&&e.tagName==='path'));
+  if(!g){ro.innerHTML=def;return}
+  const o=byId[g];const ts=[...new Set(o.x.map(x=>x[1]))];
+  ro.innerHTML=`<div class="k">Grupo muscular</div><h2></h2><p class="m"></p><div class="legend">${ts.map(tpill).join('')}</div>`;
+  ro.querySelector('h2').textContent=o.n;
+  ro.querySelector('.m').textContent=`${o.x.length} manobras · ${o.m}`;
+ };
+ app.addEventListener('pointerover',e=>{const t=e.target.closest('[data-g]');hl(t?t.dataset.g:null)});
+ app.addEventListener('focusin',e=>{const t=e.target.closest('[data-g]');hl(t?t.dataset.g:null)});
+ app.querySelector('svg').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)location.hash='grupo-'+t.dataset.g});
+}
+
+function group(o){
+ const i=G.indexOf(o),prev=G[(i+G.length-1)%G.length],next=G[(i+1)%G.length];
+ const ts=[...new Set(o.x.map(x=>x[1]))];
+ app.innerHTML=`<section class="band"><div class="wrap gp">
+  <aside class="mini">${body(o.id)}<div class="views"><span>Frente</span><span>Costas</span></div></aside>
+  <div>
+   <a class="back" href="#inicio">← Voltar ao mapa</a>
+   <h1>${o.n}</h1>
+   <p class="mus"><b>Músculos:</b> ${o.m}</p>
+   <p style="margin:0">${o.i}</p>
+   <div class="filters" role="group" aria-label="Filtrar por tipo">
+    <button class="fb" data-f="" aria-pressed="true">Todas (${o.x.length})</button>
+    ${ts.map(t=>`<button class="fb" data-f="${t}" aria-pressed="false">${t}</button>`).join('')}
+   </div>
+   <ol class="man" id="ml"></ol>
+   <div class="care"><h3>Cuidados nesta região</h3><p>${o.c}</p></div>
+   <nav class="nav2"><a href="#grupo-${prev.id}">← ${prev.n}</a><a href="#grupo-${next.id}">${next.n} →</a></nav>
+  </div></div></section>`;
+ const ml=document.getElementById('ml');
+ const draw=f=>{
+  const xs=o.x.map((x,i)=>[...x.slice(0,4),i,x[4]]).filter(x=>!f||x[1]===f);
+  ml.innerHTML=xs.map(([n,t,d,p,i,a])=>`<li><a class="mc" href="#m-${o.id}-${i}"><div class="row"><h3>${n}</h3><span class="tg">${a?'<span class="src">Apostila</span>':''}${tpill(t)}</span></div><p>${d}</p>
+   <div class="row"><div class="pr" aria-label="Pressão ${p} de 5">Pressão ${[1,2,3,4,5].map(k=>`<b class="${k<=p?'f':''}"></b>`).join('')}</div><span class="go">Ver passo a passo →</span></div></a></li>`).join('')
+   ||'<li class="empty">Nenhuma manobra deste tipo.</li>';
+ };
+ draw('');
+ app.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;
+  app.querySelectorAll('.fb').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  draw(b.dataset.f);
+ });
+ app.querySelector('.mini svg').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)location.hash='grupo-'+t.dataset.g});
+ app.addEventListener('pointerover',e=>{
+  const t=e.target.closest('svg [data-g]');
+  app.querySelectorAll('svg [data-g]').forEach(x=>x.classList.toggle('on',!!t&&x.dataset.g===t.dataset.g&&t.dataset.g!==o.id));
+ });
+}
+
+function route(){
+ const h=location.hash.slice(1);
+ const g=h.startsWith('grupo-')&&byId[h.slice(6)];
+ const mm=h.match(/^m-([a-z]+)-(\d+)$/);
+ const mg=mm&&byId[mm[1]]&&byId[mm[1]].x[+mm[2]]?[mm[1],+mm[2]]:null;
+ const fresh=app.cloneNode(false);app.replaceWith(fresh);
+ appRef(fresh);
+ if(h==='sequencia'){sequence();document.title='Sequência da apostila · Click Massagem'}
+ else if(mg){maneuver(...mg);document.title=byId[mg[0]].x[mg[1]][0]+' · Click Massagem'}
+ else{g?group(g):home();document.title=g?g.n+' · Click Massagem':'Click Massagem'}
+ window.scrollTo(0,0);
+}
+function appRef(n){app=n}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
