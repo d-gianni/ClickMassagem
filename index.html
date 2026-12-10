@@ -212,6 +212,7 @@ ol.seq li.note{padding:6px 14px 6px 60px;color:var(--mut);font-style:italic;font
 .rfil .chip.sel{background:var(--brandD);border-color:var(--brandD);color:#fff}
 .rcards>a[hidden]{display:none}
 .rtop{margin-top:20px}
+.rbadge{position:absolute;top:14px;left:14px;z-index:1;padding:6px 12px;border-radius:999px;background:var(--hot);color:#1c2b21;font:700 13px Sora,sans-serif;letter-spacing:.02em;box-shadow:0 2px 8px #2c463226}
 .rcards .kick{margin:0}
 .rcards .cbody h2{font-size:22px}
 .care ol,.care ul{margin:6px 0 0;padding-left:20px}.care li{margin:3px 0}
@@ -1288,7 +1289,7 @@ function receitas(){
   <div class="care rtop"><h3>Antes de qualquer receita</h3><ol class="rreg">${RREGRAS.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div class="chips rfil" role="group" aria-label="Filtrar receitas">${grupos.map((g,i)=>`<button class="chip${i?'':' sel'}" data-f="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
   <div class="courses rcards">${RECEITAS.map(r=>`<a class="course" href="#receita-${r.id}" data-f="${RCAT[r.cat].p}">
-   <div class="cpic">${rpic(r.cat)}</div>
+   <div class="cpic">${rpic(r.cat)}<span class="rbadge">Receita Especial</span></div>
    <div class="cbody"><div class="kick">${RCAT[r.cat].n}</div><div class="row"><h2>${r.n}</h2><span class="src">${r.pct}</span></div>
     <p>${r.s}</p>
     <ul class="cmeta"><li><b>${r.rend}</b></li><li>${r.quem}</li></ul>
