@@ -1233,6 +1233,11 @@ const RECEITAS=[
  ing:[['Óleo vegetal puro','50% (metade do frasco)'],['Óleo mineral','50% (metade do frasco)'],['Óleo essencial a gosto','Cerca de 10 gotas']],
  p:['Encha metade do frasco com o óleo vegetal puro.','Complete a outra metade com o óleo mineral.','Pingue cerca de 10 gotas do óleo essencial que preferir. Não coloque muito: é só um cheirinho.','Feche e gire o frasco devagar para misturar.','Etiquete com a data.'],
  c:['Use óleo mineral de grau cosmético ou farmacêutico (vaselina líquida), nunca o industrial.','10 gotas dão cerca de 0,5% num frasco de 100 ml e 0,2% num de 250 ml, bem dentro da faixa segura.','Escolha um óleo essencial das outras receitas (lavanda, laranja-doce, manjerona) e respeite os cuidados de cada um.']},
+{id:'basica-creme',cat:'creme',badge:'Receita Principal',n:'Receita Básica de Massagem (Creme)',pct:'A gosto',rend:'1 pote de 500 g',val:'A do creme neutro; depois de misturado, use em até 3 meses',quem:'Adultos',
+ s:'Creme de Amêndoas: creme neutro enriquecido com óleo de amêndoas e um pouco de óleo essencial para dar perfume. A versão em creme da receita do dia a dia.',
+ ing:[['Creme neutro','1 pote (500 g)'],['Óleo de amêndoas','3 colheres (concha)'],['Óleo essencial a gosto','Um pouco, só para perfumar']],
+ p:['Bata o creme neutro.','Vá adicionando o óleo de amêndoas aos poucos, sem parar de bater, para não empelotar.','Adicione gotas de óleo essencial a gosto para dar perfume.','Volte o creme para o pote limpo, tampe e etiquete com a data.'],
+ c:['Use creme neutro de marca regularizada: ele já vem com conservante. Não acrescente água.','Mexa só com utensílios limpos e tire o creme com espátula, não com os dedos.','Até 50 gotas de óleo essencial em 500 g dão cerca de 0,5%, o suficiente para perfumar.','Alergia a castanhas: troque o óleo de amêndoas por girassol alto oleico ou semente de uva.']},
 {id:'relaxante',cat:'oleo',n:'Óleo relaxante',pct:'1,5%',rend:'100 ml',val:'6 meses',quem:'Adultos',
  s:'Massagem de corpo inteiro, alívio de estresse e sono. Aroma suave, aceito pela maioria dos clientes.',
  ing:[['Óleo de semente de uva','68 ml'],['Óleo de amêndoas doces','30 ml'],['Lavanda (Lavandula angustifolia)','1 ml (cerca de 20 gotas)'],['Laranja-doce (Citrus sinensis)','0,5 ml (cerca de 10 gotas)'],['Vitamina E (tocoferol)','0,5 ml']],
@@ -1292,7 +1297,7 @@ function receitas(){
  const grupos=['Todas','Óleos','Bálsamos e barras','Creme'];
  app.innerHTML=`<section class="band"><div class="wrap">
   <h1 class="seqh">Receitas de óleos e cremes</h1>
-  <p class="lead2">A receita principal da casa e mais dez receitas caseiras de massagem, com quantidades exatas, a porcentagem de óleo essencial e para quem servem. Toque em um card para ver ingredientes, preparo e cuidados.</p>
+  <p class="lead2">As receitas principais da casa, em óleo e em creme, e mais dez receitas caseiras de massagem, com quantidades exatas, a porcentagem de óleo essencial e para quem servem. Toque em um card para ver ingredientes, preparo e cuidados.</p>
   <div class="care rtop"><h3>Antes de qualquer receita</h3><ol class="rreg">${RREGRAS.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div class="chips rfil" role="group" aria-label="Filtrar receitas">${grupos.map((g,i)=>`<button class="chip${i?'':' sel'}" data-f="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
   <div class="courses rcards">${RECEITAS.map(r=>`<a class="course" href="#receita-${r.id}" data-f="${RCAT[r.cat].p}">
