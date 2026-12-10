@@ -212,6 +212,8 @@ ol.seq li.note{padding:6px 14px 6px 60px;color:var(--mut);font-style:italic;font
 .rfil .chip.sel{background:var(--brandD);border-color:var(--brandD);color:#fff}
 .rcards>a[hidden]{display:none}
 .rtop{margin-top:20px}
+.rbadge.main{background:var(--brandD);color:#fff}
+a.course:has(.rbadge.main){border-color:var(--brand);border-width:2px}
 .rbadge{position:absolute;top:14px;left:14px;z-index:1;padding:6px 12px;border-radius:999px;background:var(--hot);color:#1c2b21;font:700 13px Sora,sans-serif;letter-spacing:.02em;box-shadow:0 2px 8px #2c463226}
 .rcards .kick{margin:0}
 .rcards .cbody h2{font-size:22px}
@@ -1226,6 +1228,11 @@ function mapa(sel){
 const OLEO_PREP=['Use um frasco de vidro âmbar limpo e seco.','Coloque primeiro os óleos vegetais.','Junte a vitamina E e os óleos essenciais, medidos com pipeta graduada.','Feche e gire o frasco devagar para misturar.','Etiquete com o nome, a data e a concentração.'];
 const RCAT={oleo:{n:'Óleo de massagem',p:'Óleos'},balsamo:{n:'Bálsamo',p:'Bálsamos e barras'},barra:{n:'Barra sólida',p:'Bálsamos e barras'},creme:{n:'Creme',p:'Creme'}};
 const RECEITAS=[
+{id:'basica',cat:'oleo',badge:'Receita Principal',n:'Receita Básica de Massagem',pct:'Só um cheirinho',rend:'Qualquer frasco',val:'Segue a do óleo vegetal (6 meses a 1 ano)',quem:'Adultos',
+ s:'Óleo Básico de Massagem: metade óleo vegetal puro, metade óleo mineral, com poucas gotas de óleo essencial, só para dar um cheirinho. É a receita do dia a dia.',
+ ing:[['Óleo vegetal puro','50% (metade do frasco)'],['Óleo mineral','50% (metade do frasco)'],['Óleo essencial a gosto','Cerca de 10 gotas']],
+ p:['Encha metade do frasco com o óleo vegetal puro.','Complete a outra metade com o óleo mineral.','Pingue cerca de 10 gotas do óleo essencial que preferir. Não coloque muito: é só um cheirinho.','Feche e gire o frasco devagar para misturar.','Etiquete com a data.'],
+ c:['Use óleo mineral de grau cosmético ou farmacêutico (vaselina líquida), nunca o industrial.','10 gotas dão cerca de 0,5% num frasco de 100 ml e 0,2% num de 250 ml, bem dentro da faixa segura.','Escolha um óleo essencial das outras receitas (lavanda, laranja-doce, manjerona) e respeite os cuidados de cada um.']},
 {id:'relaxante',cat:'oleo',n:'Óleo relaxante',pct:'1,5%',rend:'100 ml',val:'6 meses',quem:'Adultos',
  s:'Massagem de corpo inteiro, alívio de estresse e sono. Aroma suave, aceito pela maioria dos clientes.',
  ing:[['Óleo de semente de uva','68 ml'],['Óleo de amêndoas doces','30 ml'],['Lavanda (Lavandula angustifolia)','1 ml (cerca de 20 gotas)'],['Laranja-doce (Citrus sinensis)','0,5 ml (cerca de 10 gotas)'],['Vitamina E (tocoferol)','0,5 ml']],
@@ -1285,11 +1292,11 @@ function receitas(){
  const grupos=['Todas','Óleos','Bálsamos e barras','Creme'];
  app.innerHTML=`<section class="band"><div class="wrap">
   <h1 class="seqh">Receitas de óleos e cremes</h1>
-  <p class="lead2">Dez receitas caseiras de massagem com quantidades exatas, a porcentagem de óleo essencial e para quem servem. Toque em um card para ver ingredientes, preparo e cuidados.</p>
+  <p class="lead2">A receita principal da casa e mais dez receitas caseiras de massagem, com quantidades exatas, a porcentagem de óleo essencial e para quem servem. Toque em um card para ver ingredientes, preparo e cuidados.</p>
   <div class="care rtop"><h3>Antes de qualquer receita</h3><ol class="rreg">${RREGRAS.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div class="chips rfil" role="group" aria-label="Filtrar receitas">${grupos.map((g,i)=>`<button class="chip${i?'':' sel'}" data-f="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
   <div class="courses rcards">${RECEITAS.map(r=>`<a class="course" href="#receita-${r.id}" data-f="${RCAT[r.cat].p}">
-   <div class="cpic">${rpic(r.cat)}<span class="rbadge">Receita Especial</span></div>
+   <div class="cpic">${rpic(r.cat)}<span class="rbadge${r.badge?' main':''}">${r.badge||'Receita Especial'}</span></div>
    <div class="cbody"><div class="kick">${RCAT[r.cat].n}</div><div class="row"><h2>${r.n}</h2><span class="src">${r.pct}</span></div>
     <p>${r.s}</p>
     <ul class="cmeta"><li><b>${r.rend}</b></li><li>${r.quem}</li></ul>
