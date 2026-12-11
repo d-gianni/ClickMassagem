@@ -191,6 +191,7 @@ a.course:hover,a.course:focus-visible{border-color:var(--hot);box-shadow:0 8px 2
 .cpic{position:relative;aspect-ratio:2/1;background:var(--soft)}
 .cpic svg,.cpic img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cpic img{object-fit:cover}
+.cpic.capa{aspect-ratio:1280/720}
 .cbody{padding:18px 20px 20px;display:grid;gap:10px}
 .cbody h2{font-size:24px}.cbody p{margin:0}
 .cmeta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut)}
@@ -1069,6 +1070,7 @@ const idxOf=(g,n)=>byId[g].x.findIndex(x=>x[0]===n);
 const seqSteps=()=>SEQ.reduce((n,[,secs])=>n+secs.reduce((m,[,items])=>m+items.filter(it=>typeof it!=='string').length,0),0);
 const seqRegions=()=>SEQ.reduce((n,[,secs])=>n+secs.length,0);
 const CURSOS=[{id:'relaxante',n:'Massagem Relaxante',t:'Relaxante',
+ img:['assets/cursos/massagem-relaxante.webp',720,'Capa do Curso de Massagem Relaxante: massoterapeuta massageia as costas de uma mulher deitada na maca, com velas, óleo e flor ao lado. Texto da capa: Cuide do corpo, alivie o estresse e proporcione bem-estar. Técnicas comprovadas, mais bem-estar, qualidade de vida.'],
  d:'Sequência básica de massagem relaxante, baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto.',
  src:'Apostila de Carlos Gusmão (páginas 24 a 28)',
  ill:()=>{const sp=spec('corpo',3);return plate(sp.pl,'-8 46 416 208','corpo',sp.s,K.corpo[3].split(' ')[0],{aria:'Desenho do corpo inteiro com o caminho das mãos'})}}];
@@ -1077,7 +1079,7 @@ function cursos(){
   <h1 class="seqh">Cursos</h1>
   <p class="lead2">Sequências completas de massagem, na ordem em que são feitas numa sessão. Cada passo leva à manobra com o desenho do caminho das mãos.</p>
   <div class="courses">${CURSOS.map(c=>`<a class="course" href="#curso-${c.id}">
-   <div class="cpic">${c.ill()}</div>
+   <div class="cpic${c.img?' capa':''}">${c.img?`<img src="${c.img[0]}" alt="${c.img[2]}" width="1280" height="${c.img[1]}" decoding="async">`:c.ill()}</div>
    <div class="cbody"><div class="row"><h2>${c.n}</h2>${tpill(c.t)}</div>
     <p>${c.d}</p>
     <ul class="cmeta"><li><b>${seqSteps()}</b> passos</li><li><b>${seqRegions()}</b> etapas</li><li><b>2</b> posições do cliente</li></ul>
