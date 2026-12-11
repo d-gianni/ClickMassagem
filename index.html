@@ -17,8 +17,8 @@
    LAYOUT: faixa escura com o mapa ocupando a primeira tela; páginas de grupo com mini-mapa e lista de manobras. */
 :root{color-scheme:light;
 --bg:#fefcf4;--ink:#584d4d;--mut:#766a66;
---brand:#779b74;--brandD:#584d4d;--green:#557a53;--sand:#d7c1a9;--soft:#f9f7ef;--soft2:#e3dbcf;--rule:#584d4d;--row:#ddd4c8;
---band:var(--soft);--bandInk:var(--ink);--line:#ebe3d7;--card:#fffdf8;
+--brand:#779b74;--brandD:#584d4d;--green:#557a53;--sand:#d7c1a9;--soft:#fefcf4;--soft2:#e3dbcf;--rule:#584d4d;--row:#ddd4c8;
+--band:var(--soft);--bandInk:var(--ink);--line:#ebe3d7;--card:#fefcf4;
 --fig:#fff;--figL:#8a7b72;--hot:#ea8a5e;--hotS:#b1532c;
 --serif:"EB Garamond",Garamond,Georgia,serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -75,7 +75,7 @@ header.top.sc{box-shadow:0 10px 22px -8px #584d4d59}
 .srchbg{position:absolute;inset:0;background:#3d34344d}
 .srchrow input::-webkit-search-cancel-button{display:none}
 .note{font-size:13px;color:var(--mut)}
-.hero{background:linear-gradient(180deg,var(--soft),var(--bg));color:var(--ink);padding-top:clamp(26px,3.4vw,44px)}
+.hero{background:var(--bg);color:var(--ink);padding-top:clamp(26px,3.4vw,44px)}
 .hero h1{font-size:clamp(32px,5vw,50px)}
 .hero p.lead{color:var(--mut);max-width:60ch;margin:12px 0 0}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
@@ -223,7 +223,7 @@ a.course:hover,a.course:focus-visible{border-color:var(--hot);box-shadow:0 8px 2
 .mmgo{display:inline-flex;margin-top:16px;font-weight:600;color:var(--hotS);text-decoration:none;min-height:44px;align-items:center}
 .lbx{position:fixed;inset:0;z-index:60;background:#2b2323d9;display:flex;flex-direction:column}
 .lbx[hidden]{display:none}
-.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px 8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px 8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
 .lbbar b{font-family:var(--serif);font-weight:600;font-size:15px}
 .lbbar span{display:flex;gap:8px;flex:none}
 .lbbar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--soft2);background:var(--card);color:var(--ink);font:400 14px var(--sans);cursor:pointer}
@@ -364,6 +364,10 @@ ol.seq li a{background:none;border:0;border-bottom:1px solid var(--row);padding:
 ol.seq li a:hover,ol.seq li a:focus-visible{background:var(--soft)}
 ol.seq li a b{background:none;color:var(--mut);font:500 14px var(--sans);border:1px solid var(--soft2);width:32px;height:32px;border-radius:0}
 .stage{background:none}
+/* uma cor só de fundo (a do cabeçalho): painéis de imagem com linha fina, destaque por sublinhado */
+.mini,.mmfig,.steps .pic,.prodpic .pic,.cpic,.anintro{border:1px solid var(--row)}
+a.mc:hover h3,a.mc:focus-visible h3,.sres a:hover b,.sres a:focus-visible b,ol.seq li a:hover>span,ol.seq li a:focus-visible>span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ib:hover{background:none;opacity:.7}
 /* página da manobra no formato de página de produto */
 .prod{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,6vw,92px);align-items:start}
 .prodpic{position:sticky;top:calc(var(--hh,0px) + 20px)}
@@ -1173,7 +1177,7 @@ function plate(key,crop,g,strokes,tool,opt={}){
   vs.forEach((v,j)=>{let nb=num;if(j&&s0){const dd=P.ax==='y'?Math.abs(300-2*s0[1]):Math.abs(400-2*s0[0]);if(dd<Math.max(28*U,30))nb=null}
    const r=drawStroke(v,U,nb);if(!j)s0=r.start;dr+=r.svg;if(num===1&&tool&&!P.noHand&&r.start&&!'sx'.includes(v.t))fp+=foot(tool,r.start,r.ang,U)});
  });
- return `<svg class="ill pl" viewBox="${crop}" role="img" aria-label="${opt.aria||'Caminho do movimento'}"><rect x="${cx-60}" y="${cy-60}" width="${cw+120}" height="${ch+120}" fill="#f9f7ef"/>${s}<g${opt.dim?' opacity=".8"':''}>${fp}${dr}</g></svg>`;
+ return `<svg class="ill pl" viewBox="${crop}" role="img" aria-label="${opt.aria||'Caminho do movimento'}"><rect x="${cx-60}" y="${cy-60}" width="${cw+120}" height="${ch+120}" fill="#fefcf4"/>${s}<g${opt.dim?' opacity=".8"':''}>${fp}${dr}</g></svg>`;
 }
 const LEG=`<div class="leg"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ea8a5e" stroke="#3d3434" stroke-width="2"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="500" font-family="Hanken Grotesk" fill="#3d3434">1</text></svg>início e ordem</span><span><svg viewBox="0 0 40 24"><path d="M3,12 H31" stroke="#3d3434" stroke-width="3" marker-end="url(#ah)"/></svg>caminho com pressão</span><span><svg viewBox="0 0 40 24"><path d="M3,12 H31" stroke="#3d3434" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/></svg>retorno ou guia, sem pressão</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#3d3434" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#ea8a5e" stroke="#3d3434" stroke-width="1"/></svg>ponto de pressão</span><span><svg viewBox="0 0 40 24"><path d="M3,16 Q18,2 31,12" fill="none" stroke="#ea8a5e" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#ahs)"/></svg>movimento da articulação</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="url(#hatch)" stroke="#d4462e"/></svg>não pressionar</span></div>`;
 
@@ -1189,7 +1193,7 @@ function posDraw(pos,g){
  if(pos==='e')s=PL.sent.art()+limb('206,108 222,160 256,174',12);
  else s=TABLE+(sup?'<circle class="tb" cx="318" cy="196" r="10"/>':'<circle class="tb" cx="368" cy="196" r="10"/><rect class="tb" x="0" y="206" width="30" height="8" rx="3"/>')
   +`<circle class="sk" cx="46" cy="${sup?178:184}" r="22"/>`+(sup?'<path class="sk" d="M42,158 L46,149 L52,158 Z"/>':'<path class="sk" d="M40,204 L46,212 L52,204 Z"/>')+SIDE+limb('98,184 232,192',13);
- return `<svg class="ill pl" viewBox="0 0 400 300" role="img" aria-label="Posição do cliente: ${lab}"><rect width="400" height="300" fill="#f9f7ef"/>${s}
+ return `<svg class="ill pl" viewBox="0 0 400 300" role="img" aria-label="Posição do cliente: ${lab}"><rect width="400" height="300" fill="#fefcf4"/>${s}
   <text x="14" y="30" font-family="Hanken Grotesk,sans-serif" font-weight="500" font-size="18" fill="#584d4d">${lab}</text>
   <rect x="288" y="6" width="106" height="112" rx="10" fill="#efe4d4"/><svg x="292" y="10" width="98" height="104" viewBox="0 0 440 470"><g transform="translate(10,6)">${fig(FRONT,ABS,g)}</g><g transform="translate(230,6)">${fig(BACK,SPINE,g)}</g></svg></svg>`;
 }
@@ -1446,10 +1450,10 @@ const RREGRAS=['Nunca aplique óleo essencial puro na pele.','Comece pela concen
 const RFONTES='Diluições e restrições: Tisserand Institute e NAHA (National Association for Holistic Aromatherapy). Conservação: Formula Botanica.';
 function rpic(cat){
  const g={
-  oleo:'<path d="M182 34h36v18h-36z" fill="#6e625d"/><path d="M186 52h28v12c22 6 34 22 34 42v58a12 12 0 0 1-12 12h-72a12 12 0 0 1-12-12v-58c0-20 12-36 34-42z" fill="#fff" stroke="#6e625d" stroke-width="3"/><path d="M155 118h90v46a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#e8c38a" opacity=".8"/><rect x="166" y="96" width="68" height="34" rx="6" fill="#f9f7ef" stroke="#6e625d" stroke-width="2"/>',
-  balsamo:'<rect x="142" y="70" width="116" height="26" rx="8" fill="#6e625d"/><path d="M146 96h108v66a12 12 0 0 1-12 12h-84a12 12 0 0 1-12-12z" fill="#fff" stroke="#6e625d" stroke-width="3"/><rect x="160" y="118" width="80" height="32" rx="6" fill="#f9f7ef" stroke="#6e625d" stroke-width="2"/>',
+  oleo:'<path d="M182 34h36v18h-36z" fill="#6e625d"/><path d="M186 52h28v12c22 6 34 22 34 42v58a12 12 0 0 1-12 12h-72a12 12 0 0 1-12-12v-58c0-20 12-36 34-42z" fill="#fff" stroke="#6e625d" stroke-width="3"/><path d="M155 118h90v46a10 10 0 0 1-10 10h-70a10 10 0 0 1-10-10z" fill="#e8c38a" opacity=".8"/><rect x="166" y="96" width="68" height="34" rx="6" fill="#fefcf4" stroke="#6e625d" stroke-width="2"/>',
+  balsamo:'<rect x="142" y="70" width="116" height="26" rx="8" fill="#6e625d"/><path d="M146 96h108v66a12 12 0 0 1-12 12h-84a12 12 0 0 1-12-12z" fill="#fff" stroke="#6e625d" stroke-width="3"/><rect x="160" y="118" width="80" height="32" rx="6" fill="#fefcf4" stroke="#6e625d" stroke-width="2"/>',
   barra:'<rect x="130" y="92" width="140" height="64" rx="18" fill="#f3e2c4" stroke="#6e625d" stroke-width="3"/><path d="M150 124c16-14 30 14 50 0s34 14 50 0" fill="none" stroke="#6e625d" stroke-width="3" stroke-linecap="round"/>',
-  creme:'<path d="M190 30h40v10h-22v14h-18z" fill="#6e625d"/><rect x="186" y="54" width="28" height="16" fill="#6e625d"/><path d="M168 70h64a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10v-84a10 10 0 0 1 10-10z" fill="#fff" stroke="#6e625d" stroke-width="3"/><rect x="170" y="100" width="60" height="40" rx="6" fill="#f9f7ef" stroke="#6e625d" stroke-width="2"/>'
+  creme:'<path d="M190 30h40v10h-22v14h-18z" fill="#6e625d"/><rect x="186" y="54" width="28" height="16" fill="#6e625d"/><path d="M168 70h64a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10h-64a10 10 0 0 1-10-10v-84a10 10 0 0 1 10-10z" fill="#fff" stroke="#6e625d" stroke-width="3"/><rect x="170" y="100" width="60" height="40" rx="6" fill="#fefcf4" stroke="#6e625d" stroke-width="2"/>'
  }[cat];
  return `<svg viewBox="0 0 400 200" role="img" aria-label="${RCAT[cat].n}"><circle cx="200" cy="108" r="86" fill="#ebdfcf"/>${g}<path d="M86 150c8-30 26-40 40-40-2 20-14 34-40 40zM314 150c-8-30-26-40-40-40 2 20 14 34 40 40z" fill="#779b74"/></svg>`;
 }

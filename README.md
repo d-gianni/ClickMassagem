@@ -63,13 +63,12 @@ As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<n�
 
 | Uso | Cor |
 | --- | --- |
-O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com linhas finas, botões contornados e painéis de imagem em creme, com a logo no verde da marca. A página de cada manobra segue o formato de página de produto: desenho grande à esquerda e, à direita, nome, dados, botão para o passo a passo e seções que abrem e fecham.
+O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com linhas finas, botões contornados e um único creme de fundo em todo o site (painéis de imagem só com uma linha fina), com a logo no verde da marca. A página de cada manobra segue o formato de página de produto: desenho grande à esquerda e, à direita, nome, dados, botão para o passo a passo e seções que abrem e fecham.
 
 | Uso | Cor |
 | --- | --- |
-| Fundo da página e cabeçalho | `#FEFCF4` |
 | Texto | `#584D4D` |
-| Creme dos painéis e desenhos | `#F9F7EF` |
+| Fundo único (página, cabeçalho, painéis e desenhos) | `#FEFCF4` |
 | Areia | `#D7C1A9` |
 | Verde da marca (logo e selo Receita Principal) | `#779B74` |
 | Destaque (terracota) | `#EA8A5E` |
