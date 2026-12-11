@@ -9,7 +9,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
-- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes traduzidos para o português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
+- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, a sequência básica da apostila de Carlos Gusmão (páginas 24 a 28), com cada passo ligado à sua manobra.
 
 ## Como publicar no GitHub Pages
@@ -41,7 +41,7 @@ e abra <http://localhost:8000>.
 | `index.html` | O site completo em um único arquivo (HTML, CSS e JavaScript), sem dependências. Usa as fontes Sora e Figtree do Google Fonts. |
 | `assets/logo-click-massagem.png` | Logo com o fundo verde da marca. |
 | `assets/logo-click-massagem-branca.png` | Logo branca com fundo transparente, para usar sobre fundos coloridos. |
-| `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Ilustrações © Encyclopædia Britannica, Inc. |
+| `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Autoria da Click Massagem. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
 ## Como editar o conteúdo
