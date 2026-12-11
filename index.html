@@ -189,7 +189,8 @@ path.hd[fill=none]{stroke:#f6efe9;stroke-width:7}
 a.course{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
 a.course:hover,a.course:focus-visible{border-color:var(--hot);box-shadow:0 8px 26px #3d34341f;outline:none}
 .cpic{position:relative;aspect-ratio:2/1;background:var(--soft)}
-.cpic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cpic svg,.cpic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cpic img{object-fit:cover}
 .cbody{padding:18px 20px 20px;display:grid;gap:10px}
 .cbody h2{font-size:24px}.cbody p{margin:0}
 .cmeta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut)}
@@ -1391,12 +1392,12 @@ function mapa(sel){
 const OLEO_PREP=['Use um frasco de vidro âmbar limpo e seco.','Coloque primeiro os óleos vegetais.','Junte a vitamina E e os óleos essenciais, medidos com pipeta graduada.','Feche e gire o frasco devagar para misturar.','Etiquete com o nome, a data e a concentração.'];
 const RCAT={oleo:{n:'Óleo de massagem',p:'Óleos'},balsamo:{n:'Bálsamo',p:'Bálsamos e barras'},barra:{n:'Barra sólida',p:'Bálsamos e barras'},creme:{n:'Creme',p:'Creme'}};
 const RECEITAS=[
-{id:'basica',cat:'oleo',badge:'Receita Principal',n:'Receita Básica de Massagem',pct:'Só um cheirinho',rend:'Qualquer frasco',val:'Segue a do óleo vegetal (6 meses a 1 ano)',quem:'Adultos',
+{id:'basica',cat:'oleo',img:['assets/receitas/oleo-basico.webp','Frasco de óleo de massagem dourado ao lado de uma toalha enrolada, uma flor branca e uma vela acesa, numa sala de massagem'],badge:'Receita Principal',n:'Receita Básica de Massagem',pct:'Só um cheirinho',rend:'Qualquer frasco',val:'Segue a do óleo vegetal (6 meses a 1 ano)',quem:'Adultos',
  s:'Óleo Básico de Massagem: metade óleo vegetal puro, metade óleo mineral, com poucas gotas de óleo essencial, só para dar um cheirinho. É a receita do dia a dia.',
  ing:[['Óleo vegetal puro','50% (metade do frasco)'],['Óleo mineral','50% (metade do frasco)'],['Óleo essencial a gosto','Cerca de 10 gotas']],
  p:['Encha metade do frasco com o óleo vegetal puro.','Complete a outra metade com o óleo mineral.','Pingue cerca de 10 gotas do óleo essencial que preferir. Não coloque muito: é só um cheirinho.','Feche e gire o frasco devagar para misturar.','Etiquete com a data.'],
  c:['Use óleo mineral de grau cosmético ou farmacêutico (vaselina líquida), nunca o industrial.','10 gotas dão cerca de 0,5% num frasco de 100 ml e 0,2% num de 250 ml, bem dentro da faixa segura.','Escolha um óleo essencial das outras receitas (lavanda, laranja-doce, manjerona) e respeite os cuidados de cada um.']},
-{id:'basica-creme',cat:'creme',badge:'Receita Principal',n:'Receita Básica de Massagem (Creme)',pct:'A gosto',rend:'1 pote de 500 g',val:'A do creme neutro; depois de misturado, use em até 3 meses',quem:'Adultos',
+{id:'basica-creme',cat:'creme',img:['assets/receitas/creme-basico.webp','Pote de creme de massagem aberto ao lado de uma toalha enrolada, uma flor branca, uma vela acesa e pedras quentes'],badge:'Receita Principal',n:'Receita Básica de Massagem (Creme)',pct:'A gosto',rend:'1 pote de 500 g',val:'A do creme neutro; depois de misturado, use em até 3 meses',quem:'Adultos',
  s:'Creme de Amêndoas: creme neutro enriquecido com óleo de amêndoas e um pouco de óleo essencial para dar perfume. A versão em creme da receita do dia a dia.',
  ing:[['Creme neutro','1 pote (500 g)'],['Óleo de amêndoas','3 colheres (concha)'],['Óleo essencial a gosto','Um pouco, só para perfumar']],
  p:['Bata o creme neutro.','Vá adicionando o óleo de amêndoas aos poucos, sem parar de bater, para não empelotar.','Adicione gotas de óleo essencial a gosto para dar perfume.','Volte o creme para o pote limpo, tampe e etiquete com a data.'],
@@ -1464,7 +1465,7 @@ function receitas(){
   <div class="care rtop"><h3>Antes de qualquer receita</h3><ol class="rreg">${RREGRAS.map(x=>`<li>${x}</li>`).join('')}</ol></div>
   <div class="chips rfil" role="group" aria-label="Filtrar receitas">${grupos.map((g,i)=>`<button class="chip${i?'':' sel'}" data-f="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div>
   <div class="courses rcards">${RECEITAS.map(r=>`<a class="course" href="#receita-${r.id}" data-f="${RCAT[r.cat].p}">
-   <div class="cpic">${rpic(r.cat)}<span class="rbadge${r.badge?' main':''}">${r.badge||'Receita Especial'}</span></div>
+   <div class="cpic">${r.img?`<img src="${r.img[0]}" alt="${r.img[1]}" width="1200" height="600" loading="lazy" decoding="async">`:rpic(r.cat)}<span class="rbadge${r.badge?' main':''}">${r.badge||'Receita Especial'}</span></div>
    <div class="cbody"><div class="kick">${RCAT[r.cat].n}</div><div class="row"><h2>${r.n}</h2><span class="src">${r.pct}</span></div>
     <p>${r.s}</p>
     <ul class="cmeta"><li><b>${r.rend}</b></li><li>${r.quem}</li></ul>
