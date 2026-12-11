@@ -127,8 +127,23 @@ ol.man{list-style:none;padding:0;margin:0}
 .nav2 a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .nav2 a:hover{border-color:var(--hot)}
 .empty{color:var(--mut);padding:20px 0}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer p{margin:0 auto;max-width:80ch;text-align:center;text-wrap:balance}
+/* RODAPÉ (estilo Bodha): faixa areia com sombra no alto, colunas de links e aviso centralizado */
+footer.ft{background:linear-gradient(180deg,#bca68d 0,#d7c1a9 34px) #d7c1a9;color:#584d4d;padding:clamp(40px,4vw,52px) max(5vw,16px) 28px}
+.ftg{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.55fr);gap:36px clamp(24px,3vw,48px)}
+.ftc{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.ftc h2{align-self:end;font:400 clamp(22px,1.9vw,30px)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.02em;margin:0 0 18px;color:#584d4d}
+.ftc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;align-content:start}
+.ftc a{font:400 19px/1.45 var(--sans);color:#584d4d;text-decoration:none}
+.ftc a:hover,.ftc a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;outline:none}
+.ftx h2{font-size:clamp(20px,1.6vw,25px)}
+.ftx p{font:400 19px/1.4 var(--serif);letter-spacing:.02em;margin:0 0 34px;max-width:36ch}
+.ftsrch{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:420px;background:none;border:0;border-bottom:1px solid #584d4d;padding:0 0 12px;color:#5f524f;font:400 13px var(--sans);letter-spacing:.04em;cursor:pointer;text-align:left}
+.ftsrch span{color:#584d4d;font-size:13px}
+.ftsrch:hover span,.ftsrch:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.ftsrch:focus-visible{outline:2px solid #584d4d;outline-offset:4px}
+.ftnote{max-width:80ch;margin:clamp(40px,4vw,56px) auto 0;padding-top:20px;border-top:1px solid #584d4d33;text-align:center;text-wrap:balance;font:400 14px/1.5 var(--sans);color:#584d4d}
+@media(max-width:1100px){.ftg{grid-template-columns:repeat(4,minmax(0,1fr))}.ftx{grid-column:1/-1}}
+@media(max-width:700px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}.ftc a{font-size:17px}.ftc h2{font-size:21px;margin-bottom:12px}}
 a.mc{display:block;text-decoration:none;padding:18px 14px;margin:0 -14px;border-radius:14px;transition:background .15s}
 a.mc:hover,a.mc:focus-visible{background:var(--card);box-shadow:0 0 0 1px var(--line);outline:none}
 .man li{padding:0}
@@ -441,9 +456,40 @@ ol.path b{border-color:var(--ink)}
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#d4462e" fill-opacity=".75"/></pattern>
 </defs></svg>
 <main id="app"><p class="band">Carregando o mapa…</p></main>
-<footer class="band"><div class="wrap">
-  <p>Conteúdo educativo para orientar sessões de massagem. Não substitui avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.</p>
-</div></footer>
+<footer class="ft">
+  <div class="ftg">
+    <nav class="ftc" aria-label="Técnicas"><h2>Técnicas</h2><ul>
+      <li><a href="#inicio">Mapa do corpo</a></li>
+      <li><a href="#grupo-rosto">Cabeça e rosto</a></li>
+      <li><a href="#grupo-trapezio">Trapézio e ombros</a></li>
+      <li><a href="#grupo-dorsal">Costas superiores</a></li>
+      <li><a href="#grupo-lombar">Lombar</a></li>
+      <li><a href="#grupo-pes">Pés</a></li>
+      <li><a href="#grupo-corpo">Corpo inteiro</a></li>
+    </ul></nav>
+    <nav class="ftc" aria-label="Mapa Muscular"><h2>Mapa Muscular</h2><ul>
+      <li><a href="#mapa">Por grupo muscular</a></li>
+      <li><a href="#mapa-corpo">Corpo inteiro</a></li>
+      <li><a href="#mapa-dorsal">Músculos das costas</a></li>
+      <li><a href="#mapa-quadriceps">Músculos da coxa</a></li>
+      <li><a href="#mapa-pes">Músculos dos pés</a></li>
+    </ul></nav>
+    <nav class="ftc" aria-label="Receitas de Óleos"><h2>Receitas de Óleos</h2><ul>
+      <li><a href="#receita-basica">Receita Básica</a></li>
+      <li><a href="#receita-basica-creme">Receita Básica (Creme)</a></li>
+      <li><a href="#receitas">Todas as receitas</a></li>
+    </ul></nav>
+    <nav class="ftc" aria-label="Cursos"><h2>Cursos</h2><ul>
+      <li><a href="#curso-relaxante">Massagem Relaxante</a></li>
+      <li><a href="#cursos">Todos os cursos</a></li>
+    </ul></nav>
+    <div class="ftc ftx"><h2>Click Massagem</h2>
+      <div><p>Aprenda massagem de graça: cada manobra com o caminho das mãos, o mapa dos músculos e receitas de óleos para a sessão.</p>
+      <button class="ftsrch" type="button">Buscar manobras, músculos e receitas<span>Buscar</span></button></div>
+    </div>
+  </div>
+  <p class="ftnote">Conteúdo educativo para orientar sessões de massagem. Não substitui avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.</p>
+</footer>
 <script>
 {
 const TYPES={
@@ -1521,6 +1567,7 @@ function openPan(p,btn){closePans();panRet=btn;p.hidden=false;btn.setAttribute('
 function closePans(){let was=false;for(const [p,b] of [[DRW,HB],[SR,HS]]){if(!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');was=true}}if(was){document.body.style.overflow='';if(panRet&&panRet.isConnected)panRet.focus({preventScroll:true})}}
 HB.addEventListener('click',()=>DRW.hidden?openPan(DRW,HB):closePans());
 HS.addEventListener('click',()=>SR.hidden?openPan(SR,HS):closePans());
+document.querySelector('.ftsrch').addEventListener('click',e=>{openPan(SR,HS);panRet=e.currentTarget});
 document.querySelectorAll('[data-x]').forEach(e=>e.addEventListener('click',closePans));
 DRW.addEventListener('click',e=>{if(e.target.closest('a'))closePans()});
 SR.addEventListener('click',e=>{if(e.target.closest('a'))closePans()});
