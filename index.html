@@ -856,7 +856,7 @@ pes:[
 };
 
 
-/* ---------- Manobras da apostila (Carlos Gusmão, p. 24 a 28) ---------- */
+/* ---------- Manobras do curso Massagem Relaxante ---------- */
 MOT.vibrar='Tremor fino e rápido com a mão apoiada, sem deslizar sobre a pele.';
 REPS.vibrar='20 a 30 segundos';
 const spiral=(cx,cy,r0,r1,turns)=>{const s=[],N=Math.round(turns*24);for(let k=0;k<=N;k++){const t=k/N,a=-Math.PI/2+t*turns*2*Math.PI,r=r0+(r1-r0)*t;s.push([+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)])}return s};
@@ -985,7 +985,7 @@ const APO=[
 /* Tórax */
 {g:'peitoral',n:'Pata de tigre no arco das costelas',t:'Relaxante',p:2,k:'garra lateral s',d:'Dedos em garra, alternando as mãos, puxam suavemente ao longo da borda das costelas, do centro para a lateral.',
  s:{cr:'130 50 240 180',s:[{t:'h',p:'180,140 196,124 212,110 228,96',m:1,n:'Dedos em garra, mãos alternadas, puxando suavemente ao longo da borda das costelas, do centro para a lateral.'}]}},
-{g:'peitoral',n:'Amassamento do peitoral',t:'Sueca',p:3,k:'pinca amassar s',d:'Polegar e dedos amassam o peitoral do esterno em direção à axila. Na apostila, indicado somente para clientes homens.',
+{g:'peitoral',n:'Amassamento do peitoral',t:'Sueca',p:3,k:'pinca amassar s',d:'Polegar e dedos amassam o peitoral do esterno em direção à axila. Indicado somente para clientes homens.',
  s:[{t:'k',p:'160,130 142,104 130,74',m:1,n:'Amasse o peitoral do esterno até a axila.'}]},
 {g:'peitoral',n:'Fricção do esterno',t:'Sueca',p:2,k:'dedos circulo s',d:'Pontas dos dedos fazem pequenos círculos sobre o esterno, de cima para baixo.',
  s:[{t:'c',p:'90,150 168,150',r:5,n:'Pequenos círculos sobre o esterno, da base do pescoço até o fim do osso.'}]},
@@ -1049,7 +1049,7 @@ const APO=[
 ];
 APO.forEach(a=>{byId[a.g].x.push([a.n,a.t,a.d,a.p,1]);K[a.g].push(a.k);MV[a.g].push(a.s)});
 
-/* Sequência da apostila, na ordem do autor. [texto, grupo, nome da manobra no site] ou texto simples para observações */
+/* Sequência do curso Massagem Relaxante, na ordem da sessão. [texto, grupo, nome da manobra no site] ou texto simples para observações */
 const SEQ=[
  ['Paciente de bruços',[
   ['Costas',[['Deslizamento do pescoço à lombar, voltando pelas laterais (pode-se usar o antebraço), terminando na cervical','dorsal','Deslizamento do pescoço à lombar'],['Deslizamento da lombar ao ombro direito (curto, longo e profundo)','dorsal','Deslizamento da lombar ao ombro (curto, longo e profundo)'],['Amassamento do deltoide e trapézio direito','trapezio','Amassamento do deltoide e trapézio'],['Movimentação da escápula direita','dorsal','Movimentação da escápula'],['Amassamento do lado esquerdo e trabalho no paravertebral','dorsal','Amassamento do lado oposto e paravertebral'],'Repita os passos 2 a 5 trocando de lado.',['Deslizamento com mãos alternadas da lombar ao trapézio','dorsal','Deslizamento com mãos alternadas da lombar ao trapézio'],['Deslizamento lateral da lombar (dois lados ao mesmo tempo)','lombar','Deslizamento lateral da lombar'],['Fricção da lombar','lombar','Fricção da lombar'],['Amassamento da lombar','lombar','Amassamento do quadrado lombar'],['Fricção com polegares sobre o paravertebral','dorsal','Fricção com polegares no paravertebral'],['Deslizamento com antebraço','dorsal','Passadas com antebraço'],['Deslizamento suave geral sobre as costas','dorsal','Deslizamento suave geral das costas'],'Repita o passo 1.']],
@@ -1072,7 +1072,6 @@ const seqRegions=()=>SEQ.reduce((n,[,secs])=>n+secs.length,0);
 const CURSOS=[{id:'relaxante',n:'Massagem Relaxante',t:'Relaxante',
  img:['assets/cursos/massagem-relaxante.webp',720,'Capa do Curso de Massagem Relaxante: massoterapeuta massageia as costas de uma mulher deitada na maca, com velas, óleo e flor ao lado. Texto da capa: Cuide do corpo, alivie o estresse e proporcione bem-estar. Técnicas comprovadas, mais bem-estar, qualidade de vida.'],
  d:'Sequência básica de massagem relaxante, baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto.',
- src:'Apostila de Carlos Gusmão (páginas 24 a 28)',
  ill:()=>{const sp=spec('corpo',3);return plate(sp.pl,'-8 46 416 208','corpo',sp.s,K.corpo[3].split(' ')[0],{aria:'Desenho do corpo inteiro com o caminho das mãos'})}}];
 function cursos(){
  app.innerHTML=`<section class="band"><div class="wrap">
@@ -1083,7 +1082,6 @@ function cursos(){
    <div class="cbody"><div class="row"><h2>${c.n}</h2>${tpill(c.t)}</div>
     <p>${c.d}</p>
     <ul class="cmeta"><li><b>${seqSteps()}</b> passos</li><li><b>${seqRegions()}</b> etapas</li><li><b>2</b> posições do cliente</li></ul>
-    <p class="small">Fonte: ${c.src}</p>
     <span class="go">Abrir o curso →</span></div></a>`).join('')}</div>
  </div></section>`;
 }
@@ -1093,7 +1091,7 @@ function sequence(){
   <a class="back" href="#cursos">← Cursos</a>
   <div class="kick">Curso</div>
   <h1 class="seqh">Massagem Relaxante</h1>
-  <p class="lead2"><b>Sequência básica de massagem relaxante.</b> A ordem completa da apostila de Carlos Gusmão (páginas 24 a 28), baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto. Toque em cada passo para ver o caminho das mãos.</p>
+  <p class="lead2"><b>Sequência básica de massagem relaxante.</b> A ordem completa da sessão, baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto. Toque em cada passo para ver o caminho das mãos.</p>
   ${SEQ.map(([pos,secs])=>`<h2 class="seqpos">${pos}</h2>`+secs.map(([h,items])=>{let i=0;return `<div class="seqsec"><h3>${h}</h3><ol class="seq">${items.map(it=>{
     if(typeof it==='string')return `<li class="note">${it}</li>`;
     i++;const [txt,g,nm]=it,ix=idxOf(g,nm);
@@ -1231,7 +1229,7 @@ function maneuver(g,i){
     <div class="ptop"><h1 class="ptitle">${n}</h1>${tpill(t)}</div>
     <p class="psub">${o.n} · ${tool}<br>Pressão ${p} de 5 · ${reps}</p>
     <button class="btn" type="button" data-go="passos">Ver o passo a passo</button>
-    <p class="pdesc">${d}</p>${o.x[i][4]?'<p class="srcl"><span class="src">Apostila</span> Manobra do curso Massagem Relaxante, da apostila de Carlos Gusmão. <a href="#curso-relaxante">Ver o curso completo</a></p>':''}
+    <p class="pdesc">${d}</p>${o.x[i][4]?'<p class="srcl"><span class="src">Curso</span> Manobra do curso Massagem Relaxante. <a href="#curso-relaxante">Ver o curso completo</a></p>':''}
     <div class="accs">
      <details class="acc" open><summary>Caminho das mãos</summary><div class="accb"><ol class="path">${main.list.map((x,j)=>`<li><b>${j+1}</b><span>${x.n}</span></li>`).join('')}</ol><p class="sm2">${main.extra}</p></div></details>
      <details class="acc" open><summary>Antes de aplicar</summary><div class="accb"><p>${o.c}</p></div></details>
@@ -1262,7 +1260,7 @@ function home(){
      <p>${G.length} grupos usados por massoterapeutas, com ${G.reduce((s,g)=>s+g.x.length,0)} manobras ao todo.</p>
     </div>
     <div class="chips">${G.map(g=>`<a class="chip" data-g="${g.id}" href="#grupo-${g.id}">${g.n}</a>`).join('')}</div>
-    <a class="seqcard" href="#curso-relaxante"><span class="src">Curso</span><b>Massagem Relaxante</b><span>A sequência completa da apostila de Carlos Gusmão, das costas ao rosto, com cada passo ligado à sua manobra.</span><i>Abrir o curso →</i></a>
+    <a class="seqcard" href="#curso-relaxante"><span class="src">Curso</span><b>Massagem Relaxante</b><span>A sequência completa, das costas ao rosto, com cada passo ligado à sua manobra.</span><i>Abrir o curso →</i></a>
    </div>
   </div>
  </div></section>
@@ -1306,7 +1304,7 @@ function group(o){
  const ml=document.getElementById('ml');
  const draw=f=>{
   const xs=o.x.map((x,i)=>[...x.slice(0,4),i,x[4]]).filter(x=>!f||x[1]===f);
-  ml.innerHTML=xs.map(([n,t,d,p,i,a])=>`<li><a class="mc" href="#m-${o.id}-${i}"><div class="row"><h3>${n}</h3><span class="tg">${a?'<span class="src">Apostila</span>':''}${tpill(t)}</span></div><p>${d}</p>
+  ml.innerHTML=xs.map(([n,t,d,p,i,a])=>`<li><a class="mc" href="#m-${o.id}-${i}"><div class="row"><h3>${n}</h3><span class="tg">${a?'<span class="src">Curso</span>':''}${tpill(t)}</span></div><p>${d}</p>
    <div class="row"><div class="pr" aria-label="Pressão ${p} de 5">Pressão ${[1,2,3,4,5].map(k=>`<b class="${k<=p?'f':''}"></b>`).join('')}</div><span class="go">Ver passo a passo →</span></div></a></li>`).join('')
    ||'<li class="empty">Nenhuma manobra deste tipo.</li>';
  };
