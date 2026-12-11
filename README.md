@@ -38,7 +38,7 @@ e abra <http://localhost:8000>.
 
 | Arquivo | O que é |
 | --- | --- |
-| `index.html` | O site completo em um único arquivo (HTML, CSS e JavaScript), sem dependências. Usa as fontes EB Garamond (textos e títulos) e Jost (rótulos) do Google Fonts. |
+| `index.html` | O site completo em um único arquivo (HTML, CSS e JavaScript), sem dependências. Usa as fontes EB Garamond (textos e títulos) e Hanken Grotesk (rótulos e botões) do Google Fonts. |
 | `assets/logo-click-massagem.png` | Logo com o fundo verde da marca. |
 | `assets/logo-click-massagem-branca.png` | Logo branca com fundo transparente, para usar sobre fundos coloridos. |
 | `assets/logo-click-massagem-verde.png` | Logo no verde da marca com fundo transparente, usada no cabeçalho claro. |
@@ -63,13 +63,13 @@ As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<n�
 
 | Uso | Cor |
 | --- | --- |
-O visual segue o estilo da Bodha: fundo creme, texto em taupe e tons de areia, com a logo no verde da marca.
+O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com linhas finas, botões contornados e painéis de imagem em creme, com a logo no verde da marca. A página de cada manobra segue o formato de página de produto: desenho grande à esquerda e, à direita, nome, dados, botão para o passo a passo e seções que abrem e fecham.
 
 | Uso | Cor |
 | --- | --- |
 | Fundo da página e cabeçalho | `#FEFCF4` |
 | Texto | `#584D4D` |
-| Areia clara (faixas e desenhos) | `#F6F0E6` |
+| Creme dos painéis e desenhos | `#F9F7EF` |
 | Areia | `#D7C1A9` |
 | Verde da marca (logo e selo Receita Principal) | `#779B74` |
 | Destaque (terracota) | `#EA8A5E` |
