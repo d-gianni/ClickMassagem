@@ -42,6 +42,7 @@ e abra <http://localhost:8000>.
 | `assets/logo-click-massagem.png` | Logo com o fundo verde da marca. |
 | `assets/logo-click-massagem-branca.png` | Logo branca com fundo transparente, para usar sobre fundos coloridos. |
 | `assets/logo-click-massagem-escrita.png` | Logo em uma linha, em taupe com fundo transparente, usada no cabeçalho. |
+| `assets/receitas/*.webp` | Fotos dos cards das duas receitas principais (óleo e creme), 1200×600 px. |
 | `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Autoria da Click Massagem. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
