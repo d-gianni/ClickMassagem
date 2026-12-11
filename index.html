@@ -127,8 +127,9 @@ ol.man{list-style:none;padding:0;margin:0}
 .nav2 a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .nav2 a:hover{border-color:var(--hot)}
 .empty{color:var(--mut);padding:20px 0}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer p{margin:0 auto;max-width:80ch;text-align:center;text-wrap:balance}
+/* RODAPÉ (estilo Bodha): faixa areia com sombra no alto e só o aviso, centralizado */
+footer.ft{background:linear-gradient(180deg,#bca68d 0,#d7c1a9 34px) #d7c1a9;color:#584d4d;padding:clamp(40px,4vw,56px) max(5vw,16px) clamp(32px,3.6vw,48px)}
+.ftnote{max-width:80ch;margin:0 auto;text-align:center;text-wrap:balance;font:400 15px/1.6 var(--sans);color:#584d4d}
 a.mc{display:block;text-decoration:none;padding:18px 14px;margin:0 -14px;border-radius:14px;transition:background .15s}
 a.mc:hover,a.mc:focus-visible{background:var(--card);box-shadow:0 0 0 1px var(--line);outline:none}
 .man li{padding:0}
@@ -441,9 +442,9 @@ ol.path b{border-color:var(--ink)}
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#d4462e" fill-opacity=".75"/></pattern>
 </defs></svg>
 <main id="app"><p class="band">Carregando o mapa…</p></main>
-<footer class="band"><div class="wrap">
-  <p>Conteúdo educativo para orientar sessões de massagem. Não substitui avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.</p>
-</div></footer>
+<footer class="ft">
+  <p class="ftnote">Conteúdo educativo para orientar sessões de massagem. Não substitui avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.</p>
+</footer>
 <script>
 {
 const TYPES={

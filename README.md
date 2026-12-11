@@ -71,6 +71,7 @@ O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com 
 | Fundo único (página, cabeçalho, painéis e desenhos) | `#FEFCF4` |
 | Areia | `#D7C1A9` |
 | Logo | `#6D5D5B` |
+| Rodapé (faixa areia) | `#D7C1A9` |
 | Verde da marca (selo Receita Principal) | `#779B74` |
 | Destaque (terracota) | `#EA8A5E` |
 
