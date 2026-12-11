@@ -1371,9 +1371,7 @@ function mapa(sel){
   fig.querySelectorAll('[data-g]').forEach(e=>{e.classList.toggle('sel',e.dataset.g===g);if(e.tagName==='BUTTON')e.setAttribute('aria-pressed',e.dataset.g===g)});
   if(!g){anp.innerHTML=`<div class="anintro"><div class="k">Como usar</div><h2>Escolha um grupo no boneco</h2>
    <p>Cada grupo abre as ilustrações anatômicas daquela região e a lista dos músculos, com a direção das fibras e como trabalhar cada um na massagem.</p>
-   <p>Quer ver tudo de uma vez? <a href="#mapa-corpo">Veja o corpo inteiro, de frente e de costas</a>.</p></div>
-   <h2 class="anh">Do músculo à fibra</h2>
-   <p class="anp-t">O músculo é formado por feixes. Cada feixe reúne fibras musculares, que são as células do músculo. Dentro de cada fibra ficam as miofibrilas, feitas de sarcômeros, onde a actina e a miosina deslizam para o músculo contrair. Deslizar no sentido das fibras ajuda o músculo a relaxar; cruzar as fibras com fricção ajuda a soltar aderências.</p>`;return}
+   <p>Quer ver tudo de uma vez? <a href="#mapa-corpo">Veja o corpo inteiro, de frente e de costas</a>.</p></div>`;return}
   const o=byId[g],M=AN[g];
   anp.innerHTML=`<div class="k">Grupo muscular</div><h2>${o.n}</h2>${GNOTE[g]?`<p class="anp-t">${GNOTE[g]}</p>`:''}
    <div class="anfigs">${GIMG[g].map(n=>anFig(n)).join('')}</div>${CREDIT}
