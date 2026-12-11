@@ -10,7 +10,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
-- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, a sequência básica da apostila de Carlos Gusmão (páginas 24 a 28), com cada passo ligado à sua manobra.
+- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
 
 ## Como publicar no GitHub Pages
 
@@ -54,7 +54,7 @@ Todo o conteúdo fica no bloco `<script>` do `index.html`:
 - `G`: grupos musculares. Cada manobra é uma lista `[nome, tipo, descrição, pressão]`.
 - `K`: para cada manobra, a mão usada, o tipo de movimento e a posição do cliente.
 - `MV`: o desenho do caminho de cada manobra (traços numerados sobre as pranchas anatômicas).
-- `APO` e `SEQ`: as manobras e a sequência da apostila.
+- `APO` e `SEQ`: as manobras e a sequência do curso Massagem Relaxante.
 - `IMG`, `GIMG` e `AN`: o Mapa Muscular. `IMG` lista as ilustrações, `GIMG` diz quais ilustrações aparecem em cada grupo e `AN` traz os músculos de cada grupo com a direção das fibras e a dica de massagem.
 - `CURSOS`: os cards da página Cursos (nome, tipo, descrição, fonte e desenho).
 
@@ -76,8 +76,6 @@ O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com 
 | Verde da marca (selo Receita Principal) | `#779B74` |
 | Destaque (terracota) | `#EA8A5E` |
 
-## Créditos e aviso
-
-As manobras marcadas como **Apostila** e o curso Massagem Relaxante foram adaptados da apostila de massagem de Carlos Gusmão (páginas 24 a 28).
+## Aviso
 
 O conteúdo é educativo e não substitui a avaliação de um profissional de saúde. Em caso de trombose, fratura recente, osteoporose grave, câncer sem liberação médica, febre ou pele lesionada, não aplique técnicas profundas.
