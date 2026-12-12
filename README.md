@@ -82,7 +82,7 @@ Copie um item da lista `PRODUTOS` e troque os campos:
 - `img` (opcional): foto quadrada. Sem ela, o card usa o desenho de `pic` (`maca`, `cadeira`, `oleo`, `creme`, `pedras`, `ventosas`, `rolo`, `lencol`).
 - `lojas`: um botão por loja, na ordem da lista. Lojas conhecidas (Mercado Livre, Amazon, Shopee, Magalu, Americanas, Netshoes, AliExpress, Shein) ganham o "no/na" certo no botão.
 
-Não coloque preço no card: ele muda na loja, e a Amazon não permite mostrar preço copiado. O aviso de afiliado fica no topo da página Equipamentos.
+Não coloque preço no card: ele muda na loja, e a Amazon não permite mostrar preço copiado.
 
 ## Cores
 
