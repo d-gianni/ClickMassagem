@@ -11,6 +11,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
+- **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
 
 ## Como publicar no GitHub Pages
 
@@ -44,6 +45,7 @@ e abra <http://localhost:8000>.
 | `assets/logo-click-massagem-escrita.png` | Logo em uma linha, em taupe com fundo transparente, usada no cabeçalho. |
 | `assets/cursos/*.webp` | Capas dos cursos, no formato 16:9 (1280×720 px). |
 | `assets/receitas/*.webp` | Fotos dos cards das duas receitas principais (óleo e creme), 1200×600 px. |
+| `assets/produtos/*.webp` | Fotos dos produtos da página Equipamentos, quadradas (800×800 px). Sem foto, o card mostra um desenho. |
 | `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Autoria da Click Massagem. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
@@ -57,14 +59,33 @@ Todo o conteúdo fica no bloco `<script>` do `index.html`:
 - `MV`: o desenho do caminho de cada manobra (traços numerados sobre as pranchas anatômicas).
 - `APO` e `SEQ`: as manobras e a sequência do curso Massagem Relaxante.
 - `IMG`, `GIMG` e `AN`: o Mapa Muscular. `IMG` lista as ilustrações, `GIMG` diz quais ilustrações aparecem em cada grupo e `AN` traz os músculos de cada grupo com a direção das fibras e a dica de massagem.
-- `CURSOS`: os cards da página Cursos (nome, tipo, descrição, fonte e desenho).
+- `CURSOS`: os cards da página Cursos (nome, tipo, descrição, capa e desenho).
+- `PRODUTOS` e `ECAT`: a página Equipamentos. `ECAT` lista as categorias dos filtros e `PRODUTOS` traz cada card (veja abaixo).
 
-As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos` e `#curso-relaxante` (o antigo `#sequencia` continua funcionando).
+As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos`, `#curso-relaxante` (o antigo `#sequencia` continua funcionando), `#receitas`, `#receita-<id>`, `#equipamentos` e `#equipamento-<id>` (abre a loja já no card do produto).
+
+### Como pôr um produto em Equipamentos
+
+Copie um item da lista `PRODUTOS` e troque os campos:
+
+```js
+{id:'maca-portatil',n:'Maca portátil dobrável',cat:'macas',pic:'maca',selo:'Essencial',
+ d:'Texto curto sobre o produto.',
+ f:['Destaque 1','Destaque 2'],
+ img:['assets/produtos/maca-portatil.webp','Descrição da foto'],
+ lojas:[['Mercado Livre','https://seu-link-de-afiliado'],['Amazon','https://seu-link-de-afiliado']]},
+```
+
+- `id`: sem espaços nem acentos; vira o endereço `#equipamento-<id>`.
+- `cat`: uma das categorias de `ECAT` (`macas`, `oleos`, `pedras`, `acess`).
+- `selo` (opcional): texto do selo verde no canto da foto.
+- `img` (opcional): foto quadrada. Sem ela, o card usa o desenho de `pic` (`maca`, `cadeira`, `oleo`, `creme`, `pedras`, `ventosas`, `rolo`, `lencol`).
+- `lojas`: um botão por loja, na ordem da lista. Lojas conhecidas (Mercado Livre, Amazon, Shopee, Magalu, Americanas, Netshoes, AliExpress, Shein) ganham o "no/na" certo no botão.
+
+Não coloque preço no card: ele muda na loja, e a Amazon não permite mostrar preço copiado. O aviso de afiliado (com a frase exigida pela Amazon) fica numa linha pequena no fim da página Equipamentos.
 
 ## Cores
 
-| Uso | Cor |
-| --- | --- |
 O visual segue o estilo da Bodha: fundo creme, texto em taupe, caixas retas com linhas finas, botões contornados e um único creme de fundo em todo o site (painéis de imagem só com uma linha fina), com a logo em uma linha, no mesmo tom de taupe. A página de cada manobra segue o formato de página de produto: desenho grande à esquerda e, à direita, nome, dados, botão para o passo a passo e seções que abrem e fecham.
 
 | Uso | Cor |

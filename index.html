@@ -402,6 +402,35 @@ ol.path b{border-color:var(--ink)}
 .readout .k,.anp .k,.facts b,.views,.dp{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .kick{font-family:var(--sans);font-weight:500;letter-spacing:.1em}
 .pr,.leg,.credit,.small,.src{font-family:var(--sans)}
+/* EQUIPAMENTOS: loja de afiliados */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.eqgrid{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+.eq{display:flex;flex-direction:column;scroll-margin-top:calc(var(--hh,0px) + 18px)}
+.eq[hidden]{display:none}
+.eqpic{position:relative;aspect-ratio:1/1;border:1px solid var(--row);overflow:hidden}
+.eqpic svg,.eqpic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.eqpic img{object-fit:contain}
+.eqbody{display:flex;flex-direction:column;gap:8px;padding:16px 0 18px;flex:1}
+.eqbody .kick{margin:0}
+.eqbody h2{font-size:24px;line-height:1.2}
+.eqbody p{margin:0}
+.eqfeat{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:3px;font:400 14px/1.45 var(--sans);color:var(--mut)}
+.eqfeat li{display:flex;gap:9px;align-items:baseline}
+.eqfeat li::before{content:"";width:5px;height:5px;background:var(--mut);flex:none;transform:translateY(-2px)}
+.eqbtns{display:grid;gap:8px}
+.eqbtns .btn{min-height:48px;font-size:14px;letter-spacing:.04em;padding:10px 14px;text-align:center}
+.eqaff{margin:48px 0 0;max-width:80ch}
+.eq.hl .eqpic{outline:1px solid var(--rule);outline-offset:6px}
+@media(max-width:1024px){.eqgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:699px){
+ .eqgrid{grid-template-columns:1fr;gap:0;border-top:1px solid var(--row);margin-top:20px}
+ .eq{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:18px 0;border-bottom:1px solid var(--row)}
+ .eqpic{align-self:start}
+ .eqpic .rbadge{top:5px;left:5px;font-size:9px;padding:3px 5px;letter-spacing:.04em}
+ .eqbody{padding:0 0 14px;gap:6px}
+ .eqbody h2{font-size:20px}
+ .eqbtns{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -412,7 +441,7 @@ ol.path b{border-color:var(--ink)}
     <div class="hicons"><button class="ib hs" type="button" aria-label="Buscar" aria-expanded="false" aria-controls="srch"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="11.5" r="7.5"/><path d="M17 17l6 6"/></svg></button></div>
   </div>
 </header>
-<nav class="hnav" aria-label="Seções"><a href="#inicio">Técnicas</a><a href="#mapa">Mapa Muscular</a><a href="#receitas">Receitas de Óleos</a><a href="#cursos">Cursos</a></nav>
+<nav class="hnav" aria-label="Seções"><a href="#inicio">Técnicas</a><a href="#mapa">Mapa Muscular</a><a href="#receitas">Receitas de Óleos</a><a href="#cursos">Cursos</a><a href="#equipamentos">Equipamentos</a></nav>
 <div class="drw" id="drw" hidden>
   <div class="drwbg" data-x></div>
   <nav class="drwp" aria-label="Menu">
@@ -423,6 +452,7 @@ ol.path b{border-color:var(--ink)}
     <a href="#receitas">Receitas de Óleos</a>
     <a href="#cursos">Cursos</a>
     <a class="sub" href="#curso-relaxante">Massagem Relaxante</a>
+    <a href="#equipamentos">Equipamentos</a>
     <p>Click Massagem · aprenda massagem de graça</p>
   </nav>
 </div>
@@ -430,7 +460,7 @@ ol.path b{border-color:var(--ink)}
   <div class="srchbg" data-x></div>
   <div class="srchp" role="search">
     <div class="srchrow">
-      <label><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="11.5" r="7.5"/><path d="M17 17l6 6"/></svg><input id="sq" type="search" placeholder="Buscar manobras, músculos e receitas" autocomplete="off" aria-label="Buscar no site" aria-controls="sres"></label>
+      <label><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="11.5" cy="11.5" r="7.5"/><path d="M17 17l6 6"/></svg><input id="sq" type="search" placeholder="Buscar manobras, músculos, receitas e equipamentos" autocomplete="off" aria-label="Buscar no site" aria-controls="sres"></label>
       <button class="ib" type="button" aria-label="Fechar busca" data-x><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6l14 14M20 6L6 20"/></svg></button>
     </div>
     <ul class="sres" id="sres" aria-live="polite"></ul>
@@ -1498,6 +1528,82 @@ function receita(r){
  </div></section>`;
 }
 
+/* EQUIPAMENTOS: loja de afiliados.
+   Para pôr um produto, copie um item de PRODUTOS e troque:
+   id (sem espaço nem acento), n (nome), cat (categoria de ECAT), d (texto curto), f (destaques, opcional),
+   selo ('Essencial' ou outro texto curto, opcional) e lojas: ['Nome da loja','link de afiliado'].
+   Foto (opcional): img:['assets/produtos/arquivo.webp','descrição da foto'], quadrada (800 x 800 px).
+   Sem foto, o card mostra um desenho do tipo de produto (campo pic). Não ponha preço: ele muda na loja.
+   Os links abaixo são buscas nas lojas, para trocar pelos links de afiliado. */
+const ECAT={macas:'Macas e cadeiras',oleos:'Óleos e cremes',pedras:'Pedras e ventosas',acess:'Acessórios'};
+const PREP={'Mercado Livre':'no','Amazon':'na','Shopee':'na','Magalu':'no','Americanas':'nas','Netshoes':'na','AliExpress':'no','Shein':'na'};
+const ML=q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(q.replace(/ /g,'-')),AMZ=q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q).replace(/%20/g,'+');
+const PRODUTOS=[
+ {id:'maca-portatil',n:'Maca portátil dobrável',cat:'macas',pic:'maca',selo:'Essencial',
+  d:'Maca leve, com pernas reguláveis e apoio de rosto, que cabe no carro e vai junto para o atendimento em domicílio.',
+  f:['Altura regulável','Apoio de rosto removível','Bolsa para transporte'],
+  lojas:[['Mercado Livre',ML('maca portatil massagem')],['Amazon',AMZ('maca portatil massagem')]]},
+ {id:'cadeira-quick',n:'Cadeira de quick massage',cat:'macas',pic:'cadeira',
+  d:'Para massagem rápida com o cliente sentado, em empresas, eventos e feiras.',
+  f:['Dobrável','Apoio de peito e de braços','Ajuste do apoio de rosto'],
+  lojas:[['Mercado Livre',ML('cadeira quick massage')],['Amazon',AMZ('cadeira quick massage')]]},
+ {id:'oleo-amendoas',n:'Óleo de amêndoas doces',cat:'oleos',pic:'oleo',selo:'Essencial',
+  d:'Óleo vegetal clássico, que desliza bem sem pesar. É a base das receitas da casa.',
+  f:['Prefira o prensado a frio','Frasco com válvula pump facilita o uso'],
+  lojas:[['Mercado Livre',ML('oleo de amendoas doces massagem')],['Amazon',AMZ('oleo de amendoas doces massagem')]]},
+ {id:'creme-neutro',n:'Creme neutro para massagem',cat:'oleos',pic:'creme',selo:'Essencial',
+  d:'Creme sem perfume que serve de base para o Creme de Amêndoas da casa. Rende bem e dá mais firmeza ao toque.',
+  f:['Sem perfume','Pote de 500 g ou 1 kg'],
+  lojas:[['Mercado Livre',ML('creme neutro massagem')],['Amazon',AMZ('creme neutro massagem')]]},
+ {id:'pedras-quentes',n:'Kit de pedras quentes',cat:'pedras',pic:'pedras',
+  d:'Pedras de basalto lisas, em vários tamanhos, para a massagem com pedras quentes.',
+  f:['Basalto natural','Vários tamanhos','Aqueça em aquecedor próprio'],
+  lojas:[['Mercado Livre',ML('kit pedras quentes basalto massagem')],['Amazon',AMZ('kit pedras quentes basalto massagem')]]},
+ {id:'ventosas-silicone',n:'Kit de ventosas de silicone',cat:'pedras',pic:'ventosas',
+  d:'Ventosas flexíveis que deslizam sobre a pele com óleo, sem precisar de bomba.',
+  f:['Silicone flexível','Tamanhos variados','Fáceis de limpar'],
+  lojas:[['Mercado Livre',ML('ventosa silicone massagem')],['Amazon',AMZ('ventosa silicone massagem')]]},
+ {id:'rolo-miofascial',n:'Rolo de liberação miofascial',cat:'acess',pic:'rolo',
+  d:'Rolo firme para o cliente soltar a musculatura em casa, entre uma sessão e outra.',
+  f:['Superfície com relevo','Leve e resistente'],
+  lojas:[['Mercado Livre',ML('rolo liberacao miofascial')],['Amazon',AMZ('rolo liberacao miofascial')]]},
+ {id:'lencol-descartavel',n:'Lençol descartável em rolo',cat:'acess',pic:'lencol',selo:'Essencial',
+  d:'Papel para cobrir a maca a cada cliente: mais higiene e menos roupa para lavar.',
+  f:['Rolos de 50 ou 70 m','Confira a largura da sua maca'],
+  lojas:[['Mercado Livre',ML('lencol descartavel rolo maca')],['Amazon',AMZ('lencol descartavel rolo maca')]]}
+];
+function epic(p){
+ const S='fill="#fff" stroke="#6e625d" stroke-width="3"',L='fill="none" stroke="#6e625d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+ const g={
+  maca:`<path d="M90 146l-15 72M90 146l15 72M210 146l-15 72M210 146l15 72M82 186h16M202 186h16" ${L}/><rect x="60" y="128" width="182" height="20" rx="6" ${S}/><path d="M242 132c20 0 28 5 28 10s-8 10-28 10" ${L}/><rect x="92" y="112" width="44" height="16" rx="8" fill="#e8c38a" stroke="#6e625d" stroke-width="2"/>`,
+  cadeira:`<path d="M98 236l52-74 54 74M150 162l42-48" ${L}/><rect x="92" y="148" width="66" height="16" rx="7" ${S}/><rect x="112" y="200" width="44" height="14" rx="7" ${S}/><rect x="160" y="96" width="24" height="66" rx="10" transform="rotate(32 172 129)" fill="#e8c38a" stroke="#6e625d" stroke-width="3"/><rect x="184" y="146" width="48" height="13" rx="6" ${S}/><ellipse cx="204" cy="84" rx="21" ry="9" fill="none" stroke="#6e625d" stroke-width="6"/>`,
+  oleo:`<rect x="144" y="78" width="12" height="24" fill="#6e625d"/><path d="M134 64h46v13h-46zM180 66h20v9h-20z" fill="#6e625d"/><rect x="130" y="100" width="40" height="20" rx="3" fill="#6e625d"/><rect x="110" y="118" width="80" height="112" rx="14" ${S}/><rect x="121" y="150" width="58" height="46" rx="4" fill="#e8c38a" opacity=".85"/><path d="M220 104c7 10 10 15 10 20a10 10 0 0 1-20 0c0-5 3-10 10-20z" fill="#e8c38a" stroke="#6e625d" stroke-width="2"/>`,
+  creme:`<rect x="94" y="110" width="112" height="28" rx="7" fill="#6e625d"/><path d="M100 138h100v74a12 12 0 0 1-12 12h-76a12 12 0 0 1-12-12z" ${S}/><rect x="114" y="160" width="72" height="40" rx="4" fill="#fefcf4" stroke="#6e625d" stroke-width="2"/><path d="M126 180c10-8 18 8 26 0s16 8 22 0" ${L} stroke-width="2"/>`,
+  pedras:`<path d="M134 118c-7-8 7-14 0-23M150 114c-7-8 7-14 0-23M166 118c-7-8 7-14 0-23" fill="none" stroke="#ea8a5e" stroke-width="3" stroke-linecap="round"/><ellipse cx="150" cy="214" rx="72" ry="18" fill="#6e625d"/><ellipse cx="150" cy="186" rx="57" ry="15" fill="#857873"/><ellipse cx="150" cy="161" rx="43" ry="12" fill="#6e625d"/><ellipse cx="150" cy="140" rx="29" ry="9" fill="#857873"/><path d="M110 210c14 5 40 6 58 3M118 183c12 4 30 4 42 2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>`,
+  ventosas:`<path d="M84 200c0-42 15-70 36-70s36 28 36 70z" fill="#e8c38a" stroke="#6e625d" stroke-width="3"/><rect x="76" y="198" width="88" height="13" rx="6" ${S}/><path d="M172 206c0-32 11-52 27-52s27 20 27 52z" fill="#f3e2c4" stroke="#6e625d" stroke-width="3"/><rect x="165" y="204" width="68" height="11" rx="5" ${S}/><path d="M104 150c4-6 9-9 14-9" ${L} stroke="#fff" opacity=".7"/>`,
+  rolo:`<rect x="86" y="130" width="130" height="84" ${S}/><path d="M112 140v64M138 140v64M164 140v64M190 140v64" stroke="#e8c38a" stroke-width="7" stroke-linecap="round"/><path d="M216 130a24 42 0 0 1 0 84" ${L}/><ellipse cx="86" cy="172" rx="24" ry="42" fill="#e8c38a" stroke="#6e625d" stroke-width="3"/><ellipse cx="86" cy="172" rx="9" ry="16" fill="#fefcf4" stroke="#6e625d" stroke-width="2"/>`,
+  lencol:`<path d="M112 196h132v24H112z" ${S}/><path d="M196 198v20" stroke="#6e625d" stroke-width="2" stroke-dasharray="3 4"/><circle cx="112" cy="156" r="44" ${S}/><circle cx="112" cy="156" r="29" fill="none" stroke="#e8c38a" stroke-width="3"/><circle cx="112" cy="156" r="12" fill="#ebdfcf" stroke="#6e625d" stroke-width="3"/>`
+ }[p.pic]||'';
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="Desenho: ${p.n}"><circle cx="150" cy="152" r="112" fill="#ebdfcf"/>${g}<path d="M52 246c6-26 21-35 34-35-2 17-13 30-34 35zM248 246c-6-26-21-35-34-35 2 17 13 30 34 35z" fill="#779b74"/></svg>`;
+}
+function equipamentos(sel){
+ const cats=['Todos',...new Set(PRODUTOS.map(p=>ECAT[p.cat]))];
+ app.innerHTML=`<section class="band"><div class="wrap">
+  <h1 class="seqh">Equipamentos</h1>
+  <div class="chips efil" role="group" aria-label="Filtrar equipamentos">${cats.map((c,i)=>`<button class="chip${i?'':' sel'}" type="button" data-f="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div>
+  <ul class="eqgrid">${PRODUTOS.map(p=>`<li class="eq${p.id===sel?' hl':''}" id="eq-${p.id}" data-f="${ECAT[p.cat]}">
+   <div class="eqpic">${p.img?`<img src="${p.img[0]}" alt="${p.img[1]}" width="800" height="800" loading="lazy" decoding="async">`:epic(p)}${p.selo?`<span class="rbadge main">${p.selo}</span>`:''}</div>
+   <div class="eqbody"><div class="kick">${ECAT[p.cat]}</div><h2>${p.n}</h2><p>${p.d}</p>${p.f?`<ul class="eqfeat">${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+   <div class="eqbtns">${p.lojas.map(([l,u])=>`<a class="btn" href="${u}" target="_blank" rel="sponsored noopener">Ver preço ${PREP[l]||'em'} ${l}<span aria-hidden="true">&nbsp;↗</span><span class="sr"> (abre em nova aba)</span></a>`).join('')}</div>
+  </li>`).join('')}</ul>
+  <p class="small eqaff">Alguns links desta página são de afiliado: a Click Massagem pode receber uma comissão pelas compras, sem custo a mais para você. Como Associado da Amazon, a Click Massagem ganha com compras qualificadas.</p>
+ </div></section>`;
+ const fil=app.querySelector('.efil');
+ fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  fil.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});
+  app.querySelectorAll('.eq').forEach(a=>a.hidden=b.dataset.f!=='Todos'&&a.dataset.f!==b.dataset.f)});
+ if(sel){const el=document.getElementById('eq-'+sel);if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+}
 function route(){
  const h=location.hash.slice(1);
  const g=h.startsWith('grupo-')&&byId[h.slice(6)];
@@ -1511,6 +1617,7 @@ function route(){
  else if(h==='curso-relaxante'||h==='sequencia'){sequence();document.title='Massagem Relaxante · Click Massagem'}
  else if(h==='receitas'){receitas();document.title='Receitas · Click Massagem'}
  else if(h.startsWith('receita-')&&RECEITAS.find(r=>r.id===h.slice(8))){const r=RECEITAS.find(r=>r.id===h.slice(8));receita(r);document.title=r.n+' · Click Massagem'}
+ else if(h==='equipamentos'||h.startsWith('equipamento-')){const p=PRODUTOS.find(p=>'equipamento-'+p.id===h);equipamentos(p&&p.id);document.title=(p?p.n+' · ':'')+'Equipamentos · Click Massagem'}
  else if(mg){maneuver(...mg);document.title=byId[mg[0]].x[mg[1]][0]+' · Click Massagem'}
  else{g?group(g):home();document.title=g?g.n+' · Click Massagem':'Click Massagem'}
  window.scrollTo(0,0);
@@ -1538,6 +1645,8 @@ function buildIdx(){
  for(const [gid,list] of Object.entries(AN))for(const a of list)out.push({t:a.n,k:'Mapa Muscular · '+(byId[gid]?byId[gid].n:''),h:'#mapa-'+gid,x:''});
  for(const c of CURSOS)out.push({t:c.n,k:'Curso',h:'#curso-'+c.id,x:c.d||''});
  for(const r of RECEITAS)out.push({t:r.n,k:'Receita',h:'#receita-'+r.id,x:''});
+ out.push({t:'Equipamentos',k:'Loja',h:'#equipamentos',x:'loja comprar produtos macas oleos cremes acessorios'});
+ for(const p of PRODUTOS)out.push({t:p.n,k:'Equipamento · '+ECAT[p.cat],h:'#equipamento-'+p.id,x:p.d});
  out.forEach(o=>{o.a=norm(o.t);o.b=norm(o.k+' '+o.x)});
  return out}
 function doSearch(){
@@ -1556,7 +1665,7 @@ hh();addEventListener('resize',hh);if(document.fonts)document.fonts.ready.then(h
 const sc=()=>HDR.classList.toggle('sc',scrollY>cut()+(HNAV.offsetHeight||0)-6);addEventListener('scroll',sc,{passive:true});sc();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 function setNav(h){
- const sec=h.startsWith('mapa')?'#mapa':(h==='cursos'||h.startsWith('curso-')||h==='sequencia')?'#cursos':h.startsWith('receita')?'#receitas':'#inicio';
+ const sec=h.startsWith('mapa')?'#mapa':(h==='cursos'||h.startsWith('curso-')||h==='sequencia')?'#cursos':h.startsWith('receita')?'#receitas':h.startsWith('equipamento')?'#equipamentos':'#inicio';
  document.querySelectorAll('.hnav a,.drwp a').forEach(a=>{const on=a.getAttribute('href')===sec||a.getAttribute('href')==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 }
 
