@@ -195,7 +195,7 @@ function traco(s,P,U,num){
   const L=s.k==='h'?Math.max(17*U,W*.5)+17*U:s.k==='c'?(C.length>1?R+17*U:R*1.35+17*U):C.length>1?21*U:s.k==='w'||s.k==='m'||s.k==='t'||s.k==='v'?38*U:24*U;
   let p=s.b?PT(s.b)[0]:s.k==='m'&&C.length<2?[x+Math.sin(rad(s.a||0))*36*U,y-Math.cos(rad(s.a||0))*36*U]:[x+Math.cos(g)*L,y+Math.sin(g)*L];
   /* número sempre dentro do quadro: se não cabe em cima, vai para o lado */
-  if(QD){const [a,b0,w,h]=QD,mg=17*U,fora=p[1]<b0+mg||p[1]>b0+h-mg||p[0]<a+mg||p[0]>a+w-mg;if(fora){const D=Math.max(L,34*U);p=[x+D<a+w-mg?x+D:x-D,Math.max(b0+mg,Math.min(b0+h-mg,y))]}}
+  if(QD){const [a,b0,w,h]=QD,mg=17*U,fora=p[1]<b0+mg||p[1]>b0+h-mg||p[0]<a+mg||p[0]>a+w-mg;if(fora){const D=Math.max(L,34*U);p=[(s.m?x>ax:x+D<a+w-mg)?x+D:x-D,Math.max(b0+mg,Math.min(b0+h-mg,y))]}}
   o+=selo(...p,num,U)}
  return {b,s:o}}
 const prep=s=>{if(s._c||s.k==='s')return s;s._p=PT(s.p);if(s.k==='m'&&s._p.length>1){const A=s._p[0],B=s._p[s._p.length-1];s.a=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI+90}s._c=s.o?(()=>{const [r,ry,a0]=s.o,c=circ(s._p[0][0],s._p[0][1],r,ry||r,a0==null?-90:a0);c.len=2*Math.PI*r;return c})():curva(s._p);s._n=s.nz||(s._p.length>1?Math.max(2,Math.min(5,Math.round((s._c.len||0)/((s.gz||30)*2)))):1);return s};
