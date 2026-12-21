@@ -8,7 +8,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
-- **Passo a passo em 6 etapas** para cada manobra: posição do cliente, aquecimento, posição das mãos, caminho do movimento (desenho com setas numeradas), ajuste da pressão e finalização.
+- **Passo a passo animado** de cada manobra: a mão certa se move sobre o corpo, um desenho por passo, com o caminho numerado. A página mostra também onde você fica na maca, a posição da mão, como saber que está certo, o que evitar, o ritmo e a pressão. Os desenhos podem ser pausados e ficam parados para quem prefere menos movimento.
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
 - **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
@@ -39,7 +39,7 @@ e abra <http://localhost:8000>.
 
 | Arquivo | O que é |
 | --- | --- |
-| `index.html` | O site completo em um único arquivo (HTML, CSS e JavaScript), sem dependências. Usa as fontes EB Garamond (textos e títulos) e Hanken Grotesk (rótulos e botões) do Google Fonts. |
+| `index.html` | As páginas do site (HTML, CSS e JavaScript), sem dependências. Usa as fontes EB Garamond (textos e títulos) e Hanken Grotesk (rótulos e botões) do Google Fonts. |
 | `assets/logo-click-massagem.png` | Logo com o fundo verde da marca. |
 | `assets/logo-click-massagem-branca.png` | Logo branca com fundo transparente, para usar sobre fundos coloridos. |
 | `assets/logo-click-massagem-escrita.png` | Logo em uma linha, em taupe com fundo transparente, usada no cabeçalho. |
@@ -47,16 +47,20 @@ e abra <http://localhost:8000>.
 | `assets/receitas/*.webp` | Fotos dos cards das duas receitas principais (óleo e creme), 1200×600 px. |
 | `assets/produtos/*.webp` | Fotos dos produtos da página Equipamentos, quadradas (800×800 px). Sem foto, o card mostra um desenho. |
 | `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Autoria da Click Massagem. |
+| `assets/passos/manobras.js` | Os passos das 174 manobras: textos e caminho das mãos (`PASSOS`). |
+| `assets/passos/desenhos.js` | O motor dos desenhos: as 10 posições de mão, os movimentos e as cenas de alongamento. |
+| `assets/passos/*.webp` | O corpo usado nos desenhos, feito a partir das ilustrações da Click Massagem, sem os nomes. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
 ## Como editar o conteúdo
 
-Todo o conteúdo fica no bloco `<script>` do `index.html`:
+O passo a passo fica em `assets/passos/manobras.js`, na lista `PASSOS`. Cada manobra é `[nome, opções, [passos]]`, na mesma ordem de `G`. Em cada passo, `t` é o título, `n` a explicação, `k` o tipo de movimento, `h` a mão e `p` os pontos do caminho sobre a ilustração. O nome da manobra precisa ser igual ao de `G`.
+
+O restante do conteúdo fica no bloco `<script>` do `index.html`:
 
 - `TYPES`: tipos de manobra, com cor e descrição.
 - `G`: grupos musculares. Cada manobra é uma lista `[nome, tipo, descrição, pressão]`.
 - `K`: para cada manobra, a mão usada, o tipo de movimento e a posição do cliente.
-- `MV`: o desenho do caminho de cada manobra (traços numerados sobre as pranchas anatômicas).
 - `APO` e `SEQ`: as manobras e a sequência do curso Massagem Relaxante.
 - `IMG`, `GIMG` e `AN`: o Mapa Muscular. `IMG` lista as ilustrações, `GIMG` diz quais ilustrações aparecem em cada grupo e `AN` traz os músculos de cada grupo com a direção das fibras e a dica de massagem.
 - `CURSOS`: os cards da página Cursos (nome, tipo, descrição, capa e desenho).
