@@ -8,7 +8,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
-- **Passo a passo animado** de cada manobra: a mão certa se move sobre o corpo, um desenho por passo, com o caminho numerado. A página mostra também onde você fica na maca, a posição da mão, como saber que está certo, o que evitar, o ritmo e a pressão. Os desenhos podem ser pausados e ficam parados para quem prefere menos movimento.
+- **Passo a passo animado** de cada manobra. Um quadro mostra, em foto, qual parte da mão ou do braço usar. Depois, um desenho por passo sinaliza o movimento sobre o corpo com setas, círculos, pontilhados e a área de contato, com uma legenda dos símbolos. A página traz também onde você fica na maca, como saber que está certo, o que evitar, o ritmo e a pressão. Os desenhos podem ser pausados e ficam parados para quem prefere menos movimento.
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
 - **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
@@ -48,13 +48,14 @@ e abra <http://localhost:8000>.
 | `assets/produtos/*.webp` | Fotos dos produtos da página Equipamentos, quadradas (800×800 px). Sem foto, o card mostra um desenho. |
 | `assets/mapa/*.webp` | Ilustrações anatômicas do Mapa Muscular, com os nomes em português. Autoria da Click Massagem. |
 | `assets/passos/manobras.js` | Os passos das 174 manobras: textos e caminho das mãos (`PASSOS`). |
-| `assets/passos/desenhos.js` | O motor dos desenhos: as 10 posições de mão, os movimentos e as cenas de alongamento. |
-| `assets/passos/*.webp` | O corpo usado nos desenhos, feito a partir das ilustrações da Click Massagem, sem os nomes. |
+| `assets/passos/desenhos.js` | O motor dos desenhos: setas e formas de cada movimento, legenda, fotos com a parte da mão destacada e cenas de alongamento. |
+| `assets/passos/mao-foto.webp` e `braco-foto.webp` | Fotos da mão e do braço usadas no quadro "O que você usa". |
+| `assets/passos/*.webp` (demais) | O corpo usado nos desenhos, feito a partir das ilustrações da Click Massagem, sem os nomes. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
 ## Como editar o conteúdo
 
-O passo a passo fica em `assets/passos/manobras.js`, na lista `PASSOS`. Cada manobra é `[nome, opções, [passos]]`, na mesma ordem de `G`. Em cada passo, `t` é o título, `n` a explicação, `k` o tipo de movimento, `h` a mão e `p` os pontos do caminho sobre a ilustração. O nome da manobra precisa ser igual ao de `G`.
+O passo a passo fica em `assets/passos/manobras.js`, na lista `PASSOS`. Cada manobra é `[nome, opções, [passos]]`, na mesma ordem de `G`. Em cada passo, `t` é o título, `n` a explicação, `k` o tipo de movimento, `h` a parte da mão ou do braço e `p` os pontos do caminho sobre a ilustração. O nome da manobra precisa ser igual ao de `G`.
 
 O restante do conteúdo fica no bloco `<script>` do `index.html`:
 

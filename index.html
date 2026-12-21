@@ -160,9 +160,12 @@ ol.path b{flex:none;display:inline-grid;place-items:center;width:24px;height:24p
 /* desenhos do passo a passo (assets/passos/desenhos.js) */
 .cs,.cf{fill:#f3d9c8}.cs,.co{stroke:#9a7763;stroke-width:1.5;stroke-linejoin:round}.co{fill:#f3d9c8;stroke-width:3}.cl{fill:none;stroke:#b98a72;stroke-width:1;stroke-linecap:round}.cn{fill:#fbeee4;stroke:#b98a72;stroke-width:.6}
 .gr .co{stroke-width:9}.gr .cf{fill:#f0cfba}
-.hs{fill:url(#hg);stroke:#5d3b2c;stroke-width:1.5;stroke-linejoin:round}.hl{fill:none;stroke:#5d3b2c;stroke-opacity:.6;stroke-width:.9;stroke-linecap:round}.hn{fill:#efc9b2;stroke:#8a5a44;stroke-width:.6}.hc{fill:#779b74;stroke:#4c6a4a;stroke-width:1.3}
-.ho,.hr{fill:#e2572a;opacity:.6}.tbt{fill:#d9c6b3}.tbp{fill:#c3ad98}
-.dm .tr{transition:opacity .25s}.dm .tr.off{opacity:.28}.dm svg{overflow:visible}
+.mk{fill:#ea6a35;fill-opacity:.62;stroke:#fff;stroke-width:2}.mk>*{vector-effect:non-scaling-stroke}.mk .mi{fill:#c8451b;fill-opacity:1}.fim{opacity:.32}
+.ar{fill:#f0561d;fill-opacity:.42;stroke:#fff;stroke-width:9;stroke-linejoin:round;paint-order:stroke}.ar.lv{fill-opacity:.3}.lg{fill:none;stroke:#3a2622;stroke-width:9;stroke-dasharray:1 21;stroke-linecap:round}.lp{fill:#3a2622}
+.leg2{list-style:none;margin:14px 0 24px;padding:14px 0;border-top:1px solid var(--row);border-bottom:1px solid var(--row);display:flex;flex-wrap:wrap;gap:10px 28px}.leg2 li{display:flex;align-items:center;gap:10px;font:400 14px/1.3 var(--sans);color:var(--ink)}.leg2 svg{width:54px;height:36px;flex:none;overflow:visible}
+.uso{font:400 14px/1.4 var(--sans)!important;color:var(--mut);margin:0 0 6px!important}
+.tbt{fill:#d9c6b3}.tbp{fill:#c3ad98}
+.dm .tr{transition:opacity .25s}.dm .tr.off{opacity:.15}.dm svg{overflow:visible}
 .tg{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .src{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--hot) 14%,var(--card));color:light-dark(#8a3e1f,#f6b896);border:1px solid color-mix(in srgb,var(--hot) 35%,transparent);white-space:nowrap}
 .srcl{margin:10px 0 20px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -474,7 +477,6 @@ ol.path.nav b{background:transparent}ol.path.nav button[aria-current] b{backgrou
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#cf9270"/><stop offset=".5" stop-color="#dba583"/><stop offset="1" stop-color="#bd7f5e"/></linearGradient>
 <radialGradient id="pele" cx=".5" cy=".45" r=".62"><stop offset="0" stop-color="#fbe8dc"/><stop offset=".7" stop-color="#f0d0bb"/><stop offset="1" stop-color="#dcae93"/></radialGradient>
 </defs></svg>
 <main id="app"><p class="band">Carregando o mapa…</p></main>
@@ -849,7 +851,7 @@ const ONDE={cab:'Fique atrás da cabeceira, de frente para os pés do cliente. P
 /* Sinal de acerto e erro comum por tipo de movimento, para as manobras sem texto próprio */
 const CERTO={g:'A mão desliza sem parar nem pular, com a palma inteira em contato.',c:'A pele gira junto com os seus dedos, sem atrito.',z:'O dedo e a pele se movem juntos sobre o músculo.',h:'O tecido amolece debaixo da sua mão e a dor diminui.',m:'O músculo se afasta do osso e enche a mão.',q:'O músculo torce de um lado para o outro, sem a pele arder.',t:'As batidas são leves e o ritmo não muda.',w:'A região balança solta, sem o cliente segurar.',v:'O tremor é fino e a mão não escorrega.',x:'O tecido estica aos poucos, sem dor.',s:'O cliente sente esticar, sem dor, e continua respirando normalmente.'};
 const EVITE={g:'Não empurre com os braços: incline o corpo e deixe o peso trabalhar.',c:'Não esfregue a pele: apoie, gire no lugar e só depois avance.',z:'Não deixe o dedo escorregar sobre a pele.',h:'Não entre nem saia da pressão de repente.',m:'Não belisque: pegue uma porção grande, com a mão inteira.',q:'Não torça com a pele seca: use óleo suficiente.',t:'Não bata sobre ossos, varizes ou áreas doloridas.',w:'Não aperte: quem balança é o músculo.',v:'Não prenda a respiração nem trave os ombros enquanto vibra.',x:'Não puxe rápido nem passe do ponto confortável.',s:'Não dê trancos nem passe do limite confortável.'};
-const passos=(g,i)=>{const [,o,L]=PASSOS[g][i];return {o,L:L.map(s=>({...s,...(o.rc&&!s.rc?{rc:o.rc}:{}),...(o.cr?{cr:o.cr}:{})}))}};
+const passos=(g,i)=>{const [,o,L]=PASSOS[g][i],R=L.map(s=>({...s,...(o.rc&&!s.rc?{rc:o.rc}:{}),...(o.cr?{cr:o.cr}:{})}));/* a primeira pegada fica no mesmo sentido do amassamento que vem depois */const c=R.find(s=>s.k==='m'&&s.p.trim().includes(' '));if(c){const P=c.p.trim().split(/\s+/).map(q=>q.split(',').map(Number)),A=P[0],B=P[P.length-1];R.forEach(s=>{if(s.k==='m'&&!s.p.trim().includes(' ')&&s.rc===c.rc)s.a=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI+90})}return {o,L:R}};
 const juntar=L=>L.reduce((a,s)=>{if(s.q&&a.length)a[a.length-1].push(s);else a.push([s]);return a},[]);
 const maosDa=(g,i)=>[...new Set(passos(g,i).L.map(s=>s.h||'palma'))];
 function meter(p){
@@ -863,9 +865,8 @@ function maneuver(g,i){
  const v=op.v||(g==='rosto'||g==='cervical'?'cab':'lat'),seco=t==='Shiatsu'||t==='Tailandesa'||grupos.every(x=>x[0].k==='s');
  const k0=(grupos.find(x=>'mqtwvcz'.includes(x[0].k))||grupos[0])[0].k,kk=k0==='r'?'g':k0;
  const grande=DESENHO.desenho(rc,L,{aria:'Desenho animado: '+n});
- const cartoes=grupos.map((x,j)=>({ill:DESENHO.desenho(rc,x.map((s,q)=>({...s,q:q?1:0})),{num:j+1,aria:`Passo ${j+1}: ${x[0].t}`}),t:x[0].t,n:x[0].n}));
+ const cartoes=grupos.map((x,j)=>({ill:DESENHO.desenho(rc,x.map((s,q)=>({...s,q:q?1:0})),{num:j+1,aria:`Passo ${j+1}: ${x[0].t}`}),t:x[0].t,n:x[0].n,u:[...new Set(x.map(s=>TOOLS[s.h||'palma'].n.toLowerCase()))].join(' e ')}));
  const cli=`${POS[pos]} ${g==='corpo'?'Mantenha o corpo coberto e descubra cada parte só quando a passada chegar nela.':`Descubra só a região de ${reg} e mantenha o resto coberto.`}`;
- const maoTxt=maos.map((h,j)=>maos.length>1?`<p${j?' class="sm2"':''}><b>${TOOLS[h].n}.</b> ${TOOLS[h].d}</p>`:`<p>${TOOLS[h].d}</p>`).join('');
  const ini=seco?'Sem óleo: trabalhe sobre o lençol ou a roupa. Antes de começar, apoie as mãos paradas por duas respirações.':'Aqueça um pouco de óleo nas mãos e faça 3 ou 4 passadas leves na região antes do primeiro passo.';
  app.innerHTML=`<section class="band"><div class="wrap">
   <div class="prod">
@@ -881,18 +882,19 @@ function maneuver(g,i){
      <details class="acc" open><summary>Caminho das mãos</summary><div class="accb"><ol class="path nav">${grupos.map((x,j)=>`<li><button type="button" data-p="${j}"><b>${j+1}</b><span>${x[0].t}</span></button></li>`).join('')}</ol></div></details>
      <details class="acc" open><summary>Antes de aplicar</summary><div class="accb"><p>${o.c}</p></div></details>
      <details class="acc"><summary>Sobre a massagem ${t}</summary><div class="accb"><p>${TYPES[t].d}</p></div></details>
-     <details class="acc"><summary>Como ler os desenhos</summary><div class="accb"><p>As mãos com manga verde são as suas. A faixa coral mostra por onde elas passam e a seta mostra a direção. Linha contínua é com pressão; linha tracejada é a volta, sem pressão, ou só o rumo a seguir. Círculos coral são pontos de pressão. O número é o do passo.</p></div></details>
+     <details class="acc"><summary>Como ler os desenhos</summary><div class="accb"><p>O número marca o começo de cada passo. A faixa coral é a área trabalhada e a forma que se move sobre ela é a parte da sua mão ou do braço que toca o corpo. Seta escura cheia é com pressão. Seta verde pontilhada é a volta leve. Seta laranja mostra a parte do corpo do cliente que você leva, e a figura clara mostra até onde ela vai.</p></div></details>
     </div>
    </div>
   </div>
   <h2 class="stepsh" id="passos">Passo a passo</h2>
   <h3 class="subh">Antes de começar</h3>
-  <ol class="steps prep n2">
+  <ol class="steps prep n${maos.length===2?3:2}">
    <li><div class="pic">${v==='sent'?DESENHO.sentado():DESENHO.lugar(pos,v,REG[g])}</div><div class="st"><h3>O cliente e você</h3><p>${cli}</p><p class="sm2">${ONDE[v]}</p></div></li>
-   <li><div class="pic">${DESENHO.mao(maos[0],L.some(s=>s.h===maos[0]&&(s.m||s.alt||'mqt'.includes(s.k)&&!s.um||s.p2)))}</div><div class="st"><h3>A sua mão${maos.length>1?'':': '+TOOLS[maos[0]].n.toLowerCase()}</h3>${maoTxt}<p class="sm2">${ini}</p></div></li>
+   ${maos.map((h,j)=>`<li><div class="pic">${DESENHO.uso(h,L.some(s=>(s.h||'palma')===h&&(s.k==='s'||s.m||s.alt||'mqt'.includes(s.k)&&!s.um||s.p2)))}</div><div class="st"><h3>O que você usa: ${TOOLS[h].n.toLowerCase()}</h3><p>${TOOLS[h].d}</p>${j===0?`<p class="sm2">${ini}</p>`:''}</div></li>`).join('')}
   </ol>
   <h3 class="subh">O movimento</h3>
-  <ol class="steps n${Math.min(grupos.length,3)}">${cartoes.map((c,j)=>`<li><div class="pic">${c.ill}</div><div class="st"><span class="num">Passo ${j+1}</span><h3>${c.t}</h3><p>${c.n}</p></div></li>`).join('')}</ol>
+  ${DESENHO.legenda(L)}
+  <ol class="steps n${Math.min(grupos.length,3)}">${cartoes.map((c,j)=>`<li><div class="pic">${c.ill}</div><div class="st"><span class="num">Passo ${j+1}</span><h3>${c.t}</h3><p class="uso">Use: ${c.u}</p><p>${c.n}</p></div></li>`).join('')}</ol>
   <div class="sinais"><div><h3>Está certo quando</h3><p>${op.ok||CERTO[kk]}</p></div><div><h3>Evite</h3><p>${op.no||EVITE[kk]}</p></div></div>
   <h3 class="subh">Ritmo, pressão e fim</h3>
   <div class="fimp">${meter(p)}<div><p>Faça ${reps}. ${TEMPO[t]}</p><p>Comece leve e chegue aos poucos à pressão ${p} de 5, perguntando ao cliente.${t==='Terapêutica'?' Um desconforto tolerável é aceitável; dor aguda, choque ou formigamento são sinais para parar.':''}</p><p>${FIM[t]}</p></div></div>

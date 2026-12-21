@@ -523,7 +523,7 @@ pes:[
  {k:'h',h:'palma',a:0,f:'e',p:'190,425',t:'Apoie o calcanhar',n:'Segure o calcanhar com uma mão, como uma concha, e tire o peso do pé da maca.'},
  {k:'g',h:'palma',a:0,p:'200,190',o:[52,44,-90],w:36,t:'Gire o pé inteiro',n:'Com a outra mão na frente do pé, desenhe círculos lentos e amplos: 5 para um lado e 5 para o outro.'}]],
 ['Deslizamento do dorso e da sola ao mesmo tempo',{v:'pes',ok:'O pé fica abraçado entre as duas mãos durante todo o caminho.'},[
- {k:'g',h:'palma',a:0,p:'195,130 195,270 200,420',t:'Dos dedos ao tornozelo',n:'Coloque uma mão na sola e a outra no dorso, como um sanduíche. Deslize as duas juntas dos dedos até o calcanhar e o tornozelo. O desenho mostra a mão da sola.'}]],
+ {k:'g',h:'palma',a:0,p:'195,130 195,270 200,420',t:'Dos dedos ao tornozelo',n:'Coloque uma mão na sola e a outra no dorso, como um sanduíche. Deslize as duas juntas dos dedos até o calcanhar e o tornozelo. O desenho mostra o caminho na sola.'}]],
 ['Deslizamento firme com a mão fechada na sola',{v:'pes'},[
  {k:'g',h:'punho',a:0,p:'198,410 200,300 205,190',t:'Pelo centro da sola',n:'Segure o dorso do pé com uma mão. Com a outra em punho solto, deslize firme do calcanhar até a base dos dedos.'},
  {k:'g',h:'punho',a:0,p:'180,400 165,300 150,195',t:'Pelo arco',n:'Repita pelo arco, com um pouco menos de pressão. São 4 a 6 vezes em cada linha.'}]],
@@ -534,7 +534,7 @@ pes:[
  {k:'s',cena:'peCima',t:'Flexão: dedos em direção à canela',n:'Segure a perna com uma mão e, com a outra na sola, empurre o pé para cima. Segure de 3 a 5 segundos.'},
  {k:'s',cena:'pePonta',t:'Extensão: ponta do pé para longe',n:'Passe a mão para o dorso do pé e empurre para baixo, esticando a ponta como uma bailarina. Alterne as duas posições 5 vezes.'}]],
 ['Deslizamento final do pé',{v:'pes',rc:'peito_pe'},[
- {k:'g',h:'palma',a:0,m:0,hs:1.6,p:'545,1470 545,1390 545,1290',dur:1.4,t:'Dos dedos ao tornozelo',n:'Uma mão no dorso e a outra na sola: suba dos dedos ao tornozelo, bem leve. O desenho mostra a mão do dorso.'},
+ {k:'g',h:'palma',a:0,m:0,hs:1.6,p:'545,1470 545,1390 545,1290',dur:1.4,t:'Dos dedos ao tornozelo',n:'Uma mão no dorso e a outra na sola: suba dos dedos ao tornozelo, bem leve. O desenho mostra o caminho no dorso.'},
  {k:'r',h:'palma',a:0,hs:1.6,p:'545,1290 545,1390 545,1490',dur:1.4,t:'Escorregue até sair pelos dedos',n:'Volte ainda mais devagar e deixe as mãos saírem pelas pontas dos dedos. Faça 3 vezes e cubra o pé.'}]]],
 
 corpo:[
