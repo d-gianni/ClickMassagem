@@ -57,6 +57,8 @@ e abra <http://localhost:8000>.
 
 O passo a passo fica em `assets/passos/manobras.js`, na lista `PASSOS`. Cada manobra é `[nome, opções, [passos]]`, na mesma ordem de `G`. Em cada passo, `t` é o título, `n` a explicação, `k` o tipo de movimento, `h` a parte da mão ou do braço e `p` os pontos do caminho sobre a ilustração. O nome da manobra precisa ser igual ao de `G`.
 
+Ao mudar `manobras.js` ou `desenhos.js`, troque também o código depois de `?v=` na linha que carrega o arquivo, no `index.html`. Assim o navegador busca a versão nova em vez de usar a que guardou.
+
 O restante do conteúdo fica no bloco `<script>` do `index.html`:
 
 - `TYPES`: tipos de manobra, com cor e descrição.
