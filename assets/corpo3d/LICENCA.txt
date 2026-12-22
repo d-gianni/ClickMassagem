@@ -1,0 +1,27 @@
+MODELO 3D (modelo.glb)
+
+O arquivo modelo.glb é uma adaptação do modelo Z-Anatomy e é distribuído sob a licença
+Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+
+Créditos exigidos:
+- "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan"
+- "Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0"
+
+Origem dos arquivos: muscular.glb, skeletal.glb e joints.glb de https://github.com/nqwrc/3d-anatomy,
+exportados do Z-Anatomy (https://www.z-anatomy.com). As partes não comerciais daquele projeto
+(rim e ouvido interno) não foram usadas; os ossículos do ouvido também ficaram de fora.
+
+O que a Click Massagem mudou: malhas simplificadas; só o lado esquerdo no arquivo (o visor espelha);
+bolsas, bainhas e parte das fáscias retiradas; aponeurose dos oblíquos e do transverso clareada e aberta sobre
+o reto do abdome; passagem suave entre músculo e tendão; direção das fibras; músculos auriculares
+modelados do zero.
+
+Os textos (musculos.js), o visor (corpo3d.js) e as ilustrações do site não fazem parte desta licença.
+
+BIBLIOTECA (three.min.js)
+
+three.js 0.188, https://threejs.org, licença MIT. Copyright (c) 2010-2026 three.js authors.
+Inclui meshoptimizer, licença MIT. Copyright (c) 2016-2026 Arseny Kapoulkine.
+A licença MIT permite usar, copiar, modificar e distribuir, desde que este aviso de direitos seja mantido.
+O software é fornecido "como está", sem garantia de qualquer tipo.

@@ -12,6 +12,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
 - **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
 - **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
+- **Corpo 3D**: um boneco 3D com 207 músculos (e 12 fáscias e tendões) que gira, aproxima e abre em camadas. Tocar em um músculo mostra origem, inserção, função e como trabalhar na massagem. Há busca, filtro por região e opção de esconder músculos para ver os de baixo.
 
 ## Como publicar no GitHub Pages
 
@@ -33,7 +34,7 @@ Se preferir um servidor local, rode na pasta do projeto:
 python3 -m http.server 8000
 ```
 
-e abra <http://localhost:8000>.
+e abra <http://localhost:8000>. A página Corpo 3D só funciona assim ou no site publicado, porque o navegador não carrega o modelo 3D com o arquivo aberto por duplo clique.
 
 ## Estrutura
 
@@ -51,6 +52,10 @@ e abra <http://localhost:8000>.
 | `assets/passos/desenhos.js` | O motor dos desenhos: setas e formas de cada movimento, legenda, fotos com a parte da mão destacada e cenas de alongamento. |
 | `assets/passos/mao-foto.webp` e `braco-foto.webp` | Fotos da mão e do braço usadas no quadro "O que você usa". |
 | `assets/passos/*.webp` (demais) | O corpo usado nos desenhos, feito a partir das ilustrações da Click Massagem, sem os nomes. |
+| `assets/corpo3d/musculos.js` | Os textos do Corpo 3D: nome, latim, região, camada, origem, inserção, função e dica de cada músculo. |
+| `assets/corpo3d/corpo3d.js` | O visor do boneco (giro, camadas, clique, busca). |
+| `assets/corpo3d/modelo.glb` | As malhas 3D, uma por músculo. Licença própria: veja `assets/corpo3d/LICENCA.txt`. |
+| `assets/corpo3d/three.min.js` | Biblioteca three.js 0.188 (MIT), só com as partes usadas. |
 | `.nojekyll` | Faz o GitHub Pages publicar os arquivos sem processá-los. |
 
 ## Como editar o conteúdo
@@ -67,7 +72,7 @@ O restante do conteúdo fica no bloco `<script>` do `index.html`:
 - `CURSOS`: os cards da página Cursos (nome, tipo, descrição, capa e desenho).
 - `PRODUTOS` e `ECAT`: a página Equipamentos. `ECAT` lista as categorias dos filtros e `PRODUTOS` traz cada card (veja abaixo).
 
-As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos`, `#curso-relaxante` (o antigo `#sequencia` continua funcionando), `#receitas`, `#receita-<id>`, `#equipamentos` e `#equipamento-<id>` (abre a loja já no card do produto).
+As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos`, `#curso-relaxante` (o antigo `#sequencia` continua funcionando), `#receitas`, `#receita-<id>`, `#equipamentos`, `#equipamento-<id>` (abre a loja já no card do produto), `#corpo-3d` e `#corpo-3d-<id>` (abre o boneco já no músculo).
 
 ### Como pôr um produto em Equipamentos
 
@@ -88,6 +93,10 @@ Copie um item da lista `PRODUTOS` e troque os campos:
 - `lojas`: um botão por loja, na ordem da lista. Lojas conhecidas (Mercado Livre, Amazon, Shopee, Magalu, Americanas, Netshoes, AliExpress, Shein) ganham o "no/na" certo no botão.
 
 Não coloque preço no card: ele muda na loja, e a Amazon não permite mostrar preço copiado. O aviso de afiliado (com a frase exigida pela Amazon) fica numa linha pequena no fim da página Equipamentos.
+
+### Como mudar os textos do Corpo 3D
+
+Edite a linha do músculo em `assets/corpo3d/musculos.js` (a ordem dos campos está no começo do arquivo) e troque o número depois de `?v=` na linha que carrega o arquivo no `index.html`. Não mude os `id` nem a ordem das peças: eles ligam o texto à malha do modelo. O crédito no fim da página é exigido pela licença do modelo; não o retire.
 
 ## Cores
 
