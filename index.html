@@ -1289,7 +1289,7 @@ function equipamentos(sel){
 }
 /* CORPO 3D: boneco com todos os músculos. O visor (assets/corpo3d) só é baixado quando a página abre.
    Ao trocar modelo.glb, three.min.js ou corpo3d.js, mude C3V (e o ?v= de musculos.js, quando mudar os textos) para o navegador buscar a versão nova. */
-const C3V='1';
+const C3V='2';
 let C3L=null;
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 function corpo3d(sel){
