@@ -411,6 +411,20 @@ ol.path.nav b{background:transparent}ol.path.nav button[aria-current] b{backgrou
 /* ESTILO BODHA: rótulos pequenos em Jost, maiúsculas espaçadas */
 .readout .k,.anp .k,.facts b,.views,.dp{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .kick{font-family:var(--sans);font-weight:500;letter-spacing:.1em}
+/* Curso bloqueado: cadeado e "em breve" */
+.lk{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.src.brv{display:inline-flex;align-items:center;gap:6px;background:var(--ink);border-color:var(--ink);color:var(--bg);padding:3px 9px}
+a.lock{cursor:default}
+a.mc.lock h3,a.mc.lock p,a.mc.lock .pr{opacity:.72}
+a.mc.lock:hover{background:none}
+a.lock:hover h2,a.lock:hover h3{text-decoration:none}
+.cpic .veu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#3d3434b8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:#fefcf4;font:400 clamp(20px,2.4vw,26px)/1 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.cpic .veu svg{position:static;width:58px;height:58px;stroke-width:1.2}
+.drwp .sub .lk{margin:0 4px 0 8px;vertical-align:-.15em}.drwp .sub small{font:400 13px var(--sans);color:var(--mut)}
+.trv{display:grid;justify-items:center;text-align:center;gap:16px;max-width:620px;margin:24px auto 40px}
+.trv>.lk{width:72px;height:72px;stroke-width:1}
+.trv h1,.trv p{margin:0}.trv .brvt{font:400 20px var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.trv .btn{max-width:360px;margin-top:8px}
 .pr,.leg,.credit,.small,.src{font-family:var(--sans)}
 /* EQUIPAMENTOS: loja de afiliados */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -512,7 +526,7 @@ ol.path.nav b{background:transparent}ol.path.nav button[aria-current] b{backgrou
     <a class="sub" href="#mapa-corpo">Corpo inteiro, frente e costas</a>
     <a href="#receitas">Receitas de Óleos</a>
     <a href="#cursos">Cursos</a>
-    <a class="sub" href="#curso-relaxante">Massagem Relaxante</a>
+    <a class="sub" href="#curso-relaxante">Massagem Relaxante<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/></svg><small>Em breve</small></a>
     <a href="#equipamentos">Equipamentos</a>
     <a href="#corpo-3d">Corpo 3D</a>
     <p>Click Massagem · aprenda massagem de graça</p>
@@ -866,23 +880,35 @@ const SEQ=[
 const idxOf=(g,n)=>byId[g].x.findIndex(x=>x[0]===n);
 const seqSteps=()=>SEQ.reduce((n,[,secs])=>n+secs.reduce((m,[,items])=>m+items.filter(it=>typeof it!=='string').length,0),0);
 const seqRegions=()=>SEQ.reduce((n,[,secs])=>n+secs.length,0);
-const CURSOS=[{id:'relaxante',n:'Massagem Relaxante',t:'Relaxante',
+/* breve:1 bloqueia o curso e as manobras dele (cadeado e "em breve"). Para liberar, tire o breve daqui e o cadeado do menu lateral */
+const CURSOS=[{id:'relaxante',n:'Massagem Relaxante',t:'Relaxante',breve:1,
  img:['assets/cursos/massagem-relaxante.webp',720,'Capa do Curso de Massagem Relaxante: massoterapeuta massageia as costas de uma mulher deitada na maca, com velas, óleo e flor ao lado. Texto da capa: Cuide do corpo, alivie o estresse e proporcione bem-estar. Técnicas comprovadas, mais bem-estar, qualidade de vida.'],
  d:'Sequência básica de massagem relaxante, baseada na técnica sueca. Começa pelas costas, com o cliente de bruços, e termina no rosto.',
  ill:()=>DESENHO.desenho('corpoF',PASSOS.corpo[3][2].map(x=>({...x})),{aria:'Desenho do corpo inteiro com o caminho das mãos'})}];
+const LK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2"/></svg>';
+const BREVE=!!CURSOS.find(c=>c.id==='relaxante').breve;
+const presa=(g,i)=>BREVE&&!!byId[g].x[i][4];
+const selo=t=>`<span class="src brv">${LK}${t}</span>`;
+function trancado(volta,rot,kick,nome,aviso,txt){
+ app.innerHTML=`<section class="band"><div class="wrap">
+  <a class="back" href="${volta}">← ${rot}</a>
+  <div class="trv">${LK}<div class="kick">${kick}</div><h1 class="seqh">${nome}</h1><p class="brvt">${aviso}</p><p>${txt}</p><a class="btn" href="${volta}">Voltar para ${rot}</a></div>
+ </div></section>`;
+}
 function cursos(){
  app.innerHTML=`<section class="band"><div class="wrap">
   <h1 class="seqh">Cursos</h1>
   <p class="lead2">Sequências completas de massagem, na ordem em que são feitas numa sessão. Cada passo leva à manobra com o desenho do caminho das mãos.</p>
-  <div class="courses">${CURSOS.map(c=>`<a class="course" href="#curso-${c.id}">
-   <div class="cpic${c.img?' capa':''}">${c.img?`<img src="${c.img[0]}" alt="${c.img[2]}" width="1280" height="${c.img[1]}" decoding="async">`:c.ill()}</div>
+  <div class="courses">${CURSOS.map(c=>`<a class="course${c.breve?' lock':`" href="#curso-${c.id}`}">
+   <div class="cpic${c.img?' capa':''}">${c.img?`<img src="${c.img[0]}" alt="${c.img[2]}" width="1280" height="${c.img[1]}" decoding="async">`:c.ill()}${c.breve?`<div class="veu">${LK}<span>Em breve</span></div>`:''}</div>
    <div class="cbody"><div class="row"><h2>${c.n}</h2>${tpill(c.t)}</div>
     <p>${c.d}</p>
     <ul class="cmeta"><li><b>${seqSteps()}</b> passos</li><li><b>${seqRegions()}</b> etapas</li><li><b>2</b> posições do cliente</li></ul>
-    <span class="go">Abrir o curso →</span></div></a>`).join('')}</div>
+    ${c.breve?'':'<span class="go">Abrir o curso →</span>'}</div></a>`).join('')}</div>
  </div></section>`;
 }
 function sequence(){
+ if(BREVE)return trancado('#cursos','Cursos','Curso','Massagem Relaxante','Em breve','Este curso ainda não está aberto. Estamos preparando tudo para você.');
  let k=0;
  app.innerHTML=`<section class="band"><div class="wrap">
   <a class="back" href="#cursos">← Cursos</a>
@@ -913,8 +939,9 @@ function meter(p){
   <text x="${26+(k-1)*38}" y="138" text-anchor="middle" fill="#766a66" font-size="13" font-family="Hanken Grotesk">${k}</text>`).join('')}</svg>`;
 }
 function maneuver(g,i){
+ if(presa(g,i))return trancado('#grupo-'+g,byId[g].n,'Manobra do curso Massagem Relaxante',byId[g].x[i][0],'Curso em breve','O passo a passo desta manobra faz parte do curso Massagem Relaxante, que ainda não está aberto.');
  const o=byId[g],[n,t,d,p]=o.x[i],[,mo,pos]=K[g][i].split(' '),{o:op,L}=passos(g,i),grupos=juntar(L),reps=REPS[mo];
- const prev=(i+o.x.length-1)%o.x.length,next=(i+1)%o.x.length,maos=maosDa(g,i),rc=RCG[g],reg=o.n.toLowerCase();
+ const viz=d=>{let j=i;do j=(j+d+o.x.length)%o.x.length;while(j!==i&&presa(g,j));return j},prev=viz(-1),next=viz(1),maos=maosDa(g,i),rc=RCG[g],reg=o.n.toLowerCase();
  const v=op.v||(g==='rosto'||g==='cervical'?'cab':'lat'),seco=t==='Shiatsu'||t==='Tailandesa'||grupos.every(x=>x[0].k==='s');
  const k0=(grupos.find(x=>'mqtwvcz'.includes(x[0].k))||grupos[0])[0].k,kk=k0==='r'?'g':k0;
  const grande=DESENHO.desenho(rc,L,{aria:'Desenho animado: '+n});
@@ -973,7 +1000,7 @@ function home(){
      <p>${G.length} grupos usados por massoterapeutas, com ${G.reduce((s,g)=>s+g.x.length,0)} manobras ao todo.</p>
     </div>
     <div class="chips">${G.map(g=>`<a class="chip" data-g="${g.id}" href="#grupo-${g.id}">${g.n}</a>`).join('')}</div>
-    <a class="seqcard" href="#curso-relaxante"><span class="src">Curso</span><b>Massagem Relaxante</b><span>A sequência completa, das costas ao rosto, com cada passo ligado à sua manobra.</span><i>Abrir o curso →</i></a>
+    <a class="seqcard${BREVE?' lock':'" href="#curso-relaxante'}">${BREVE?selo('Em breve'):'<span class="src">Curso</span>'}<b>${BREVE?'Curso ':''}Massagem Relaxante</b><span>A sequência completa, das costas ao rosto, com cada passo ligado à sua manobra.</span>${BREVE?'':'<i>Abrir o curso →</i>'}</a>
    </div>
   </div>
  </div></section>
@@ -1017,8 +1044,8 @@ function group(o){
  const ml=document.getElementById('ml');
  const draw=f=>{
   const xs=o.x.map((x,i)=>[...x.slice(0,4),i,x[4]]).filter(x=>!f||x[1]===f);
-  ml.innerHTML=xs.map(([n,t,d,p,i,a])=>`<li><a class="mc" href="#m-${o.id}-${i}"><div class="row"><h3>${n}</h3><span class="tg">${a?'<span class="src">Curso</span>':''}${tpill(t)}</span></div><p>${d}</p>
-   <div class="row"><div class="pr" aria-label="Pressão ${p} de 5">Pressão ${[1,2,3,4,5].map(k=>`<b class="${k<=p?'f':''}"></b>`).join('')}</div><span class="go">Ver passo a passo →</span></div></a></li>`).join('')
+  ml.innerHTML=xs.map(([n,t,d,p,i,a])=>`<li><a class="mc${a&&BREVE?' lock':`" href="#m-${o.id}-${i}`}"><div class="row"><h3>${n}</h3><span class="tg">${a?BREVE?selo('Curso em breve'):'<span class="src">Curso</span>':''}${tpill(t)}</span></div><p>${d}</p>
+   <div class="row"><div class="pr" aria-label="Pressão ${p} de 5">Pressão ${[1,2,3,4,5].map(k=>`<b class="${k<=p?'f':''}"></b>`).join('')}</div>${a&&BREVE?'':'<span class="go">Ver passo a passo →</span>'}</div></a></li>`).join('')
    ||'<li class="empty">Nenhuma manobra deste tipo.</li>';
  };
  draw('');
@@ -1342,10 +1369,10 @@ function buildIdx(){
  const out=[];
  for(const g of G){
   out.push({t:g.n,k:'Grupo muscular',h:'#grupo-'+g.id,x:g.m||''});
-  g.x.forEach((m,i)=>out.push({t:m[0],k:m[1]+' · '+g.n,h:`#m-${g.id}-${i}`,x:m[2]||''}));
+  g.x.forEach((m,i)=>out.push({t:m[0],k:m[1]+' · '+g.n+(presa(g.id,i)?' · Curso em breve':''),l:presa(g.id,i),h:`#m-${g.id}-${i}`,x:m[2]||''}));
  }
  for(const [gid,list] of Object.entries(AN))for(const a of list)out.push({t:a.n,k:'Mapa Muscular · '+(byId[gid]?byId[gid].n:''),h:'#mapa-'+gid,x:''});
- for(const c of CURSOS)out.push({t:c.n,k:'Curso',h:'#curso-'+c.id,x:c.d||''});
+ for(const c of CURSOS)out.push({t:c.n,k:c.breve?'Curso · Em breve':'Curso',l:!!c.breve,h:'#curso-'+c.id,x:c.d||''});
  for(const r of RECEITAS)out.push({t:r.n,k:'Receita',h:'#receita-'+r.id,x:''});
  out.push({t:'Equipamentos',k:'Loja',h:'#equipamentos',x:'loja comprar produtos macas oleos cremes acessorios'});
  for(const p of PRODUTOS)out.push({t:p.n,k:'Equipamento · '+ECAT[p.cat],h:'#equipamento-'+p.id,x:p.d});
@@ -1359,7 +1386,7 @@ function doSearch(){
  IDX=IDX||buildIdx();
  const w=q.split(/\s+/);
  const hits=IDX.map(o=>{let sc=0;for(const t of w){if(o.a.includes(t))sc+=o.a.startsWith(t)?3:2;else if(o.b.includes(t))sc+=1;else return null}return [sc,o]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30);
- SRES.innerHTML=hits.length?hits.map(([,o])=>`<li><a href="${o.h}"><span>${o.k}</span><b>${o.t}</b></a></li>`).join(''):'<li class="none">Nada encontrado. Tente o nome de um músculo ou de uma manobra.</li>';
+ SRES.innerHTML=hits.length?hits.map(([,o])=>`<li><a href="${o.h}"><span>${o.k}</span><b>${o.t}${o.l?' '+LK:''}</b></a></li>`).join(''):'<li class="none">Nada encontrado. Tente o nome de um músculo ou de uma manobra.</li>';
 }
 SQ.addEventListener('input',doSearch);
 const HDR=document.querySelector('header.top');
