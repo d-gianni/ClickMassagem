@@ -10,7 +10,7 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo animado** de cada manobra. Um quadro mostra, em foto, qual parte da mão ou do braço usar. Depois, um desenho por passo sinaliza o movimento sobre o corpo com setas, círculos, pontilhados e a área de contato, com uma legenda dos símbolos. A página traz também onde você fica na maca, como saber que está certo, o que evitar, o ritmo e a pressão. Os desenhos podem ser pausados e ficam parados para quem prefere menos movimento.
 - **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
-- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra.
+- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra. Por enquanto, o curso e as manobras dele aparecem com cadeado e o aviso "em breve".
 - **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
 - **Corpo 3D**: um boneco 3D com 207 músculos (e 12 fáscias e tendões) que gira, aproxima e abre em camadas. Tocar em um músculo mostra origem, inserção, função e como trabalhar na massagem. Há busca, filtro por região e opção de esconder músculos para ver os de baixo.
 
@@ -71,7 +71,7 @@ O restante do conteúdo fica no bloco `<script>` do `index.html`:
 - `K`: para cada manobra, a mão usada, o tipo de movimento e a posição do cliente.
 - `APO` e `SEQ`: as manobras e a sequência do curso Massagem Relaxante.
 - `IMG`, `GIMG` e `AN`: o Mapa Muscular. `IMG` lista as ilustrações, `GIMG` diz quais ilustrações aparecem em cada grupo e `AN` traz os músculos de cada grupo com a direção das fibras e a dica de massagem.
-- `CURSOS`: os cards da página Cursos (nome, tipo, descrição, capa e desenho).
+- `CURSOS`: os cards da página Cursos (nome, tipo, descrição, capa e desenho). `breve:1` bloqueia o curso e as manobras dele; para liberar, tire o `breve` e também o cadeado do menu lateral, no HTML.
 - `PRODUTOS` e `ECAT`: a página Equipamentos. `ECAT` lista as categorias dos filtros e `PRODUTOS` traz cada card (veja abaixo).
 
 As páginas usam rotas pelo endereço: `#inicio`, `#grupo-<id>`, `#m-<grupo>-<número>`, `#mapa`, `#mapa-<grupo>`, `#mapa-corpo`, `#cursos`, `#curso-relaxante` (o antigo `#sequencia` continua funcionando), `#receitas`, `#receita-<id>`, `#equipamentos`, `#equipamento-<id>` (abre a loja já no card do produto), `#corpo-3d` e `#corpo-3d-<id>` (abre o boneco já no músculo).
