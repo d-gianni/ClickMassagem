@@ -9,10 +9,10 @@ Um site gratuito para aprender técnicas de massagem. Toque em um grupo muscular
 - **Mapa do corpo** de frente e de costas, dividido em 17 grupos musculares usados por massoterapeutas. O grupo acende ao passar o mouse e abre ao clicar.
 - **174 manobras**, cada uma com o tipo (Sueca, Relaxante, Terapêutica, Esportiva, Tailandesa ou Shiatsu) e a pressão recomendada, de 1 a 5.
 - **Passo a passo animado** de cada manobra. Um quadro mostra, em foto, qual parte da mão ou do braço usar. Depois, um desenho por passo sinaliza o movimento sobre o corpo com setas, círculos, pontilhados e a área de contato, com uma legenda dos símbolos. A página traz também onde você fica na maca, como saber que está certo, o que evitar, o ritmo e a pressão. Os desenhos podem ser pausados e ficam parados para quem prefere menos movimento.
-- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
-- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra. Por enquanto, o curso e as manobras dele aparecem com cadeado e o aviso "em breve".
 - **Equipamentos**: uma vitrine no estilo loja, com macas, óleos, cremes, pedras, ventosas e acessórios, filtros por categoria e botões que levam ao produto em lojas como Mercado Livre e Amazon, por links de afiliado.
 - **Corpo 3D**: um boneco 3D com 207 músculos (e 12 fáscias e tendões) que gira, aproxima e abre em camadas. Tocar em um músculo mostra origem, inserção, função e como trabalhar na massagem. Há busca, filtro por região e opção de esconder músculos para ver os de baixo.
+- **Mapa Muscular**: um boneco clicável por grupo muscular. Cada grupo abre ilustrações anatômicas com os nomes em português (toque para ampliar) e a lista dos músculos, com a direção das fibras e como isso orienta a massagem. Há também a opção de ver o corpo inteiro, de frente e de costas, lado a lado.
+- **Cursos**: sequências completas em cards. O primeiro é o curso **Massagem Relaxante**, uma sequência básica completa, com cada passo ligado à sua manobra. Por enquanto, o curso e as manobras dele aparecem com cadeado e o aviso "em breve".
 
 ## Como publicar no GitHub Pages
 
